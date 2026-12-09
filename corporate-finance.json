@@ -1,0 +1,109 @@
+{
+  "id": "corporate-finance",
+  "name": "Corporate Finance",
+  "parent": "Corporate Finance",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Finance Analyst",
+    "Financial Analyst"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "financial-planning-and-analysis",
+    "corporate-development",
+    "treasury"
+  ],
+  "employer_types": [
+    "corporations",
+    "financial institutions"
+  ],
+  "responsibilities": [
+    "Analyze and document financial statements in role-appropriate work products",
+    "Analyze and document capital budgeting in role-appropriate work products",
+    "Analyze and document cash flow analysis in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "corporate-finance-financial-statements",
+      "name": "financial statements",
+      "importance": "core",
+      "evidence": "Explain how financial statements was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "corporate-finance-capital-budgeting",
+      "name": "capital budgeting",
+      "importance": "core",
+      "evidence": "Explain how capital budgeting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "corporate-finance-cash-flow-analysis",
+      "name": "cash flow analysis",
+      "importance": "core",
+      "evidence": "Explain how cash flow analysis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "corporate-finance-financial-modeling",
+      "name": "financial modeling",
+      "importance": "preferred",
+      "evidence": "Explain how financial modeling was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "corporate-finance-scenario-analysis",
+      "name": "scenario analysis",
+      "importance": "preferred",
+      "evidence": "Explain how scenario analysis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "corporate-finance-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving financial statements or capital budgeting; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for financial statements, review of capital budgeting, and documented outcomes involving cash flow analysis.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting financial statements.",
+  "strong_accomplishment": "Compare fictional capital investment alternatives",
+  "weaknesses": [
+    "Listing financial statements without demonstrating how it was applied",
+    "Listing capital budgeting without demonstrating how it was applied",
+    "Listing cash flow analysis without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "financial statements",
+    "capital budgeting",
+    "cash flow analysis",
+    "financial modeling",
+    "scenario analysis",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-finance"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Corporate Finance internship responsibilities official careers",
+    "Corporate Finance analyst qualifications official employer"
+  ],
+  "project": "Compare fictional capital investment alternatives",
+  "interview_question": "How do you evaluate project cash flows?"
+}

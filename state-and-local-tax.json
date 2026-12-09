@@ -1,0 +1,111 @@
+{
+  "id": "state-and-local-tax",
+  "name": "State and Local Tax",
+  "parent": "Tax",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "SALT Associate",
+    "State Tax Analyst"
+  ],
+  "abbreviations": [
+    "SALT"
+  ],
+  "related_careers": [
+    "federal-tax",
+    "international-tax",
+    "corporate-tax"
+  ],
+  "employer_types": [
+    "tax practices",
+    "corporate tax departments"
+  ],
+  "responsibilities": [
+    "Analyze and document state nexus in role-appropriate work products",
+    "Analyze and document apportionment in role-appropriate work products",
+    "Analyze and document state tax research in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "state-and-local-tax-state-nexus",
+      "name": "state nexus",
+      "importance": "core",
+      "evidence": "Explain how state nexus was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "state-and-local-tax-apportionment",
+      "name": "apportionment",
+      "importance": "core",
+      "evidence": "Explain how apportionment was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "state-and-local-tax-state-tax-research",
+      "name": "state tax research",
+      "importance": "core",
+      "evidence": "Explain how state tax research was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "state-and-local-tax-sales-tax",
+      "name": "sales tax",
+      "importance": "preferred",
+      "evidence": "Explain how sales tax was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "state-and-local-tax-income-tax",
+      "name": "income tax",
+      "importance": "preferred",
+      "evidence": "Explain how income tax was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "state-and-local-tax-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving state nexus or apportionment; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for state nexus, review of apportionment, and documented outcomes involving state tax research.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting state nexus.",
+  "strong_accomplishment": "Compare synthetic multistate apportionment scenarios",
+  "weaknesses": [
+    "Listing state nexus without demonstrating how it was applied",
+    "Listing apportionment without demonstrating how it was applied",
+    "Listing state tax research without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "state nexus",
+    "apportionment",
+    "state tax research",
+    "sales tax",
+    "income tax",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-accounting"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "State and Local Tax internship responsibilities official careers",
+    "State and Local Tax analyst qualifications official employer"
+  ],
+  "project": "Compare synthetic multistate apportionment scenarios",
+  "interview_question": "What facts matter for nexus review?"
+}

@@ -1,0 +1,111 @@
+{
+  "id": "accounting-information-systems",
+  "name": "Accounting Information Systems",
+  "parent": "Accounting",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Accounting Systems Analyst",
+    "ERP Analyst"
+  ],
+  "abbreviations": [
+    "ERP"
+  ],
+  "related_careers": [
+    "external-audit",
+    "internal-audit",
+    "financial-statement-assurance"
+  ],
+  "employer_types": [
+    "accounting firms",
+    "finance departments"
+  ],
+  "responsibilities": [
+    "Analyze and document transaction workflows in role-appropriate work products",
+    "Analyze and document ERP controls in role-appropriate work products",
+    "Analyze and document data integrity in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "accounting-information-systems-transaction-workflows",
+      "name": "transaction workflows",
+      "importance": "core",
+      "evidence": "Explain how transaction workflows was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "accounting-information-systems-erp-controls",
+      "name": "ERP controls",
+      "importance": "core",
+      "evidence": "Explain how ERP controls was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "accounting-information-systems-data-integrity",
+      "name": "data integrity",
+      "importance": "core",
+      "evidence": "Explain how data integrity was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "accounting-information-systems-sql",
+      "name": "SQL",
+      "importance": "preferred",
+      "evidence": "Explain how SQL was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "accounting-information-systems-process-mapping",
+      "name": "process mapping",
+      "importance": "preferred",
+      "evidence": "Explain how process mapping was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "accounting-information-systems-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving transaction workflows or ERP controls; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for transaction workflows, review of ERP controls, and documented outcomes involving data integrity.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting transaction workflows.",
+  "strong_accomplishment": "Model a purchase-to-pay workflow and control matrix",
+  "weaknesses": [
+    "Listing transaction workflows without demonstrating how it was applied",
+    "Listing ERP controls without demonstrating how it was applied",
+    "Listing data integrity without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "transaction workflows",
+    "ERP controls",
+    "data integrity",
+    "SQL",
+    "process mapping",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-accounting"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Accounting Information Systems internship responsibilities official careers",
+    "Accounting Information Systems analyst qualifications official employer"
+  ],
+  "project": "Model a purchase-to-pay workflow and control matrix",
+  "interview_question": "How do you validate a system migration?"
+}

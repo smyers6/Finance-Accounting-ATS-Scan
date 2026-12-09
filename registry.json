@@ -1,0 +1,302 @@
+[
+  {
+    "id": "external-audit",
+    "name": "External Audit",
+    "parent": "Accounting",
+    "version": "1.0.0"
+  },
+  {
+    "id": "internal-audit",
+    "name": "Internal Audit",
+    "parent": "Accounting",
+    "version": "1.0.0"
+  },
+  {
+    "id": "financial-statement-assurance",
+    "name": "Financial Statement Assurance",
+    "parent": "Accounting",
+    "version": "1.0.0"
+  },
+  {
+    "id": "public-accounting",
+    "name": "Public Accounting",
+    "parent": "Accounting",
+    "version": "1.0.0"
+  },
+  {
+    "id": "corporate-accounting",
+    "name": "Corporate Accounting",
+    "parent": "Accounting",
+    "version": "1.0.0"
+  },
+  {
+    "id": "technical-accounting",
+    "name": "Technical Accounting",
+    "parent": "Accounting",
+    "version": "1.0.0"
+  },
+  {
+    "id": "financial-reporting",
+    "name": "Financial Reporting",
+    "parent": "Accounting",
+    "version": "1.0.0"
+  },
+  {
+    "id": "management-accounting",
+    "name": "Management Accounting",
+    "parent": "Accounting",
+    "version": "1.0.0"
+  },
+  {
+    "id": "cost-accounting",
+    "name": "Cost Accounting",
+    "parent": "Accounting",
+    "version": "1.0.0"
+  },
+  {
+    "id": "fund-accounting",
+    "name": "Fund Accounting",
+    "parent": "Accounting",
+    "version": "1.0.0"
+  },
+  {
+    "id": "government-and-nonprofit-accounting",
+    "name": "Government and Nonprofit Accounting",
+    "parent": "Accounting",
+    "version": "1.0.0"
+  },
+  {
+    "id": "accounting-information-systems",
+    "name": "Accounting Information Systems",
+    "parent": "Accounting",
+    "version": "1.0.0"
+  },
+  {
+    "id": "forensic-accounting",
+    "name": "Forensic Accounting",
+    "parent": "Accounting",
+    "version": "1.0.0"
+  },
+  {
+    "id": "accounting-advisory",
+    "name": "Accounting Advisory",
+    "parent": "Accounting",
+    "version": "1.0.0"
+  },
+  {
+    "id": "federal-tax",
+    "name": "Federal Tax",
+    "parent": "Tax",
+    "version": "1.0.0"
+  },
+  {
+    "id": "state-and-local-tax",
+    "name": "State and Local Tax",
+    "parent": "Tax",
+    "version": "1.0.0"
+  },
+  {
+    "id": "international-tax",
+    "name": "International Tax",
+    "parent": "Tax",
+    "version": "1.0.0"
+  },
+  {
+    "id": "corporate-tax",
+    "name": "Corporate Tax",
+    "parent": "Tax",
+    "version": "1.0.0"
+  },
+  {
+    "id": "partnership-and-pass-through-tax",
+    "name": "Partnership and Pass-Through Tax",
+    "parent": "Tax",
+    "version": "1.0.0"
+  },
+  {
+    "id": "individual-tax",
+    "name": "Individual Tax",
+    "parent": "Tax",
+    "version": "1.0.0"
+  },
+  {
+    "id": "transfer-pricing",
+    "name": "Transfer Pricing",
+    "parent": "Tax",
+    "version": "1.0.0"
+  },
+  {
+    "id": "tax-technology-and-automation",
+    "name": "Tax Technology and Automation",
+    "parent": "Tax",
+    "version": "1.0.0"
+  },
+  {
+    "id": "risk-advisory",
+    "name": "Risk Advisory",
+    "parent": "Advisory",
+    "version": "1.0.0"
+  },
+  {
+    "id": "it-audit-and-technology-assurance",
+    "name": "IT Audit and Technology Assurance",
+    "parent": "Advisory",
+    "version": "1.0.0"
+  },
+  {
+    "id": "sox-and-internal-controls",
+    "name": "SOX and Internal Controls",
+    "parent": "Advisory",
+    "version": "1.0.0"
+  },
+  {
+    "id": "transaction-advisory-and-financial-due-diligence",
+    "name": "Transaction Advisory and Financial Due Diligence",
+    "parent": "Advisory",
+    "version": "1.0.0"
+  },
+  {
+    "id": "valuation-advisory",
+    "name": "Valuation Advisory",
+    "parent": "Advisory",
+    "version": "1.0.0"
+  },
+  {
+    "id": "restructuring-and-turnaround-advisory",
+    "name": "Restructuring and Turnaround Advisory",
+    "parent": "Advisory",
+    "version": "1.0.0"
+  },
+  {
+    "id": "financial-and-management-consulting",
+    "name": "Financial and Management Consulting",
+    "parent": "Advisory",
+    "version": "1.0.0"
+  },
+  {
+    "id": "investment-banking",
+    "name": "Investment Banking",
+    "parent": "Capital Markets",
+    "version": "1.0.0"
+  },
+  {
+    "id": "mergers-and-acquisitions",
+    "name": "Mergers and Acquisitions",
+    "parent": "Capital Markets",
+    "version": "1.0.0"
+  },
+  {
+    "id": "equity-capital-markets",
+    "name": "Equity Capital Markets",
+    "parent": "Capital Markets",
+    "version": "1.0.0"
+  },
+  {
+    "id": "debt-capital-markets",
+    "name": "Debt Capital Markets",
+    "parent": "Capital Markets",
+    "version": "1.0.0"
+  },
+  {
+    "id": "sales-and-trading",
+    "name": "Sales and Trading",
+    "parent": "Capital Markets",
+    "version": "1.0.0"
+  },
+  {
+    "id": "equity-research",
+    "name": "Equity Research",
+    "parent": "Capital Markets",
+    "version": "1.0.0"
+  },
+  {
+    "id": "credit-research",
+    "name": "Credit Research",
+    "parent": "Capital Markets",
+    "version": "1.0.0"
+  },
+  {
+    "id": "asset-management",
+    "name": "Asset Management",
+    "parent": "Investment Management",
+    "version": "1.0.0"
+  },
+  {
+    "id": "private-equity",
+    "name": "Private Equity",
+    "parent": "Investment Management",
+    "version": "1.0.0"
+  },
+  {
+    "id": "venture-capital",
+    "name": "Venture Capital",
+    "parent": "Investment Management",
+    "version": "1.0.0"
+  },
+  {
+    "id": "hedge-funds",
+    "name": "Hedge Funds",
+    "parent": "Investment Management",
+    "version": "1.0.0"
+  },
+  {
+    "id": "wealth-management-and-private-banking",
+    "name": "Wealth Management and Private Banking",
+    "parent": "Investment Management",
+    "version": "1.0.0"
+  },
+  {
+    "id": "portfolio-management",
+    "name": "Portfolio Management",
+    "parent": "Investment Management",
+    "version": "1.0.0"
+  },
+  {
+    "id": "quantitative-finance",
+    "name": "Quantitative Finance",
+    "parent": "Investment Management",
+    "version": "1.0.0"
+  },
+  {
+    "id": "financial-planning-and-analysis",
+    "name": "Financial Planning and Analysis",
+    "parent": "Corporate Finance",
+    "version": "1.0.0"
+  },
+  {
+    "id": "corporate-finance",
+    "name": "Corporate Finance",
+    "parent": "Corporate Finance",
+    "version": "1.0.0"
+  },
+  {
+    "id": "corporate-development",
+    "name": "Corporate Development",
+    "parent": "Corporate Finance",
+    "version": "1.0.0"
+  },
+  {
+    "id": "treasury",
+    "name": "Treasury",
+    "parent": "Corporate Finance",
+    "version": "1.0.0"
+  },
+  {
+    "id": "commercial-and-corporate-banking",
+    "name": "Commercial and Corporate Banking",
+    "parent": "Corporate Finance",
+    "version": "1.0.0"
+  },
+  {
+    "id": "financial-risk-management",
+    "name": "Financial Risk Management",
+    "parent": "Corporate Finance",
+    "version": "1.0.0"
+  },
+  {
+    "id": "financial-technology-and-financial-data-analytics",
+    "name": "Financial Technology and Financial Data Analytics",
+    "parent": "Corporate Finance",
+    "version": "1.0.0"
+  }
+]

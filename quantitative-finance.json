@@ -1,0 +1,109 @@
+{
+  "id": "quantitative-finance",
+  "name": "Quantitative Finance",
+  "parent": "Investment Management",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Quantitative Researcher",
+    "Quant Analyst"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "asset-management",
+    "private-equity",
+    "venture-capital"
+  ],
+  "employer_types": [
+    "investment managers",
+    "research teams"
+  ],
+  "responsibilities": [
+    "Analyze and document probability in role-appropriate work products",
+    "Analyze and document statistics in role-appropriate work products",
+    "Analyze and document mathematical modeling in role-appropriate work products"
+  ],
+  "academic_background": [
+    "finance, economics, mathematics or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "quantitative-finance-probability",
+      "name": "probability",
+      "importance": "core",
+      "evidence": "Explain how probability was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "quantitative-finance-statistics",
+      "name": "statistics",
+      "importance": "core",
+      "evidence": "Explain how statistics was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "quantitative-finance-mathematical-modeling",
+      "name": "mathematical modeling",
+      "importance": "core",
+      "evidence": "Explain how mathematical modeling was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "quantitative-finance-python",
+      "name": "Python",
+      "importance": "preferred",
+      "evidence": "Explain how Python was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "quantitative-finance-backtesting-methodology",
+      "name": "backtesting methodology",
+      "importance": "preferred",
+      "evidence": "Explain how backtesting methodology was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "quantitative-finance-linear-algebra",
+      "name": "linear algebra",
+      "importance": "preferred",
+      "evidence": "Explain how linear algebra was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "linear algebra"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving probability or statistics; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for probability, review of statistics, and documented outcomes involving mathematical modeling.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting probability.",
+  "strong_accomplishment": "Test a synthetic statistical model with holdout data",
+  "weaknesses": [
+    "Listing probability without demonstrating how it was applied",
+    "Listing statistics without demonstrating how it was applied",
+    "Listing mathematical modeling without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "probability",
+    "statistics",
+    "mathematical modeling",
+    "Python",
+    "backtesting methodology",
+    "linear algebra"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-finance"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Quantitative Finance internship responsibilities official careers",
+    "Quantitative Finance analyst qualifications official employer"
+  ],
+  "project": "Test a synthetic statistical model with holdout data",
+  "interview_question": "How do you detect overfitting and leakage?"
+}

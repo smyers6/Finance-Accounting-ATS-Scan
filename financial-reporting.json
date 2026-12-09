@@ -1,0 +1,111 @@
+{
+  "id": "financial-reporting",
+  "name": "Financial Reporting",
+  "parent": "Accounting",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Reporting Analyst",
+    "SEC Reporting Associate"
+  ],
+  "abbreviations": [
+    "SEC"
+  ],
+  "related_careers": [
+    "external-audit",
+    "internal-audit",
+    "financial-statement-assurance"
+  ],
+  "employer_types": [
+    "accounting firms",
+    "finance departments"
+  ],
+  "responsibilities": [
+    "Analyze and document financial statements in role-appropriate work products",
+    "Analyze and document disclosures in role-appropriate work products",
+    "Analyze and document consolidation in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "financial-reporting-financial-statements",
+      "name": "financial statements",
+      "importance": "core",
+      "evidence": "Explain how financial statements was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "financial-reporting-disclosures",
+      "name": "disclosures",
+      "importance": "core",
+      "evidence": "Explain how disclosures was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "financial-reporting-consolidation",
+      "name": "consolidation",
+      "importance": "core",
+      "evidence": "Explain how consolidation was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "financial-reporting-sec-reporting",
+      "name": "SEC reporting",
+      "importance": "preferred",
+      "evidence": "Explain how SEC reporting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "financial-reporting-gaap",
+      "name": "GAAP",
+      "importance": "preferred",
+      "evidence": "Explain how GAAP was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "financial-reporting-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving financial statements or disclosures; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for financial statements, review of disclosures, and documented outcomes involving consolidation.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting financial statements.",
+  "strong_accomplishment": "Prepare consolidated statements and disclosure checklist",
+  "weaknesses": [
+    "Listing financial statements without demonstrating how it was applied",
+    "Listing disclosures without demonstrating how it was applied",
+    "Listing consolidation without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "financial statements",
+    "disclosures",
+    "consolidation",
+    "SEC reporting",
+    "GAAP",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-accounting"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Financial Reporting internship responsibilities official careers",
+    "Financial Reporting analyst qualifications official employer"
+  ],
+  "project": "Prepare consolidated statements and disclosure checklist",
+  "interview_question": "How do you check statement consistency?"
+}

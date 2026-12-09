@@ -1,0 +1,111 @@
+{
+  "id": "investment-banking",
+  "name": "Investment Banking",
+  "parent": "Capital Markets",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Investment Banking Analyst",
+    "IB Intern"
+  ],
+  "abbreviations": [
+    "IB"
+  ],
+  "related_careers": [
+    "mergers-and-acquisitions",
+    "equity-capital-markets",
+    "debt-capital-markets"
+  ],
+  "employer_types": [
+    "banks",
+    "research firms"
+  ],
+  "responsibilities": [
+    "Analyze and document DCF valuation in role-appropriate work products",
+    "Analyze and document comparable companies in role-appropriate work products",
+    "Analyze and document financial modeling in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "investment-banking-dcf-valuation",
+      "name": "DCF valuation",
+      "importance": "core",
+      "evidence": "Explain how DCF valuation was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "investment-banking-comparable-companies",
+      "name": "comparable companies",
+      "importance": "core",
+      "evidence": "Explain how comparable companies was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "investment-banking-financial-modeling",
+      "name": "financial modeling",
+      "importance": "core",
+      "evidence": "Explain how financial modeling was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "investment-banking-transaction-analysis",
+      "name": "transaction analysis",
+      "importance": "preferred",
+      "evidence": "Explain how transaction analysis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "investment-banking-pitch-materials",
+      "name": "pitch materials",
+      "importance": "preferred",
+      "evidence": "Explain how pitch materials was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "investment-banking-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving DCF valuation or comparable companies; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for DCF valuation, review of comparable companies, and documented outcomes involving financial modeling.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting DCF valuation.",
+  "strong_accomplishment": "Build a synthetic three-statement valuation model",
+  "weaknesses": [
+    "Listing DCF valuation without demonstrating how it was applied",
+    "Listing comparable companies without demonstrating how it was applied",
+    "Listing financial modeling without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "DCF valuation",
+    "comparable companies",
+    "financial modeling",
+    "transaction analysis",
+    "pitch materials",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-finance"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Investment Banking internship responsibilities official careers",
+    "Investment Banking analyst qualifications official employer"
+  ],
+  "project": "Build a synthetic three-statement valuation model",
+  "interview_question": "Walk through enterprise value to equity value."
+}

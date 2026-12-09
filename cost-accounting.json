@@ -1,0 +1,109 @@
+{
+  "id": "cost-accounting",
+  "name": "Cost Accounting",
+  "parent": "Accounting",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Cost Accountant",
+    "Manufacturing Cost Analyst"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "external-audit",
+    "internal-audit",
+    "financial-statement-assurance"
+  ],
+  "employer_types": [
+    "accounting firms",
+    "finance departments"
+  ],
+  "responsibilities": [
+    "Analyze and document standard costing in role-appropriate work products",
+    "Analyze and document inventory costing in role-appropriate work products",
+    "Analyze and document manufacturing variances in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "cost-accounting-standard-costing",
+      "name": "standard costing",
+      "importance": "core",
+      "evidence": "Explain how standard costing was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "cost-accounting-inventory-costing",
+      "name": "inventory costing",
+      "importance": "core",
+      "evidence": "Explain how inventory costing was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "cost-accounting-manufacturing-variances",
+      "name": "manufacturing variances",
+      "importance": "core",
+      "evidence": "Explain how manufacturing variances was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "cost-accounting-overhead-allocation",
+      "name": "overhead allocation",
+      "importance": "preferred",
+      "evidence": "Explain how overhead allocation was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "cost-accounting-cost-of-goods-sold",
+      "name": "cost of goods sold",
+      "importance": "preferred",
+      "evidence": "Explain how cost of goods sold was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "cost-accounting-erp",
+      "name": "ERP",
+      "importance": "preferred",
+      "evidence": "Explain how ERP was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "ERP"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving standard costing or inventory costing; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for standard costing, review of inventory costing, and documented outcomes involving manufacturing variances.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting standard costing.",
+  "strong_accomplishment": "Reconcile standard and actual production costs",
+  "weaknesses": [
+    "Listing standard costing without demonstrating how it was applied",
+    "Listing inventory costing without demonstrating how it was applied",
+    "Listing manufacturing variances without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "standard costing",
+    "inventory costing",
+    "manufacturing variances",
+    "overhead allocation",
+    "cost of goods sold",
+    "ERP"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-accounting"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Cost Accounting internship responsibilities official careers",
+    "Cost Accounting analyst qualifications official employer"
+  ],
+  "project": "Reconcile standard and actual production costs",
+  "interview_question": "What causes an unfavorable usage variance?"
+}

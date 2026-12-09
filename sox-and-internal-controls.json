@@ -1,0 +1,112 @@
+{
+  "id": "sox-and-internal-controls",
+  "name": "SOX and Internal Controls",
+  "parent": "Advisory",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "SOX Analyst",
+    "Internal Controls Associate"
+  ],
+  "abbreviations": [
+    "SOX",
+    "SOX"
+  ],
+  "related_careers": [
+    "risk-advisory",
+    "it-audit-and-technology-assurance",
+    "transaction-advisory-and-financial-due-diligence"
+  ],
+  "employer_types": [
+    "consulting firms",
+    "advisory practices"
+  ],
+  "responsibilities": [
+    "Analyze and document risk control matrix in role-appropriate work products",
+    "Analyze and document control testing in role-appropriate work products",
+    "Analyze and document deficiency evaluation in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "sox-and-internal-controls-risk-control-matrix",
+      "name": "risk control matrix",
+      "importance": "core",
+      "evidence": "Explain how risk control matrix was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "sox-and-internal-controls-control-testing",
+      "name": "control testing",
+      "importance": "core",
+      "evidence": "Explain how control testing was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "sox-and-internal-controls-deficiency-evaluation",
+      "name": "deficiency evaluation",
+      "importance": "core",
+      "evidence": "Explain how deficiency evaluation was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "sox-and-internal-controls-process-narratives",
+      "name": "process narratives",
+      "importance": "preferred",
+      "evidence": "Explain how process narratives was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "sox-and-internal-controls-remediation",
+      "name": "remediation",
+      "importance": "preferred",
+      "evidence": "Explain how remediation was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "sox-and-internal-controls-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving risk control matrix or control testing; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for risk control matrix, review of control testing, and documented outcomes involving deficiency evaluation.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting risk control matrix.",
+  "strong_accomplishment": "Build a fictional financial reporting control matrix",
+  "weaknesses": [
+    "Listing risk control matrix without demonstrating how it was applied",
+    "Listing control testing without demonstrating how it was applied",
+    "Listing deficiency evaluation without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "risk control matrix",
+    "control testing",
+    "deficiency evaluation",
+    "process narratives",
+    "remediation",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-business"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "SOX and Internal Controls internship responsibilities official careers",
+    "SOX and Internal Controls analyst qualifications official employer"
+  ],
+  "project": "Build a fictional financial reporting control matrix",
+  "interview_question": "How do design and operating effectiveness differ?"
+}

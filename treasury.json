@@ -1,0 +1,109 @@
+{
+  "id": "treasury",
+  "name": "Treasury",
+  "parent": "Corporate Finance",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Treasury Analyst",
+    "Cash Management Analyst"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "financial-planning-and-analysis",
+    "corporate-finance",
+    "corporate-development"
+  ],
+  "employer_types": [
+    "corporations",
+    "financial institutions"
+  ],
+  "responsibilities": [
+    "Analyze and document liquidity forecasting in role-appropriate work products",
+    "Analyze and document cash management in role-appropriate work products",
+    "Analyze and document working capital in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "treasury-liquidity-forecasting",
+      "name": "liquidity forecasting",
+      "importance": "core",
+      "evidence": "Explain how liquidity forecasting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "treasury-cash-management",
+      "name": "cash management",
+      "importance": "core",
+      "evidence": "Explain how cash management was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "treasury-working-capital",
+      "name": "working capital",
+      "importance": "core",
+      "evidence": "Explain how working capital was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "treasury-funding",
+      "name": "funding",
+      "importance": "preferred",
+      "evidence": "Explain how funding was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "treasury-financial-risk",
+      "name": "financial risk",
+      "importance": "preferred",
+      "evidence": "Explain how financial risk was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "treasury-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving liquidity forecasting or cash management; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for liquidity forecasting, review of cash management, and documented outcomes involving working capital.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting liquidity forecasting.",
+  "strong_accomplishment": "Build a fictional weekly liquidity forecast",
+  "weaknesses": [
+    "Listing liquidity forecasting without demonstrating how it was applied",
+    "Listing cash management without demonstrating how it was applied",
+    "Listing working capital without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "liquidity forecasting",
+    "cash management",
+    "working capital",
+    "funding",
+    "financial risk",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-finance"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Treasury internship responsibilities official careers",
+    "Treasury analyst qualifications official employer"
+  ],
+  "project": "Build a fictional weekly liquidity forecast",
+  "interview_question": "How do you monitor cash concentration?"
+}

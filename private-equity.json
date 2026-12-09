@@ -1,0 +1,111 @@
+{
+  "id": "private-equity",
+  "name": "Private Equity",
+  "parent": "Investment Management",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Private Equity Analyst",
+    "PE Associate"
+  ],
+  "abbreviations": [
+    "PE"
+  ],
+  "related_careers": [
+    "asset-management",
+    "venture-capital",
+    "hedge-funds"
+  ],
+  "employer_types": [
+    "investment managers",
+    "research teams"
+  ],
+  "responsibilities": [
+    "Analyze and document LBO modeling in role-appropriate work products",
+    "Analyze and document due diligence in role-appropriate work products",
+    "Analyze and document operational improvement in role-appropriate work products"
+  ],
+  "academic_background": [
+    "finance, economics, mathematics or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "private-equity-lbo-modeling",
+      "name": "LBO modeling",
+      "importance": "core",
+      "evidence": "Explain how LBO modeling was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "private-equity-due-diligence",
+      "name": "due diligence",
+      "importance": "core",
+      "evidence": "Explain how due diligence was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "private-equity-operational-improvement",
+      "name": "operational improvement",
+      "importance": "core",
+      "evidence": "Explain how operational improvement was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "private-equity-return-sensitivities",
+      "name": "return sensitivities",
+      "importance": "preferred",
+      "evidence": "Explain how return sensitivities was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "private-equity-transaction-analysis",
+      "name": "transaction analysis",
+      "importance": "preferred",
+      "evidence": "Explain how transaction analysis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "private-equity-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving LBO modeling or due diligence; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for LBO modeling, review of due diligence, and documented outcomes involving operational improvement.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting LBO modeling.",
+  "strong_accomplishment": "Build a fictional leveraged buyout model",
+  "weaknesses": [
+    "Listing LBO modeling without demonstrating how it was applied",
+    "Listing due diligence without demonstrating how it was applied",
+    "Listing operational improvement without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "LBO modeling",
+    "due diligence",
+    "operational improvement",
+    "return sensitivities",
+    "transaction analysis",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-finance"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Private Equity internship responsibilities official careers",
+    "Private Equity analyst qualifications official employer"
+  ],
+  "project": "Build a fictional leveraged buyout model",
+  "interview_question": "What drives modeled sponsor returns?"
+}

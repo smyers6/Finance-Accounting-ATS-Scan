@@ -1,0 +1,109 @@
+{
+  "id": "sales-and-trading",
+  "name": "Sales and Trading",
+  "parent": "Capital Markets",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Markets Analyst",
+    "Trading Analyst"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "investment-banking",
+    "mergers-and-acquisitions",
+    "equity-capital-markets"
+  ],
+  "employer_types": [
+    "banks",
+    "research firms"
+  ],
+  "responsibilities": [
+    "Analyze and document market structure in role-appropriate work products",
+    "Analyze and document financial instruments in role-appropriate work products",
+    "Analyze and document risk exposure in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "sales-and-trading-market-structure",
+      "name": "market structure",
+      "importance": "core",
+      "evidence": "Explain how market structure was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "sales-and-trading-financial-instruments",
+      "name": "financial instruments",
+      "importance": "core",
+      "evidence": "Explain how financial instruments was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "sales-and-trading-risk-exposure",
+      "name": "risk exposure",
+      "importance": "core",
+      "evidence": "Explain how risk exposure was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "sales-and-trading-market-commentary",
+      "name": "market commentary",
+      "importance": "preferred",
+      "evidence": "Explain how market commentary was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "sales-and-trading-pricing",
+      "name": "pricing",
+      "importance": "preferred",
+      "evidence": "Explain how pricing was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "sales-and-trading-python",
+      "name": "Python",
+      "importance": "preferred",
+      "evidence": "Explain how Python was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Python"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving market structure or financial instruments; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for market structure, review of financial instruments, and documented outcomes involving risk exposure.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting market structure.",
+  "strong_accomplishment": "Analyze public historical market data without trading",
+  "weaknesses": [
+    "Listing market structure without demonstrating how it was applied",
+    "Listing financial instruments without demonstrating how it was applied",
+    "Listing risk exposure without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "market structure",
+    "financial instruments",
+    "risk exposure",
+    "market commentary",
+    "pricing",
+    "Python"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-finance"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Sales and Trading internship responsibilities official careers",
+    "Sales and Trading analyst qualifications official employer"
+  ],
+  "project": "Analyze public historical market data without trading",
+  "interview_question": "How do bid-ask spreads relate to liquidity?"
+}

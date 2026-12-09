@@ -1,0 +1,109 @@
+{
+  "id": "government-and-nonprofit-accounting",
+  "name": "Government and Nonprofit Accounting",
+  "parent": "Accounting",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Fund Accountant",
+    "Grants Accountant"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "external-audit",
+    "internal-audit",
+    "financial-statement-assurance"
+  ],
+  "employer_types": [
+    "accounting firms",
+    "finance departments"
+  ],
+  "responsibilities": [
+    "Analyze and document fund accounting in role-appropriate work products",
+    "Analyze and document restricted resources in role-appropriate work products",
+    "Analyze and document grant reporting in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "government-and-nonprofit-accounting-fund-accounting",
+      "name": "fund accounting",
+      "importance": "core",
+      "evidence": "Explain how fund accounting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "government-and-nonprofit-accounting-restricted-resources",
+      "name": "restricted resources",
+      "importance": "core",
+      "evidence": "Explain how restricted resources was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "government-and-nonprofit-accounting-grant-reporting",
+      "name": "grant reporting",
+      "importance": "core",
+      "evidence": "Explain how grant reporting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "government-and-nonprofit-accounting-budget-compliance",
+      "name": "budget compliance",
+      "importance": "preferred",
+      "evidence": "Explain how budget compliance was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "government-and-nonprofit-accounting-gasb",
+      "name": "GASB",
+      "importance": "preferred",
+      "evidence": "Explain how GASB was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "government-and-nonprofit-accounting-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving fund accounting or restricted resources; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for fund accounting, review of restricted resources, and documented outcomes involving grant reporting.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting fund accounting.",
+  "strong_accomplishment": "Prepare a fictional grant expenditure reconciliation",
+  "weaknesses": [
+    "Listing fund accounting without demonstrating how it was applied",
+    "Listing restricted resources without demonstrating how it was applied",
+    "Listing grant reporting without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "fund accounting",
+    "restricted resources",
+    "grant reporting",
+    "budget compliance",
+    "GASB",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-accounting"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Government and Nonprofit Accounting internship responsibilities official careers",
+    "Government and Nonprofit Accounting analyst qualifications official employer"
+  ],
+  "project": "Prepare a fictional grant expenditure reconciliation",
+  "interview_question": "How would you track donor restrictions?"
+}

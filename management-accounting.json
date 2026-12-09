@@ -1,0 +1,109 @@
+{
+  "id": "management-accounting",
+  "name": "Management Accounting",
+  "parent": "Accounting",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Management Accountant",
+    "Business Controller Analyst"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "external-audit",
+    "internal-audit",
+    "financial-statement-assurance"
+  ],
+  "employer_types": [
+    "accounting firms",
+    "finance departments"
+  ],
+  "responsibilities": [
+    "Analyze and document budgeting in role-appropriate work products",
+    "Analyze and document variance analysis in role-appropriate work products",
+    "Analyze and document decision support in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "management-accounting-budgeting",
+      "name": "budgeting",
+      "importance": "core",
+      "evidence": "Explain how budgeting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "management-accounting-variance-analysis",
+      "name": "variance analysis",
+      "importance": "core",
+      "evidence": "Explain how variance analysis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "management-accounting-decision-support",
+      "name": "decision support",
+      "importance": "core",
+      "evidence": "Explain how decision support was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "management-accounting-cost-behavior",
+      "name": "cost behavior",
+      "importance": "preferred",
+      "evidence": "Explain how cost behavior was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "management-accounting-management-reporting",
+      "name": "management reporting",
+      "importance": "preferred",
+      "evidence": "Explain how management reporting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "management-accounting-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving budgeting or variance analysis; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for budgeting, review of variance analysis, and documented outcomes involving decision support.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting budgeting.",
+  "strong_accomplishment": "Build a product profitability report",
+  "weaknesses": [
+    "Listing budgeting without demonstrating how it was applied",
+    "Listing variance analysis without demonstrating how it was applied",
+    "Listing decision support without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "budgeting",
+    "variance analysis",
+    "decision support",
+    "cost behavior",
+    "management reporting",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-accounting"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Management Accounting internship responsibilities official careers",
+    "Management Accounting analyst qualifications official employer"
+  ],
+  "project": "Build a product profitability report",
+  "interview_question": "How do you distinguish controllable costs?"
+}

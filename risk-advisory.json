@@ -1,0 +1,109 @@
+{
+  "id": "risk-advisory",
+  "name": "Risk Advisory",
+  "parent": "Advisory",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Risk Advisory Associate",
+    "Risk Consultant"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "it-audit-and-technology-assurance",
+    "sox-and-internal-controls",
+    "transaction-advisory-and-financial-due-diligence"
+  ],
+  "employer_types": [
+    "consulting firms",
+    "advisory practices"
+  ],
+  "responsibilities": [
+    "Analyze and document risk assessment in role-appropriate work products",
+    "Analyze and document control design in role-appropriate work products",
+    "Analyze and document remediation in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "risk-advisory-risk-assessment",
+      "name": "risk assessment",
+      "importance": "core",
+      "evidence": "Explain how risk assessment was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "risk-advisory-control-design",
+      "name": "control design",
+      "importance": "core",
+      "evidence": "Explain how control design was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "risk-advisory-remediation",
+      "name": "remediation",
+      "importance": "core",
+      "evidence": "Explain how remediation was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "risk-advisory-risk-registers",
+      "name": "risk registers",
+      "importance": "preferred",
+      "evidence": "Explain how risk registers was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "risk-advisory-process-mapping",
+      "name": "process mapping",
+      "importance": "preferred",
+      "evidence": "Explain how process mapping was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "risk-advisory-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving risk assessment or control design; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for risk assessment, review of control design, and documented outcomes involving remediation.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting risk assessment.",
+  "strong_accomplishment": "Construct a fictional enterprise risk register",
+  "weaknesses": [
+    "Listing risk assessment without demonstrating how it was applied",
+    "Listing control design without demonstrating how it was applied",
+    "Listing remediation without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "risk assessment",
+    "control design",
+    "remediation",
+    "risk registers",
+    "process mapping",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-business"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Risk Advisory internship responsibilities official careers",
+    "Risk Advisory analyst qualifications official employer"
+  ],
+  "project": "Construct a fictional enterprise risk register",
+  "interview_question": "How do you prioritize risk responses?"
+}

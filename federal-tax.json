@@ -1,0 +1,109 @@
+{
+  "id": "federal-tax",
+  "name": "Federal Tax",
+  "parent": "Tax",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Federal Tax Associate",
+    "Tax Intern"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "state-and-local-tax",
+    "international-tax",
+    "corporate-tax"
+  ],
+  "employer_types": [
+    "tax practices",
+    "corporate tax departments"
+  ],
+  "responsibilities": [
+    "Analyze and document tax research in role-appropriate work products",
+    "Analyze and document federal compliance in role-appropriate work products",
+    "Analyze and document tax workpapers in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "federal-tax-tax-research",
+      "name": "tax research",
+      "importance": "core",
+      "evidence": "Explain how tax research was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "federal-tax-federal-compliance",
+      "name": "federal compliance",
+      "importance": "core",
+      "evidence": "Explain how federal compliance was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "federal-tax-tax-workpapers",
+      "name": "tax workpapers",
+      "importance": "core",
+      "evidence": "Explain how tax workpapers was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "federal-tax-irc-research",
+      "name": "IRC research",
+      "importance": "preferred",
+      "evidence": "Explain how IRC research was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "federal-tax-deduction-analysis",
+      "name": "deduction analysis",
+      "importance": "preferred",
+      "evidence": "Explain how deduction analysis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "federal-tax-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving tax research or federal compliance; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for tax research, review of federal compliance, and documented outcomes involving tax workpapers.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting tax research.",
+  "strong_accomplishment": "Prepare a fictional federal tax research memo",
+  "weaknesses": [
+    "Listing tax research without demonstrating how it was applied",
+    "Listing federal compliance without demonstrating how it was applied",
+    "Listing tax workpapers without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "tax research",
+    "federal compliance",
+    "tax workpapers",
+    "IRC research",
+    "deduction analysis",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-accounting"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Federal Tax internship responsibilities official careers",
+    "Federal Tax analyst qualifications official employer"
+  ],
+  "project": "Prepare a fictional federal tax research memo",
+  "interview_question": "How do you verify a deduction rule?"
+}

@@ -1,0 +1,111 @@
+{
+  "id": "venture-capital",
+  "name": "Venture Capital",
+  "parent": "Investment Management",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Venture Analyst",
+    "VC Associate"
+  ],
+  "abbreviations": [
+    "VC"
+  ],
+  "related_careers": [
+    "asset-management",
+    "private-equity",
+    "hedge-funds"
+  ],
+  "employer_types": [
+    "investment managers",
+    "research teams"
+  ],
+  "responsibilities": [
+    "Analyze and document market sizing in role-appropriate work products",
+    "Analyze and document unit economics in role-appropriate work products",
+    "Analyze and document startup analysis in role-appropriate work products"
+  ],
+  "academic_background": [
+    "finance, economics, mathematics or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "venture-capital-market-sizing",
+      "name": "market sizing",
+      "importance": "core",
+      "evidence": "Explain how market sizing was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "venture-capital-unit-economics",
+      "name": "unit economics",
+      "importance": "core",
+      "evidence": "Explain how unit economics was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "venture-capital-startup-analysis",
+      "name": "startup analysis",
+      "importance": "core",
+      "evidence": "Explain how startup analysis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "venture-capital-competitive-landscape",
+      "name": "competitive landscape",
+      "importance": "preferred",
+      "evidence": "Explain how competitive landscape was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "venture-capital-investment-memo",
+      "name": "investment memo",
+      "importance": "preferred",
+      "evidence": "Explain how investment memo was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "venture-capital-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving market sizing or unit economics; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for market sizing, review of unit economics, and documented outcomes involving startup analysis.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting market sizing.",
+  "strong_accomplishment": "Write a fictional startup investment memorandum",
+  "weaknesses": [
+    "Listing market sizing without demonstrating how it was applied",
+    "Listing unit economics without demonstrating how it was applied",
+    "Listing startup analysis without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "market sizing",
+    "unit economics",
+    "startup analysis",
+    "competitive landscape",
+    "investment memo",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-finance"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Venture Capital internship responsibilities official careers",
+    "Venture Capital analyst qualifications official employer"
+  ],
+  "project": "Write a fictional startup investment memorandum",
+  "interview_question": "How do you assess retention and unit economics?"
+}

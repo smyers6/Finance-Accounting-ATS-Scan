@@ -1,0 +1,109 @@
+{
+  "id": "transfer-pricing",
+  "name": "Transfer Pricing",
+  "parent": "Tax",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Transfer Pricing Analyst",
+    "Economics Associate"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "federal-tax",
+    "state-and-local-tax",
+    "international-tax"
+  ],
+  "employer_types": [
+    "tax practices",
+    "corporate tax departments"
+  ],
+  "responsibilities": [
+    "Analyze and document functional analysis in role-appropriate work products",
+    "Analyze and document comparability in role-appropriate work products",
+    "Analyze and document intercompany pricing in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "transfer-pricing-functional-analysis",
+      "name": "functional analysis",
+      "importance": "core",
+      "evidence": "Explain how functional analysis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "transfer-pricing-comparability",
+      "name": "comparability",
+      "importance": "core",
+      "evidence": "Explain how comparability was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "transfer-pricing-intercompany-pricing",
+      "name": "intercompany pricing",
+      "importance": "core",
+      "evidence": "Explain how intercompany pricing was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "transfer-pricing-economic-research",
+      "name": "economic research",
+      "importance": "preferred",
+      "evidence": "Explain how economic research was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "transfer-pricing-benchmarking",
+      "name": "benchmarking",
+      "importance": "preferred",
+      "evidence": "Explain how benchmarking was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "transfer-pricing-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving functional analysis or comparability; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for functional analysis, review of comparability, and documented outcomes involving intercompany pricing.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting functional analysis.",
+  "strong_accomplishment": "Write a fictional comparable-company analysis",
+  "weaknesses": [
+    "Listing functional analysis without demonstrating how it was applied",
+    "Listing comparability without demonstrating how it was applied",
+    "Listing intercompany pricing without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "functional analysis",
+    "comparability",
+    "intercompany pricing",
+    "economic research",
+    "benchmarking",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-accounting"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Transfer Pricing internship responsibilities official careers",
+    "Transfer Pricing analyst qualifications official employer"
+  ],
+  "project": "Write a fictional comparable-company analysis",
+  "interview_question": "Why do functions and risks affect comparability?"
+}

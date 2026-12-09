@@ -1,0 +1,111 @@
+{
+  "id": "financial-planning-and-analysis",
+  "name": "Financial Planning and Analysis",
+  "parent": "Corporate Finance",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "FP&A Analyst",
+    "Planning Analyst"
+  ],
+  "abbreviations": [
+    "FP"
+  ],
+  "related_careers": [
+    "corporate-finance",
+    "corporate-development",
+    "treasury"
+  ],
+  "employer_types": [
+    "corporations",
+    "financial institutions"
+  ],
+  "responsibilities": [
+    "Analyze and document budgeting in role-appropriate work products",
+    "Analyze and document forecasting in role-appropriate work products",
+    "Analyze and document variance analysis in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "financial-planning-and-analysis-budgeting",
+      "name": "budgeting",
+      "importance": "core",
+      "evidence": "Explain how budgeting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "financial-planning-and-analysis-forecasting",
+      "name": "forecasting",
+      "importance": "core",
+      "evidence": "Explain how forecasting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "financial-planning-and-analysis-variance-analysis",
+      "name": "variance analysis",
+      "importance": "core",
+      "evidence": "Explain how variance analysis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "financial-planning-and-analysis-scenario-modeling",
+      "name": "scenario modeling",
+      "importance": "preferred",
+      "evidence": "Explain how scenario modeling was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "financial-planning-and-analysis-management-reporting",
+      "name": "management reporting",
+      "importance": "preferred",
+      "evidence": "Explain how management reporting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "financial-planning-and-analysis-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving budgeting or forecasting; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for budgeting, review of forecasting, and documented outcomes involving variance analysis.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting budgeting.",
+  "strong_accomplishment": "Build a fictional rolling budget and variance dashboard",
+  "weaknesses": [
+    "Listing budgeting without demonstrating how it was applied",
+    "Listing forecasting without demonstrating how it was applied",
+    "Listing variance analysis without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "budgeting",
+    "forecasting",
+    "variance analysis",
+    "scenario modeling",
+    "management reporting",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-finance"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Financial Planning and Analysis internship responsibilities official careers",
+    "Financial Planning and Analysis analyst qualifications official employer"
+  ],
+  "project": "Build a fictional rolling budget and variance dashboard",
+  "interview_question": "How would you explain a revenue variance?"
+}

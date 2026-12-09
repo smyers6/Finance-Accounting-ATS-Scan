@@ -1,0 +1,109 @@
+{
+  "id": "equity-research",
+  "name": "Equity Research",
+  "parent": "Capital Markets",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Equity Research Analyst",
+    "Research Associate"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "investment-banking",
+    "mergers-and-acquisitions",
+    "equity-capital-markets"
+  ],
+  "employer_types": [
+    "banks",
+    "research firms"
+  ],
+  "responsibilities": [
+    "Analyze and document earnings forecasting in role-appropriate work products",
+    "Analyze and document investment thesis in role-appropriate work products",
+    "Analyze and document DCF valuation in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "equity-research-earnings-forecasting",
+      "name": "earnings forecasting",
+      "importance": "core",
+      "evidence": "Explain how earnings forecasting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "equity-research-investment-thesis",
+      "name": "investment thesis",
+      "importance": "core",
+      "evidence": "Explain how investment thesis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "equity-research-dcf-valuation",
+      "name": "DCF valuation",
+      "importance": "core",
+      "evidence": "Explain how DCF valuation was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "equity-research-sector-research",
+      "name": "sector research",
+      "importance": "preferred",
+      "evidence": "Explain how sector research was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "equity-research-financial-statements",
+      "name": "financial statements",
+      "importance": "preferred",
+      "evidence": "Explain how financial statements was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "equity-research-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving earnings forecasting or investment thesis; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for earnings forecasting, review of investment thesis, and documented outcomes involving DCF valuation.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting earnings forecasting.",
+  "strong_accomplishment": "Write a fictional initiation report with forecast and risks",
+  "weaknesses": [
+    "Listing earnings forecasting without demonstrating how it was applied",
+    "Listing investment thesis without demonstrating how it was applied",
+    "Listing DCF valuation without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "earnings forecasting",
+    "investment thesis",
+    "DCF valuation",
+    "sector research",
+    "financial statements",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-finance"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Equity Research internship responsibilities official careers",
+    "Equity Research analyst qualifications official employer"
+  ],
+  "project": "Write a fictional initiation report with forecast and risks",
+  "interview_question": "What evidence could invalidate your thesis?"
+}

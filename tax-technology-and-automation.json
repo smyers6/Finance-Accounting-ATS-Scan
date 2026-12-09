@@ -1,0 +1,109 @@
+{
+  "id": "tax-technology-and-automation",
+  "name": "Tax Technology and Automation",
+  "parent": "Tax",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Tax Technology Analyst",
+    "Tax Systems Associate"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "federal-tax",
+    "state-and-local-tax",
+    "international-tax"
+  ],
+  "employer_types": [
+    "tax practices",
+    "corporate tax departments"
+  ],
+  "responsibilities": [
+    "Analyze and document tax data validation in role-appropriate work products",
+    "Analyze and document workflow automation in role-appropriate work products",
+    "Analyze and document tax reconciliation in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "tax-technology-and-automation-tax-data-validation",
+      "name": "tax data validation",
+      "importance": "core",
+      "evidence": "Explain how tax data validation was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "tax-technology-and-automation-workflow-automation",
+      "name": "workflow automation",
+      "importance": "core",
+      "evidence": "Explain how workflow automation was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "tax-technology-and-automation-tax-reconciliation",
+      "name": "tax reconciliation",
+      "importance": "core",
+      "evidence": "Explain how tax reconciliation was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "tax-technology-and-automation-python",
+      "name": "Python",
+      "importance": "preferred",
+      "evidence": "Explain how Python was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "tax-technology-and-automation-sql",
+      "name": "SQL",
+      "importance": "preferred",
+      "evidence": "Explain how SQL was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "tax-technology-and-automation-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving tax data validation or workflow automation; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for tax data validation, review of workflow automation, and documented outcomes involving tax reconciliation.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting tax data validation.",
+  "strong_accomplishment": "Automate synthetic book-to-tax workpaper checks",
+  "weaknesses": [
+    "Listing tax data validation without demonstrating how it was applied",
+    "Listing workflow automation without demonstrating how it was applied",
+    "Listing tax reconciliation without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "tax data validation",
+    "workflow automation",
+    "tax reconciliation",
+    "Python",
+    "SQL",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-accounting"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Tax Technology and Automation internship responsibilities official careers",
+    "Tax Technology and Automation analyst qualifications official employer"
+  ],
+  "project": "Automate synthetic book-to-tax workpaper checks",
+  "interview_question": "How do you verify automated tax outputs?"
+}

@@ -1,0 +1,111 @@
+{
+  "id": "transaction-advisory-and-financial-due-diligence",
+  "name": "Transaction Advisory and Financial Due Diligence",
+  "parent": "Advisory",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "FDD Associate",
+    "Transaction Services Analyst"
+  ],
+  "abbreviations": [
+    "FDD"
+  ],
+  "related_careers": [
+    "risk-advisory",
+    "it-audit-and-technology-assurance",
+    "sox-and-internal-controls"
+  ],
+  "employer_types": [
+    "consulting firms",
+    "advisory practices"
+  ],
+  "responsibilities": [
+    "Analyze and document quality of earnings in role-appropriate work products",
+    "Analyze and document working capital in role-appropriate work products",
+    "Analyze and document debt-like items in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "transaction-advisory-and-financial-due-diligence-quality-of-earnings",
+      "name": "quality of earnings",
+      "importance": "core",
+      "evidence": "Explain how quality of earnings was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "transaction-advisory-and-financial-due-diligence-working-capital",
+      "name": "working capital",
+      "importance": "core",
+      "evidence": "Explain how working capital was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "transaction-advisory-and-financial-due-diligence-debt-like-items",
+      "name": "debt-like items",
+      "importance": "core",
+      "evidence": "Explain how debt-like items was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "transaction-advisory-and-financial-due-diligence-financial-analysis",
+      "name": "financial analysis",
+      "importance": "preferred",
+      "evidence": "Explain how financial analysis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "transaction-advisory-and-financial-due-diligence-adjusted-ebitda",
+      "name": "adjusted EBITDA",
+      "importance": "preferred",
+      "evidence": "Explain how adjusted EBITDA was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "transaction-advisory-and-financial-due-diligence-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving quality of earnings or working capital; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for quality of earnings, review of working capital, and documented outcomes involving debt-like items.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting quality of earnings.",
+  "strong_accomplishment": "Create a synthetic quality of earnings bridge",
+  "weaknesses": [
+    "Listing quality of earnings without demonstrating how it was applied",
+    "Listing working capital without demonstrating how it was applied",
+    "Listing debt-like items without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "quality of earnings",
+    "working capital",
+    "debt-like items",
+    "financial analysis",
+    "adjusted EBITDA",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-business"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Transaction Advisory and Financial Due Diligence internship responsibilities official careers",
+    "Transaction Advisory and Financial Due Diligence analyst qualifications official employer"
+  ],
+  "project": "Create a synthetic quality of earnings bridge",
+  "interview_question": "How would you challenge an EBITDA add-back?"
+}

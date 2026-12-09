@@ -1,0 +1,109 @@
+{
+  "id": "partnership-and-pass-through-tax",
+  "name": "Partnership and Pass-Through Tax",
+  "parent": "Tax",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Partnership Tax Associate",
+    "Pass-through Tax Analyst"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "federal-tax",
+    "state-and-local-tax",
+    "international-tax"
+  ],
+  "employer_types": [
+    "tax practices",
+    "corporate tax departments"
+  ],
+  "responsibilities": [
+    "Analyze and document partnership allocations in role-appropriate work products",
+    "Analyze and document partner basis in role-appropriate work products",
+    "Analyze and document Schedule K-1 in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "partnership-and-pass-through-tax-partnership-allocations",
+      "name": "partnership allocations",
+      "importance": "core",
+      "evidence": "Explain how partnership allocations was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "partnership-and-pass-through-tax-partner-basis",
+      "name": "partner basis",
+      "importance": "core",
+      "evidence": "Explain how partner basis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "partnership-and-pass-through-tax-schedule-k-1",
+      "name": "Schedule K-1",
+      "importance": "core",
+      "evidence": "Explain how Schedule K-1 was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "partnership-and-pass-through-tax-entity-taxation",
+      "name": "entity taxation",
+      "importance": "preferred",
+      "evidence": "Explain how entity taxation was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "partnership-and-pass-through-tax-capital-accounts",
+      "name": "capital accounts",
+      "importance": "preferred",
+      "evidence": "Explain how capital accounts was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "partnership-and-pass-through-tax-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving partnership allocations or partner basis; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for partnership allocations, review of partner basis, and documented outcomes involving Schedule K-1.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting partnership allocations.",
+  "strong_accomplishment": "Model a fictional partner capital rollforward",
+  "weaknesses": [
+    "Listing partnership allocations without demonstrating how it was applied",
+    "Listing partner basis without demonstrating how it was applied",
+    "Listing Schedule K-1 without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "partnership allocations",
+    "partner basis",
+    "Schedule K-1",
+    "entity taxation",
+    "capital accounts",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-accounting"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Partnership and Pass-Through Tax internship responsibilities official careers",
+    "Partnership and Pass-Through Tax analyst qualifications official employer"
+  ],
+  "project": "Model a fictional partner capital rollforward",
+  "interview_question": "How does basis differ from capital?"
+}

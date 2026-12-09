@@ -1,0 +1,109 @@
+{
+  "id": "corporate-tax",
+  "name": "Corporate Tax",
+  "parent": "Tax",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Corporate Tax Analyst",
+    "Corporate Tax Associate"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "federal-tax",
+    "state-and-local-tax",
+    "international-tax"
+  ],
+  "employer_types": [
+    "tax practices",
+    "corporate tax departments"
+  ],
+  "responsibilities": [
+    "Analyze and document book-to-tax reconciliation in role-appropriate work products",
+    "Analyze and document corporate tax compliance in role-appropriate work products",
+    "Analyze and document depreciation in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "corporate-tax-book-to-tax-reconciliation",
+      "name": "book-to-tax reconciliation",
+      "importance": "core",
+      "evidence": "Explain how book-to-tax reconciliation was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "corporate-tax-corporate-tax-compliance",
+      "name": "corporate tax compliance",
+      "importance": "core",
+      "evidence": "Explain how corporate tax compliance was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "corporate-tax-depreciation",
+      "name": "depreciation",
+      "importance": "core",
+      "evidence": "Explain how depreciation was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "corporate-tax-estimated-payments",
+      "name": "estimated payments",
+      "importance": "preferred",
+      "evidence": "Explain how estimated payments was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "corporate-tax-tax-provision",
+      "name": "tax provision",
+      "importance": "preferred",
+      "evidence": "Explain how tax provision was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "corporate-tax-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving book-to-tax reconciliation or corporate tax compliance; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for book-to-tax reconciliation, review of corporate tax compliance, and documented outcomes involving depreciation.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting book-to-tax reconciliation.",
+  "strong_accomplishment": "Build a fictional Schedule M-1-style reconciliation",
+  "weaknesses": [
+    "Listing book-to-tax reconciliation without demonstrating how it was applied",
+    "Listing corporate tax compliance without demonstrating how it was applied",
+    "Listing depreciation without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "book-to-tax reconciliation",
+    "corporate tax compliance",
+    "depreciation",
+    "estimated payments",
+    "tax provision",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-accounting"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Corporate Tax internship responsibilities official careers",
+    "Corporate Tax analyst qualifications official employer"
+  ],
+  "project": "Build a fictional Schedule M-1-style reconciliation",
+  "interview_question": "What distinguishes permanent and temporary differences?"
+}

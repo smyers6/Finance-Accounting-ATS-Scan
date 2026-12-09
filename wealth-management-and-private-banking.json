@@ -1,0 +1,109 @@
+{
+  "id": "wealth-management-and-private-banking",
+  "name": "Wealth Management and Private Banking",
+  "parent": "Investment Management",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Wealth Analyst",
+    "Private Banking Associate"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "asset-management",
+    "private-equity",
+    "venture-capital"
+  ],
+  "employer_types": [
+    "investment managers",
+    "research teams"
+  ],
+  "responsibilities": [
+    "Analyze and document financial planning in role-appropriate work products",
+    "Analyze and document asset allocation in role-appropriate work products",
+    "Analyze and document client communication in role-appropriate work products"
+  ],
+  "academic_background": [
+    "finance, economics, mathematics or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "wealth-management-and-private-banking-financial-planning",
+      "name": "financial planning",
+      "importance": "core",
+      "evidence": "Explain how financial planning was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "wealth-management-and-private-banking-asset-allocation",
+      "name": "asset allocation",
+      "importance": "core",
+      "evidence": "Explain how asset allocation was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "wealth-management-and-private-banking-client-communication",
+      "name": "client communication",
+      "importance": "core",
+      "evidence": "Explain how client communication was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "wealth-management-and-private-banking-risk-profiling",
+      "name": "risk profiling",
+      "importance": "preferred",
+      "evidence": "Explain how risk profiling was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "wealth-management-and-private-banking-portfolio-reporting",
+      "name": "portfolio reporting",
+      "importance": "preferred",
+      "evidence": "Explain how portfolio reporting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "wealth-management-and-private-banking-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving financial planning or asset allocation; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for financial planning, review of asset allocation, and documented outcomes involving client communication.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting financial planning.",
+  "strong_accomplishment": "Prepare a fictional client planning case",
+  "weaknesses": [
+    "Listing financial planning without demonstrating how it was applied",
+    "Listing asset allocation without demonstrating how it was applied",
+    "Listing client communication without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "financial planning",
+    "asset allocation",
+    "client communication",
+    "risk profiling",
+    "portfolio reporting",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-finance"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Wealth Management and Private Banking internship responsibilities official careers",
+    "Wealth Management and Private Banking analyst qualifications official employer"
+  ],
+  "project": "Prepare a fictional client planning case",
+  "interview_question": "How do time horizon and constraints affect a plan?"
+}

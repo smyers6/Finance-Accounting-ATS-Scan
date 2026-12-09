@@ -1,0 +1,109 @@
+{
+  "id": "public-accounting",
+  "name": "Public Accounting",
+  "parent": "Accounting",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Staff Accountant",
+    "Public Accounting Intern"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "external-audit",
+    "internal-audit",
+    "financial-statement-assurance"
+  ],
+  "employer_types": [
+    "accounting firms",
+    "finance departments"
+  ],
+  "responsibilities": [
+    "Analyze and document accounting principles in role-appropriate work products",
+    "Analyze and document client workpapers in role-appropriate work products",
+    "Analyze and document reconciliations in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "public-accounting-accounting-principles",
+      "name": "accounting principles",
+      "importance": "core",
+      "evidence": "Explain how accounting principles was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "public-accounting-client-workpapers",
+      "name": "client workpapers",
+      "importance": "core",
+      "evidence": "Explain how client workpapers was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "public-accounting-reconciliations",
+      "name": "reconciliations",
+      "importance": "core",
+      "evidence": "Explain how reconciliations was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "public-accounting-tax-basics",
+      "name": "tax basics",
+      "importance": "preferred",
+      "evidence": "Explain how tax basics was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "public-accounting-financial-statements",
+      "name": "financial statements",
+      "importance": "preferred",
+      "evidence": "Explain how financial statements was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "public-accounting-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving accounting principles or client workpapers; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for accounting principles, review of client workpapers, and documented outcomes involving reconciliations.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting accounting principles.",
+  "strong_accomplishment": "Prepare a fictional client close and review binder",
+  "weaknesses": [
+    "Listing accounting principles without demonstrating how it was applied",
+    "Listing client workpapers without demonstrating how it was applied",
+    "Listing reconciliations without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "accounting principles",
+    "client workpapers",
+    "reconciliations",
+    "tax basics",
+    "financial statements",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-accounting"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Public Accounting internship responsibilities official careers",
+    "Public Accounting analyst qualifications official employer"
+  ],
+  "project": "Prepare a fictional client close and review binder",
+  "interview_question": "How do you handle incomplete client records?"
+}

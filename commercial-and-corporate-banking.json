@@ -1,0 +1,109 @@
+{
+  "id": "commercial-and-corporate-banking",
+  "name": "Commercial and Corporate Banking",
+  "parent": "Corporate Finance",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Credit Analyst",
+    "Corporate Banking Analyst"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "financial-planning-and-analysis",
+    "corporate-finance",
+    "corporate-development"
+  ],
+  "employer_types": [
+    "corporations",
+    "financial institutions"
+  ],
+  "responsibilities": [
+    "Analyze and document credit analysis in role-appropriate work products",
+    "Analyze and document cash flow coverage in role-appropriate work products",
+    "Analyze and document financial statements in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "commercial-and-corporate-banking-credit-analysis",
+      "name": "credit analysis",
+      "importance": "core",
+      "evidence": "Explain how credit analysis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "commercial-and-corporate-banking-cash-flow-coverage",
+      "name": "cash flow coverage",
+      "importance": "core",
+      "evidence": "Explain how cash flow coverage was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "commercial-and-corporate-banking-financial-statements",
+      "name": "financial statements",
+      "importance": "core",
+      "evidence": "Explain how financial statements was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "commercial-and-corporate-banking-covenants",
+      "name": "covenants",
+      "importance": "preferred",
+      "evidence": "Explain how covenants was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "commercial-and-corporate-banking-relationship-support",
+      "name": "relationship support",
+      "importance": "preferred",
+      "evidence": "Explain how relationship support was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "commercial-and-corporate-banking-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving credit analysis or cash flow coverage; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for credit analysis, review of cash flow coverage, and documented outcomes involving financial statements.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting credit analysis.",
+  "strong_accomplishment": "Prepare a fictional borrower credit memo",
+  "weaknesses": [
+    "Listing credit analysis without demonstrating how it was applied",
+    "Listing cash flow coverage without demonstrating how it was applied",
+    "Listing financial statements without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "credit analysis",
+    "cash flow coverage",
+    "financial statements",
+    "covenants",
+    "relationship support",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-finance"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Commercial and Corporate Banking internship responsibilities official careers",
+    "Commercial and Corporate Banking analyst qualifications official employer"
+  ],
+  "project": "Prepare a fictional borrower credit memo",
+  "interview_question": "What indicators affect debt service capacity?"
+}

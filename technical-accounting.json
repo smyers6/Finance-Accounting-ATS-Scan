@@ -1,0 +1,109 @@
+{
+  "id": "technical-accounting",
+  "name": "Technical Accounting",
+  "parent": "Accounting",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Technical Accounting Analyst",
+    "Accounting Policy Analyst"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "external-audit",
+    "internal-audit",
+    "financial-statement-assurance"
+  ],
+  "employer_types": [
+    "accounting firms",
+    "finance departments"
+  ],
+  "responsibilities": [
+    "Analyze and document GAAP research in role-appropriate work products",
+    "Analyze and document accounting memoranda in role-appropriate work products",
+    "Analyze and document revenue recognition in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "technical-accounting-gaap-research",
+      "name": "GAAP research",
+      "importance": "core",
+      "evidence": "Explain how GAAP research was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "technical-accounting-accounting-memoranda",
+      "name": "accounting memoranda",
+      "importance": "core",
+      "evidence": "Explain how accounting memoranda was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "technical-accounting-revenue-recognition",
+      "name": "revenue recognition",
+      "importance": "core",
+      "evidence": "Explain how revenue recognition was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "technical-accounting-lease-accounting",
+      "name": "lease accounting",
+      "importance": "preferred",
+      "evidence": "Explain how lease accounting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "technical-accounting-disclosures",
+      "name": "disclosures",
+      "importance": "preferred",
+      "evidence": "Explain how disclosures was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "technical-accounting-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving GAAP research or accounting memoranda; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for GAAP research, review of accounting memoranda, and documented outcomes involving revenue recognition.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting GAAP research.",
+  "strong_accomplishment": "Write a memo on a fictional revenue arrangement",
+  "weaknesses": [
+    "Listing GAAP research without demonstrating how it was applied",
+    "Listing accounting memoranda without demonstrating how it was applied",
+    "Listing revenue recognition without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "GAAP research",
+    "accounting memoranda",
+    "revenue recognition",
+    "lease accounting",
+    "disclosures",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-accounting"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Technical Accounting internship responsibilities official careers",
+    "Technical Accounting analyst qualifications official employer"
+  ],
+  "project": "Write a memo on a fictional revenue arrangement",
+  "interview_question": "How do you support an accounting conclusion?"
+}

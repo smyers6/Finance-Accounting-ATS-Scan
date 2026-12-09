@@ -1,0 +1,111 @@
+{
+  "id": "fund-accounting",
+  "name": "Fund Accounting",
+  "parent": "Accounting",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Fund Accountant",
+    "NAV Analyst"
+  ],
+  "abbreviations": [
+    "NAV"
+  ],
+  "related_careers": [
+    "external-audit",
+    "internal-audit",
+    "financial-statement-assurance"
+  ],
+  "employer_types": [
+    "accounting firms",
+    "finance departments"
+  ],
+  "responsibilities": [
+    "Analyze and document net asset value in role-appropriate work products",
+    "Analyze and document investment accounting in role-appropriate work products",
+    "Analyze and document fund reconciliations in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "fund-accounting-net-asset-value",
+      "name": "net asset value",
+      "importance": "core",
+      "evidence": "Explain how net asset value was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "fund-accounting-investment-accounting",
+      "name": "investment accounting",
+      "importance": "core",
+      "evidence": "Explain how investment accounting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "fund-accounting-fund-reconciliations",
+      "name": "fund reconciliations",
+      "importance": "core",
+      "evidence": "Explain how fund reconciliations was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "fund-accounting-capital-activity",
+      "name": "capital activity",
+      "importance": "preferred",
+      "evidence": "Explain how capital activity was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "fund-accounting-fees",
+      "name": "fees",
+      "importance": "preferred",
+      "evidence": "Explain how fees was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "fund-accounting-excel",
+      "name": "Excel",
+      "importance": "preferred",
+      "evidence": "Explain how Excel was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "Excel"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving net asset value or investment accounting; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for net asset value, review of investment accounting, and documented outcomes involving fund reconciliations.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting net asset value.",
+  "strong_accomplishment": "Calculate a synthetic fund NAV and reconcile holdings",
+  "weaknesses": [
+    "Listing net asset value without demonstrating how it was applied",
+    "Listing investment accounting without demonstrating how it was applied",
+    "Listing fund reconciliations without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "net asset value",
+    "investment accounting",
+    "fund reconciliations",
+    "capital activity",
+    "fees",
+    "Excel"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-accounting"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Fund Accounting internship responsibilities official careers",
+    "Fund Accounting analyst qualifications official employer"
+  ],
+  "project": "Calculate a synthetic fund NAV and reconcile holdings",
+  "interview_question": "How do subscriptions affect NAV?"
+}

@@ -1,0 +1,109 @@
+{
+  "id": "individual-tax",
+  "name": "Individual Tax",
+  "parent": "Tax",
+  "version": "1.0.0",
+  "benchmark_status": "editorial_offline_not_employer_verified",
+  "alternative_titles": [
+    "Individual Tax Preparer",
+    "Personal Tax Associate"
+  ],
+  "abbreviations": [],
+  "related_careers": [
+    "federal-tax",
+    "state-and-local-tax",
+    "international-tax"
+  ],
+  "employer_types": [
+    "tax practices",
+    "corporate tax departments"
+  ],
+  "responsibilities": [
+    "Analyze and document individual income tax in role-appropriate work products",
+    "Analyze and document filing status in role-appropriate work products",
+    "Analyze and document deductions in role-appropriate work products"
+  ],
+  "academic_background": [
+    "accounting, finance or related coursework"
+  ],
+  "competencies": [
+    {
+      "id": "individual-tax-individual-income-tax",
+      "name": "individual income tax",
+      "importance": "core",
+      "evidence": "Explain how individual income tax was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "individual-tax-filing-status",
+      "name": "filing status",
+      "importance": "core",
+      "evidence": "Explain how filing status was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "individual-tax-deductions",
+      "name": "deductions",
+      "importance": "core",
+      "evidence": "Explain how deductions was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "individual-tax-tax-documentation",
+      "name": "tax documentation",
+      "importance": "preferred",
+      "evidence": "Explain how tax documentation was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "individual-tax-credits",
+      "name": "credits",
+      "importance": "preferred",
+      "evidence": "Explain how credits was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "individual-tax-tax-software",
+      "name": "tax software",
+      "importance": "preferred",
+      "evidence": "Explain how tax software was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "tools": [
+    "tax software"
+  ],
+  "entry_expectations": "Foundational coursework and a defensible project involving individual income tax or filing status; professional experience is not presumed.",
+  "experienced_expectations": "Show responsibility for individual income tax, review of filing status, and documented outcomes involving deductions.",
+  "certifications": "Role-dependent; verify any credential or license with employer and jurisdiction. Do not award merely for planned credentials.",
+  "transferable_experience": "Analysis, documentation and stakeholder communication supporting individual income tax.",
+  "strong_accomplishment": "Prepare a fictional individual tax organizer",
+  "weaknesses": [
+    "Listing individual income tax without demonstrating how it was applied",
+    "Listing filing status without demonstrating how it was applied",
+    "Listing deductions without demonstrating how it was applied"
+  ],
+  "terminology": [
+    "individual income tax",
+    "filing status",
+    "deductions",
+    "tax documentation",
+    "credits",
+    "tax software"
+  ],
+  "variation": "Employer, geography and seniority change requirements; supplied posting takes precedence.",
+  "stage_adjustments": {
+    "student": "Credit coursework and synthetic projects as such; no live deal or client expectation.",
+    "experienced": "Look for scope, ownership, judgment and verifiable deliverables.",
+    "career_changer": "Credit relevant transferable evidence and identify domain gaps."
+  },
+  "eligibility": "Unknown unless a stated requirement and candidate evidence are both available; verify graduation window and credentials separately.",
+  "source_ids": [
+    "bls-accounting"
+  ],
+  "source_priorities": [
+    "official job descriptions",
+    "professional regulators or associations",
+    "university career resources"
+  ],
+  "search_queries": [
+    "Individual Tax internship responsibilities official careers",
+    "Individual Tax analyst qualifications official employer"
+  ],
+  "project": "Prepare a fictional individual tax organizer",
+  "interview_question": "What documentation supports a deduction?"
+}
