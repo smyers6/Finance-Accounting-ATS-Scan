@@ -1,0 +1,74 @@
+[
+  {
+    "id": "bls-accounting",
+    "organization": "BLS",
+    "title": "Accountants and Auditors",
+    "url": "https://www.bls.gov/ooh/Business-and-Financial/Accountants-and-auditors.htm",
+    "access_date": "2026-12-08",
+    "scope": "Broad occupation responsibilities and education only",
+    "review": "search result excerpt; not full posting"
+  },
+  {
+    "id": "bls-finance",
+    "organization": "BLS",
+    "title": "Financial Analysts",
+    "url": "https://www.bls.gov/ooh/Business-and-Financial/Financial-analysts.htm",
+    "access_date": "2026-12-08",
+    "scope": "Broad analytical responsibilities only",
+    "review": "search result excerpt; not full posting"
+  },
+  {
+    "id": "bls-business",
+    "organization": "BLS",
+    "title": "Business and Financial Occupations",
+    "url": "https://www.bls.gov/ooh/business-and-financial/",
+    "access_date": "2026-12-08",
+    "scope": "Broad occupational context only",
+    "review": "search result excerpt; not full posting"
+  },
+  {
+    "id": "greenhouse",
+    "organization": "Greenhouse",
+    "title": "Unsuccessful resume parse",
+    "url": "https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse",
+    "access_date": "2026-12-08",
+    "scope": "Formatting can affect parsing; not a scoring algorithm",
+    "review": "search result excerpt; not full posting"
+  },
+  {
+    "id": "openai",
+    "organization": "OpenAI",
+    "title": "Skills",
+    "url": "https://developers.openai.com/api/docs/guides/tools-skills",
+    "access_date": "2026-12-08",
+    "scope": "Skill structure",
+    "review": "search result excerpt; not full posting"
+  },
+  {
+    "id": "codex",
+    "organization": "OpenAI",
+    "title": "Installation",
+    "url": "https://developers.openai.com/api/reference/cli",
+    "access_date": "2026-12-08",
+    "scope": "Project skill directory",
+    "review": "search result excerpt; not full posting"
+  },
+  {
+    "id": "agent-spec",
+    "organization": "Agent Skills",
+    "title": "Specification",
+    "url": "https://agentskills.io/specification",
+    "access_date": "2026-12-08",
+    "scope": "Folder name matches metadata name; YAML name and description; supporting resources",
+    "review": "Opened specification"
+  },
+  {
+    "id": "claude",
+    "organization": "Anthropic",
+    "title": "Extend Claude with skills",
+    "url": "https://code.claude.com/docs/en/skills",
+    "access_date": "2026-12-08",
+    "scope": "Skill discovery and installation documentation; runtime not tested",
+    "review": "Opened documentation"
+  }
+]

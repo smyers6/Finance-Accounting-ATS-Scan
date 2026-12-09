@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-10",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "undergraduate_junior"
+  },
+  "target": {
+    "career_id": "equity-research",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 10\nEducation\nRelevant coursework\nExperience and Projects\n- Wrote an investment thesis with earnings forecasting and DCF valuation."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}

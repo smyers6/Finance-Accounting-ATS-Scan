@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-11",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "undergraduate_senior"
+  },
+  "target": {
+    "career_id": "asset-management",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 11\nEducation\nRelevant coursework\nExperience and Projects\n- Prepared security analysis and portfolio risk reports for a simulated student fund."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}

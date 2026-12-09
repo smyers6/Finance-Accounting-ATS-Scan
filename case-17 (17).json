@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-17",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "undergraduate_junior"
+  },
+  "target": {
+    "career_id": "commercial-and-corporate-banking",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 17\nEducation\nRelevant coursework\nExperience and Projects\n- Prepared a credit analysis memo with cash flow coverage and financial statements."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}

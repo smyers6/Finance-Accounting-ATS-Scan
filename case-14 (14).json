@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-14",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "graduate_student"
+  },
+  "target": {
+    "career_id": "quantitative-finance",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 14\nEducation\nRelevant coursework\nExperience and Projects\n- Applied probability, statistics and mathematical modeling to synthetic data using Python."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}

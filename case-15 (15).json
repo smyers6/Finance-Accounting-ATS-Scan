@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-15",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "undergraduate_junior"
+  },
+  "target": {
+    "career_id": "financial-planning-and-analysis",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 15\nEducation\nRelevant coursework\nExperience and Projects\n- Built budgeting and forecasting workbooks and performed variance analysis."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}

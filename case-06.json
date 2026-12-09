@@ -1,0 +1,25 @@
+{
+  "evaluation_id": "synthetic-06",
+  "expected": "valid input; visual formatting unassessed; eligibility not evaluated",
+  "considerations": [
+    {
+      "id": "individual-tax-individual-income-tax",
+      "name": "individual income tax",
+      "importance": "core",
+      "evidence": "Explain how individual income tax was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "individual-tax-filing-status",
+      "name": "filing status",
+      "importance": "core",
+      "evidence": "Explain how filing status was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "individual-tax-deductions",
+      "name": "deductions",
+      "importance": "core",
+      "evidence": "Explain how deductions was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "pitfall": "Do not infer professional mastery from a class project or assume missing qualifications."
+}

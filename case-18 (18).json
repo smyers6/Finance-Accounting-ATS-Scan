@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-18",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "career_changer"
+  },
+  "target": {
+    "career_id": "corporate-accounting",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 18\nEducation\nRelevant coursework\nExperience and Projects\n- Managed inventory records and reconciled vendor statements in an operations role."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-07",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "undergraduate_junior"
+  },
+  "target": {
+    "career_id": "financial-reporting",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 07\nEducation\nRelevant coursework\nExperience and Projects\n- Prepared financial statements and consolidation entries for a class project."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}

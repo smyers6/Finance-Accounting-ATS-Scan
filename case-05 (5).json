@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-05",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "undergraduate_junior"
+  },
+  "target": {
+    "career_id": "it-audit-and-technology-assurance",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 05\nEducation\nRelevant coursework\nExperience and Projects\n- Completed IT general controls coursework; analyzed access management logs in a lab."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}

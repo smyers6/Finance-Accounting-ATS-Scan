@@ -1,0 +1,25 @@
+{
+  "evaluation_id": "synthetic-11",
+  "expected": "valid input; visual formatting unassessed; eligibility not evaluated",
+  "considerations": [
+    {
+      "id": "asset-management-security-analysis",
+      "name": "security analysis",
+      "importance": "core",
+      "evidence": "Explain how security analysis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "asset-management-portfolio-concepts",
+      "name": "portfolio concepts",
+      "importance": "core",
+      "evidence": "Explain how portfolio concepts was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "asset-management-investment-thesis",
+      "name": "investment thesis",
+      "importance": "core",
+      "evidence": "Explain how investment thesis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "pitfall": "Do not infer professional mastery from a class project or assume missing qualifications."
+}

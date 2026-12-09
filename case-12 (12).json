@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-12",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "undergraduate_senior"
+  },
+  "target": {
+    "career_id": "private-equity",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 12\nEducation\nRelevant coursework\nExperience and Projects\n- Built an LBO modeling case and documented due diligence assumptions."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-19",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "mid_career"
+  },
+  "target": {
+    "career_id": "technical-accounting",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 19\nEducation\nRelevant coursework\nExperience and Projects\n- Authored accounting memoranda on revenue recognition and supported GAAP research."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}

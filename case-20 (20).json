@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-20",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "senior"
+  },
+  "target": {
+    "career_id": "financial-risk-management",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 20\nEducation\nRelevant coursework\nExperience and Projects\n- Led risk exposure reporting and stress testing for fictional financial instruments."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}

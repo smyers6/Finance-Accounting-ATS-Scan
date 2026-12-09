@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-02",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "undergraduate_sophomore"
+  },
+  "target": {
+    "career_id": "federal-tax",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 02\nEducation\nRelevant coursework\nExperience and Projects\n- Researched federal compliance and prepared a fictional tax workpaper."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}

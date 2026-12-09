@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-04",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "early_career"
+  },
+  "target": {
+    "career_id": "internal-audit",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 04\nEducation\nRelevant coursework\nExperience and Projects\n- Mapped procurement processes, performed control testing and tracked remediation."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}

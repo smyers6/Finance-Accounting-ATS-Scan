@@ -1,0 +1,25 @@
+{
+  "evaluation_id": "synthetic-05",
+  "expected": "valid input; visual formatting unassessed; eligibility not evaluated",
+  "considerations": [
+    {
+      "id": "it-audit-and-technology-assurance-it-general-controls",
+      "name": "IT general controls",
+      "importance": "core",
+      "evidence": "Explain how IT general controls was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "it-audit-and-technology-assurance-access-management",
+      "name": "access management",
+      "importance": "core",
+      "evidence": "Explain how access management was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "it-audit-and-technology-assurance-change-management",
+      "name": "change management",
+      "importance": "core",
+      "evidence": "Explain how change management was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "pitfall": "Do not infer professional mastery from a class project or assume missing qualifications."
+}

@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "evaluation_id": "synthetic-10",
+  "evaluation_date": "2026-12-08",
+  "career_id": "equity-research",
+  "profile_version": "1.0.0",
+  "career_stage": "undergraduate_junior",
+  "research_mode": "offline",
+  "research_confidence": "Limited",
+  "sources": [
+    {
+      "id": "bls-finance",
+      "url": "https://www.bls.gov/ooh/Business-and-Financial/Financial-analysts.htm",
+      "scope": "Broad analytical responsibilities only"
+    }
+  ],
+  "scores": {
+    "formatting": {
+      "extraction": {
+        "score": null,
+        "evidence": [],
+        "reason": "Pasted text; original file unavailable",
+        "deduction_id": null
+      },
+      "structure": {
+        "score": 3,
+        "evidence": [
+          "Education; Experience and Projects"
+        ],
+        "reason": "Education and combined projects headings visible",
+        "deduction_id": "formatting-structure"
+      },
+      "visual": {
+        "score": null,
+        "evidence": [],
+        "reason": "Visual layout unavailable",
+        "deduction_id": null
+      },
+      "field_clarity": {
+        "score": 2,
+        "evidence": [
+          "Education: Relevant coursework; no degree or dates supplied"
+        ],
+        "reason": "Education and role dates absent",
+        "deduction_id": "formatting-field_clarity"
+      },
+      "consistency": {
+        "score": null,
+        "evidence": [],
+        "reason": "Original document unavailable",
+        "deduction_id": null
+      }
+    },
+    "technical": {
+      "core": {
+        "score": 7.5,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "Investment thesis, earnings forecast and DCF are stated; assumptions and forecast detail unavailable",
+        "deduction_id": "technical-core"
+      },
+      "applied": {
+        "score": 3.5,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "Research report stated; forecast drivers and valuation assumptions unspecified",
+        "deduction_id": "technical-applied"
+      },
+      "tools": {
+        "score": 0,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "No named software in evidence",
+        "deduction_id": "technical-tools"
+      },
+      "terminology": {
+        "score": 2,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "Relevant terminology used in context",
+        "deduction_id": "technical-terminology"
+      },
+      "differentiators": {
+        "score": 0,
+        "evidence": [],
+        "reason": "No advanced differentiator demonstrated",
+        "deduction_id": "technical-differentiators"
+      }
+    },
+    "experience": {
+      "practical": {
+        "score": 2,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "Project rather than professional experience",
+        "deduction_id": "experience-practical"
+      },
+      "academic": {
+        "score": 2,
+        "evidence": [
+          "Relevant coursework"
+        ],
+        "reason": "Relevant coursework stated without specifics",
+        "deduction_id": "experience-academic"
+      },
+      "projects": {
+        "score": 3,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "A relevant project is stated",
+        "deduction_id": "experience-projects"
+      },
+      "transferable": {
+        "score": 1,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "Documentation or research shows transferable analysis",
+        "deduction_id": "experience-transferable"
+      },
+      "stage": {
+        "score": 1,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "Some initiative for junior stage",
+        "deduction_id": "experience-stage"
+      }
+    },
+    "bullets": {
+      "clarity": {
+        "score": 3,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "Action and output are clear",
+        "deduction_id": "bullets-clarity"
+      },
+      "specificity": {
+        "score": 2,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "Methods and scope remain sparse",
+        "deduction_id": "bullets-specificity"
+      },
+      "impact": {
+        "score": 2,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "Work product stated, no detailed result",
+        "deduction_id": "bullets-impact"
+      },
+      "conciseness": {
+        "score": 3,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "Concise wording",
+        "deduction_id": null
+      }
+    },
+    "organization": {
+      "hierarchy": {
+        "score": 3,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "Sections are distinguishable",
+        "deduction_id": "organization-hierarchy"
+      },
+      "relevance": {
+        "score": 3,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "Project directly targets selected role",
+        "deduction_id": "organization-relevance"
+      },
+      "narrative": {
+        "score": 2,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "Target direction is apparent but thin",
+        "deduction_id": "organization-narrative"
+      },
+      "supporting": {
+        "score": 1,
+        "evidence": [
+          "Wrote an investment thesis with earnings forecasting and DCF valuation."
+        ],
+        "reason": "Education and skills details incomplete",
+        "deduction_id": "organization-supporting"
+      }
+    }
+  },
+  "eligibility": "Eligibility not evaluated",
+  "diagnostics": [
+    "Pasted synthetic text only. No actual document parsing or layout assessment."
+  ],
+  "competencies": [
+    {
+      "id": "equity-research-earnings-forecasting",
+      "level": 3,
+      "evidence": [
+        "Wrote an investment thesis with earnings forecasting and DCF valuation."
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "equity-research-investment-thesis",
+      "level": 3,
+      "evidence": [
+        "Wrote an investment thesis with earnings forecasting and DCF valuation."
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "equity-research-dcf-valuation",
+      "level": 3,
+      "evidence": [
+        "Wrote an investment thesis with earnings forecasting and DCF valuation."
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "equity-research-sector-research",
+      "level": 0,
+      "evidence": [],
+      "source_ids": []
+    },
+    {
+      "id": "equity-research-financial-statements",
+      "level": 0,
+      "evidence": [],
+      "source_ids": []
+    },
+    {
+      "id": "equity-research-excel",
+      "level": 0,
+      "evidence": [],
+      "source_ids": []
+    }
+  ],
+  "overall_score": null,
+  "coverage": 84,
+  "grade": null,
+  "projections": [],
+  "sections": {
+    "Candidate context": "Synthetic undergraduate junior; no real candidate information.",
+    "Benchmark": "Editorial offline profile, not measured job demand.",
+    "Recruiting alignment": "Relevant academic project; eligibility unknown without a posting.",
+    "Section review": "Keep education; separate projects from employment and add confirmed dates.",
+    "Bullet review": "Original: Wrote an investment thesis with earnings forecasting and DCF valuation.\nRevision: Wrote an investment thesis with earnings forecasting and DCF valuation.\nKeep factual scope; ask which methods, tools and deliverables were used before strengthening wording.",
+    "Keyword gaps": "sector research; financial statements; Excel not explicitly demonstrated; do not insert without evidence.",
+    "Recruiter perspective": "Project gives a relevant conversation starter. Limited detail makes technical depth difficult to assess.",
+    "Priorities": "1. Clarify the methods used. 2. Identify the deliverable and scope. 3. Add accurate education and project dates.",
+    "Optimized structure": "Education; Projects; verified skills and experience.",
+    "Development roadmap": "Within a month, complete this educational project: Write a fictional initiation report with forecast and risks. Use synthetic data and document methodology; estimated 6\u201312 hours depending on prior knowledge.",
+    "Interview preparation": "What evidence could invalidate your thesis?",
+    "Verdict": "Provisional evaluation only; improve specific evidence and inspect original layout."
+  },
+  "limitations": [
+    "Illustrative author-assigned judgments, not an executed Codex evaluation.",
+    "No employer posting sample; no hiring probability."
+  ]
+}

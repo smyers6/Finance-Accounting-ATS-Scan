@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-06",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "undergraduate_senior"
+  },
+  "target": {
+    "career_id": "individual-tax",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 06\nEducation\nRelevant coursework\nExperience and Projects\n- Prepared fictional individual income tax returns and checked deductions in coursework."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}

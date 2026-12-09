@@ -1,0 +1,35 @@
+{
+  "formatting": {
+    "extraction": 7,
+    "structure": 5,
+    "visual": 5,
+    "field_clarity": 4,
+    "consistency": 4
+  },
+  "technical": {
+    "core": 10,
+    "applied": 6,
+    "tools": 4,
+    "terminology": 3,
+    "differentiators": 2
+  },
+  "experience": {
+    "practical": 7,
+    "academic": 4,
+    "projects": 4,
+    "transferable": 3,
+    "stage": 2
+  },
+  "bullets": {
+    "clarity": 4,
+    "specificity": 4,
+    "impact": 4,
+    "conciseness": 3
+  },
+  "organization": {
+    "hierarchy": 5,
+    "relevance": 4,
+    "narrative": 3,
+    "supporting": 3
+  }
+}

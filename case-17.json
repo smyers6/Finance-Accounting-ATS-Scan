@@ -1,0 +1,25 @@
+{
+  "evaluation_id": "synthetic-17",
+  "expected": "valid input; visual formatting unassessed; eligibility not evaluated",
+  "considerations": [
+    {
+      "id": "commercial-and-corporate-banking-credit-analysis",
+      "name": "credit analysis",
+      "importance": "core",
+      "evidence": "Explain how credit analysis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "commercial-and-corporate-banking-cash-flow-coverage",
+      "name": "cash flow coverage",
+      "importance": "core",
+      "evidence": "Explain how cash flow coverage was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "commercial-and-corporate-banking-financial-statements",
+      "name": "financial statements",
+      "importance": "core",
+      "evidence": "Explain how financial statements was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "pitfall": "Do not infer professional mastery from a class project or assume missing qualifications."
+}

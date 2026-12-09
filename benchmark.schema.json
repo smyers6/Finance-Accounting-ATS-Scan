@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "career_id",
+    "version",
+    "market",
+    "stage",
+    "sources",
+    "limitations"
+  ],
+  "properties": {
+    "career_id": {
+      "enum": [
+        "external-audit",
+        "internal-audit",
+        "financial-statement-assurance",
+        "public-accounting",
+        "corporate-accounting",
+        "technical-accounting",
+        "financial-reporting",
+        "management-accounting",
+        "cost-accounting",
+        "fund-accounting",
+        "government-and-nonprofit-accounting",
+        "accounting-information-systems",
+        "forensic-accounting",
+        "accounting-advisory",
+        "federal-tax",
+        "state-and-local-tax",
+        "international-tax",
+        "corporate-tax",
+        "partnership-and-pass-through-tax",
+        "individual-tax",
+        "transfer-pricing",
+        "tax-technology-and-automation",
+        "risk-advisory",
+        "it-audit-and-technology-assurance",
+        "sox-and-internal-controls",
+        "transaction-advisory-and-financial-due-diligence",
+        "valuation-advisory",
+        "restructuring-and-turnaround-advisory",
+        "financial-and-management-consulting",
+        "investment-banking",
+        "mergers-and-acquisitions",
+        "equity-capital-markets",
+        "debt-capital-markets",
+        "sales-and-trading",
+        "equity-research",
+        "credit-research",
+        "asset-management",
+        "private-equity",
+        "venture-capital",
+        "hedge-funds",
+        "wealth-management-and-private-banking",
+        "portfolio-management",
+        "quantitative-finance",
+        "financial-planning-and-analysis",
+        "corporate-finance",
+        "corporate-development",
+        "treasury",
+        "commercial-and-corporate-banking",
+        "financial-risk-management",
+        "financial-technology-and-financial-data-analytics"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "market": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "organization",
+          "title",
+          "url",
+          "access_date",
+          "scope"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "access_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "scope": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

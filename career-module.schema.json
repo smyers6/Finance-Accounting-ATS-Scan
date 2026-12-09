@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "parent",
+    "version",
+    "benchmark_status",
+    "alternative_titles",
+    "abbreviations",
+    "related_careers",
+    "employer_types",
+    "responsibilities",
+    "academic_background",
+    "competencies",
+    "tools",
+    "entry_expectations",
+    "experienced_expectations",
+    "certifications",
+    "transferable_experience",
+    "strong_accomplishment",
+    "weaknesses",
+    "terminology",
+    "variation",
+    "stage_adjustments",
+    "eligibility",
+    "source_ids",
+    "source_priorities",
+    "search_queries",
+    "project",
+    "interview_question"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "benchmark_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "alternative_titles": {
+      "type": "array"
+    },
+    "abbreviations": {
+      "type": "array"
+    },
+    "related_careers": {
+      "type": "array"
+    },
+    "employer_types": {
+      "type": "array"
+    },
+    "responsibilities": {
+      "type": "array"
+    },
+    "academic_background": {
+      "type": "array"
+    },
+    "competencies": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "importance",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "importance": {
+            "enum": [
+              "core",
+              "preferred",
+              "role_dependent",
+              "advanced",
+              "mandatory",
+              "differentiator"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tools": {
+      "type": "array"
+    },
+    "entry_expectations": {
+      "type": "string",
+      "minLength": 1
+    },
+    "experienced_expectations": {
+      "type": "string",
+      "minLength": 1
+    },
+    "certifications": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transferable_experience": {
+      "type": "string",
+      "minLength": 1
+    },
+    "strong_accomplishment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "weaknesses": {
+      "type": "array"
+    },
+    "terminology": {
+      "type": "array"
+    },
+    "variation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stage_adjustments": {
+      "type": "object"
+    },
+    "eligibility": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_ids": {
+      "type": "array"
+    },
+    "source_priorities": {
+      "type": "array"
+    },
+    "search_queries": {
+      "type": "array"
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interview_question": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

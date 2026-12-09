@@ -1,0 +1,2 @@
+# Privacy
+Use only your own resume or authorized candidate material. Public examples are synthetic. No telemetry, persistent database or external calls in Python. The extract command prints text to stdout, which can be sensitive: avoid shared logs or screen recordings. Keep inputs outside the repo or in ignored directories; remove generated files when finished. Do not search personal details or upload resumes to external sites. Host-agent retention policies are separate. No guarantee of anonymization: manually review before sharing.

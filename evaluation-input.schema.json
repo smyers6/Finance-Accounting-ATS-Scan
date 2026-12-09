@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "evaluation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "enum": [
+        "comprehensive_scan",
+        "job_match",
+        "multi_career",
+        "optimization",
+        "version_comparison",
+        "quick_scan",
+        "recruiter_simulation",
+        "development_roadmap",
+        "benchmark_generation",
+        "formatting_diagnostics"
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "career_stage": {
+          "enum": [
+            "high_school",
+            "undergraduate_first_year",
+            "undergraduate_sophomore",
+            "undergraduate_junior",
+            "undergraduate_senior",
+            "graduate_student",
+            "recent_graduate",
+            "entry_level",
+            "early_career",
+            "mid_career",
+            "senior",
+            "career_changer"
+          ]
+        },
+        "degree": {
+          "type": "string",
+          "minLength": 1
+        },
+        "major": {
+          "type": "string",
+          "minLength": 1
+        },
+        "graduation_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+        }
+      },
+      "required": [
+        "career_stage"
+      ],
+      "additionalProperties": false
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "career_id": {
+          "enum": [
+            "external-audit",
+            "internal-audit",
+            "financial-statement-assurance",
+            "public-accounting",
+            "corporate-accounting",
+            "technical-accounting",
+            "financial-reporting",
+            "management-accounting",
+            "cost-accounting",
+            "fund-accounting",
+            "government-and-nonprofit-accounting",
+            "accounting-information-systems",
+            "forensic-accounting",
+            "accounting-advisory",
+            "federal-tax",
+            "state-and-local-tax",
+            "international-tax",
+            "corporate-tax",
+            "partnership-and-pass-through-tax",
+            "individual-tax",
+            "transfer-pricing",
+            "tax-technology-and-automation",
+            "risk-advisory",
+            "it-audit-and-technology-assurance",
+            "sox-and-internal-controls",
+            "transaction-advisory-and-financial-due-diligence",
+            "valuation-advisory",
+            "restructuring-and-turnaround-advisory",
+            "financial-and-management-consulting",
+            "investment-banking",
+            "mergers-and-acquisitions",
+            "equity-capital-markets",
+            "debt-capital-markets",
+            "sales-and-trading",
+            "equity-research",
+            "credit-research",
+            "asset-management",
+            "private-equity",
+            "venture-capital",
+            "hedge-funds",
+            "wealth-management-and-private-banking",
+            "portfolio-management",
+            "quantitative-finance",
+            "financial-planning-and-analysis",
+            "corporate-finance",
+            "corporate-development",
+            "treasury",
+            "commercial-and-corporate-banking",
+            "financial-risk-management",
+            "financial-technology-and-financial-data-analytics"
+          ]
+        },
+        "market": {
+          "type": "string",
+          "minLength": 1
+        },
+        "job_title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "employer": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "alternative_careers": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "external-audit",
+              "internal-audit",
+              "financial-statement-assurance",
+              "public-accounting",
+              "corporate-accounting",
+              "technical-accounting",
+              "financial-reporting",
+              "management-accounting",
+              "cost-accounting",
+              "fund-accounting",
+              "government-and-nonprofit-accounting",
+              "accounting-information-systems",
+              "forensic-accounting",
+              "accounting-advisory",
+              "federal-tax",
+              "state-and-local-tax",
+              "international-tax",
+              "corporate-tax",
+              "partnership-and-pass-through-tax",
+              "individual-tax",
+              "transfer-pricing",
+              "tax-technology-and-automation",
+              "risk-advisory",
+              "it-audit-and-technology-assurance",
+              "sox-and-internal-controls",
+              "transaction-advisory-and-financial-due-diligence",
+              "valuation-advisory",
+              "restructuring-and-turnaround-advisory",
+              "financial-and-management-consulting",
+              "investment-banking",
+              "mergers-and-acquisitions",
+              "equity-capital-markets",
+              "debt-capital-markets",
+              "sales-and-trading",
+              "equity-research",
+              "credit-research",
+              "asset-management",
+              "private-equity",
+              "venture-capital",
+              "hedge-funds",
+              "wealth-management-and-private-banking",
+              "portfolio-management",
+              "quantitative-finance",
+              "financial-planning-and-analysis",
+              "corporate-finance",
+              "corporate-development",
+              "treasury",
+              "commercial-and-corporate-banking",
+              "financial-risk-management",
+              "financial-technology-and-financial-data-analytics"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "career_id",
+        "market"
+      ],
+      "additionalProperties": false
+    },
+    "resume": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "enum": [
+            "text",
+            "markdown",
+            "pdf",
+            "docx",
+            "json"
+          ]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "format",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "job_description": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "research": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "live",
+            "offline",
+            "limited"
+          ]
+        },
+        "minimum_sources": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "report_detail": {
+          "enum": [
+            "comprehensive",
+            "quick"
+          ]
+        },
+        "output_format": {
+          "enum": [
+            "markdown",
+            "json"
+          ]
+        },
+        "bullet_limit": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "evaluation_id",
+    "mode",
+    "candidate",
+    "target",
+    "resume",
+    "research"
+  ],
+  "additionalProperties": false
+}

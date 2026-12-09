@@ -1,0 +1,1420 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "skill_version": {
+      "const": "1.0.0"
+    },
+    "evaluation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluation_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "career_id": {
+      "enum": [
+        "external-audit",
+        "internal-audit",
+        "financial-statement-assurance",
+        "public-accounting",
+        "corporate-accounting",
+        "technical-accounting",
+        "financial-reporting",
+        "management-accounting",
+        "cost-accounting",
+        "fund-accounting",
+        "government-and-nonprofit-accounting",
+        "accounting-information-systems",
+        "forensic-accounting",
+        "accounting-advisory",
+        "federal-tax",
+        "state-and-local-tax",
+        "international-tax",
+        "corporate-tax",
+        "partnership-and-pass-through-tax",
+        "individual-tax",
+        "transfer-pricing",
+        "tax-technology-and-automation",
+        "risk-advisory",
+        "it-audit-and-technology-assurance",
+        "sox-and-internal-controls",
+        "transaction-advisory-and-financial-due-diligence",
+        "valuation-advisory",
+        "restructuring-and-turnaround-advisory",
+        "financial-and-management-consulting",
+        "investment-banking",
+        "mergers-and-acquisitions",
+        "equity-capital-markets",
+        "debt-capital-markets",
+        "sales-and-trading",
+        "equity-research",
+        "credit-research",
+        "asset-management",
+        "private-equity",
+        "venture-capital",
+        "hedge-funds",
+        "wealth-management-and-private-banking",
+        "portfolio-management",
+        "quantitative-finance",
+        "financial-planning-and-analysis",
+        "corporate-finance",
+        "corporate-development",
+        "treasury",
+        "commercial-and-corporate-banking",
+        "financial-risk-management",
+        "financial-technology-and-financial-data-analytics"
+      ]
+    },
+    "profile_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "career_stage": {
+      "enum": [
+        "high_school",
+        "undergraduate_first_year",
+        "undergraduate_sophomore",
+        "undergraduate_junior",
+        "undergraduate_senior",
+        "graduate_student",
+        "recent_graduate",
+        "entry_level",
+        "early_career",
+        "mid_career",
+        "senior",
+        "career_changer"
+      ]
+    },
+    "research_mode": {
+      "enum": [
+        "live",
+        "offline",
+        "limited"
+      ]
+    },
+    "research_confidence": {
+      "enum": [
+        "High",
+        "Moderate",
+        "Limited",
+        "Insufficient"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "scope"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "scores": {
+      "type": "object",
+      "properties": {
+        "formatting": {
+          "type": "object",
+          "properties": {
+            "extraction": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "structure": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "visual": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "field_clarity": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "consistency": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "extraction",
+            "structure",
+            "visual",
+            "field_clarity",
+            "consistency"
+          ],
+          "additionalProperties": false
+        },
+        "technical": {
+          "type": "object",
+          "properties": {
+            "core": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "applied": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "tools": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "terminology": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "differentiators": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "core",
+            "applied",
+            "tools",
+            "terminology",
+            "differentiators"
+          ],
+          "additionalProperties": false
+        },
+        "experience": {
+          "type": "object",
+          "properties": {
+            "practical": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "academic": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "projects": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "transferable": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "stage": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "practical",
+            "academic",
+            "projects",
+            "transferable",
+            "stage"
+          ],
+          "additionalProperties": false
+        },
+        "bullets": {
+          "type": "object",
+          "properties": {
+            "clarity": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "specificity": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "impact": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "conciseness": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "clarity",
+            "specificity",
+            "impact",
+            "conciseness"
+          ],
+          "additionalProperties": false
+        },
+        "organization": {
+          "type": "object",
+          "properties": {
+            "hierarchy": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "relevance": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "narrative": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            },
+            "supporting": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.25
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deduction_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "score",
+                "evidence",
+                "reason",
+                "deduction_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "hierarchy",
+            "relevance",
+            "narrative",
+            "supporting"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "formatting",
+        "technical",
+        "experience",
+        "bullets",
+        "organization"
+      ],
+      "additionalProperties": false
+    },
+    "eligibility": {
+      "enum": [
+        "Meets stated requirements",
+        "Potentially eligible",
+        "Additional confirmation required",
+        "Does not meet a stated requirement",
+        "Eligibility not evaluated"
+      ]
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "competencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "id",
+          "level",
+          "evidence",
+          "source_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "overall_score": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "coverage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "grade": {
+      "anyOf": [
+        {
+          "enum": [
+            "A+",
+            "A",
+            "A-",
+            "B+",
+            "B",
+            "B-",
+            "C+",
+            "C",
+            "C-",
+            "D",
+            "F"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "projections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "assumptions": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "score",
+          "assumptions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sections": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "skill_version",
+    "evaluation_id",
+    "evaluation_date",
+    "career_id",
+    "profile_version",
+    "career_stage",
+    "research_mode",
+    "research_confidence",
+    "sources",
+    "scores",
+    "eligibility",
+    "diagnostics",
+    "competencies",
+    "overall_score",
+    "coverage",
+    "grade",
+    "projections",
+    "sections",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

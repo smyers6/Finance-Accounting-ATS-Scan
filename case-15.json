@@ -1,0 +1,25 @@
+{
+  "evaluation_id": "synthetic-15",
+  "expected": "valid input; visual formatting unassessed; eligibility not evaluated",
+  "considerations": [
+    {
+      "id": "financial-planning-and-analysis-budgeting",
+      "name": "budgeting",
+      "importance": "core",
+      "evidence": "Explain how budgeting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "financial-planning-and-analysis-forecasting",
+      "name": "forecasting",
+      "importance": "core",
+      "evidence": "Explain how forecasting was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "financial-planning-and-analysis-variance-analysis",
+      "name": "variance analysis",
+      "importance": "core",
+      "evidence": "Explain how variance analysis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "pitfall": "Do not infer professional mastery from a class project or assume missing qualifications."
+}

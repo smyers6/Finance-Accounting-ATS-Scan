@@ -1,0 +1,46 @@
+test_bad_date (test_ats.TestATS.test_bad_date) ... ok
+test_compare (test_ats.TestATS.test_compare) ... ok
+test_compare_different_role (test_ats.TestATS.test_compare_different_role) ... ok
+test_corrupt_pdf (test_ats.TestATS.test_corrupt_pdf) ... invalid pdf header: b'not p'
+EOF marker not found
+EOF marker not found
+ok
+test_docx (test_ats.TestATS.test_docx) ... ok
+test_duplicate_deduction (test_ats.TestATS.test_duplicate_deduction) ... ok
+test_empty (test_ats.TestATS.test_empty) ... ok
+test_excess (test_ats.TestATS.test_excess) ... ok
+test_full_score (test_ats.TestATS.test_full_score) ... ok
+test_grade_boundaries (test_ats.TestATS.test_grade_boundaries) ... ok
+test_grade_invalid (test_ats.TestATS.test_grade_invalid) ... ok
+test_inputs (test_ats.TestATS.test_inputs) ... ok
+test_json (test_ats.TestATS.test_json) ... ok
+test_missing_category (test_ats.TestATS.test_missing_category) ... ok
+test_missing_evidence (test_ats.TestATS.test_missing_evidence) ... ok
+test_missing_input (test_ats.TestATS.test_missing_input) ... ok
+test_module_schemas (test_ats.TestATS.test_module_schemas) ... ok
+test_modules (test_ats.TestATS.test_modules) ... ok
+test_negative (test_ats.TestATS.test_negative) ... ok
+test_offline_confidence (test_ats.TestATS.test_offline_confidence) ... ok
+test_partial (test_ats.TestATS.test_partial) ... ok
+test_partial_projection (test_ats.TestATS.test_partial_projection) ... ok
+test_pdf (test_ats.TestATS.test_pdf) ... ok
+test_precision (test_ats.TestATS.test_precision) ... ok
+test_private_paths (test_ats.TestATS.test_private_paths) ... ok
+test_report (test_ats.TestATS.test_report) ... ok
+test_role_differences (test_ats.TestATS.test_role_differences) ... ok
+test_samples (test_ats.TestATS.test_samples) ... ok
+test_text (test_ats.TestATS.test_text) ... ok
+test_traversal (test_ats.TestATS.test_traversal) ... ok
+test_unknown_career (test_ats.TestATS.test_unknown_career) ... ok
+test_unknown_source (test_ats.TestATS.test_unknown_source) ... ok
+test_unsupported (test_ats.TestATS.test_unsupported) ... ok
+test_weights (test_ats.TestATS.test_weights) ... ok
+test_wrong_competency (test_ats.TestATS.test_wrong_competency) ... ok
+test_wrong_coverage (test_ats.TestATS.test_wrong_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.480s
+
+OK
+
+Executed locally with Python 3.13.5. Command: python -m unittest discover -s tests -v (from Skill directory). 36 test methods; 0 failures. Model evaluations: 0. Hosted CI: not run. PDF test covers blank and corrupt PDF, not text-bearing or multicolumn PDFs. DOCX test covers paragraphs, table and header warning. No independent employer validation.

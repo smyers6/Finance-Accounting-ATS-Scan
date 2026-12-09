@@ -1,0 +1,25 @@
+{
+  "evaluation_id": "synthetic-13",
+  "expected": "valid input; visual formatting unassessed; eligibility not evaluated",
+  "considerations": [
+    {
+      "id": "venture-capital-market-sizing",
+      "name": "market sizing",
+      "importance": "core",
+      "evidence": "Explain how market sizing was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "venture-capital-unit-economics",
+      "name": "unit economics",
+      "importance": "core",
+      "evidence": "Explain how unit economics was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    },
+    {
+      "id": "venture-capital-startup-analysis",
+      "name": "startup analysis",
+      "importance": "core",
+      "evidence": "Explain how startup analysis was used, the underlying inputs, and the resulting deliverable; a standalone keyword is not applied evidence."
+    }
+  ],
+  "pitfall": "Do not infer professional mastery from a class project or assume missing qualifications."
+}

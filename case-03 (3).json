@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-03",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "undergraduate_junior"
+  },
+  "target": {
+    "career_id": "external-audit",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 03\nEducation\nRelevant coursework\nExperience and Projects\n- Tested synthetic internal controls and documented audit evidence for financial statements."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}

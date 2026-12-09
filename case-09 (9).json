@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "synthetic-09",
+  "mode": "comprehensive_scan",
+  "candidate": {
+    "career_stage": "undergraduate_junior"
+  },
+  "target": {
+    "career_id": "investment-banking",
+    "market": "US"
+  },
+  "resume": {
+    "format": "text",
+    "content": "SYNTHETIC CANDIDATE 09\nEducation\nRelevant coursework\nExperience and Projects\n- Built a DCF valuation and comparable companies analysis for a fictional firm."
+  },
+  "research": {
+    "mode": "offline"
+  }
+}
