@@ -27,7 +27,8 @@ METRIC_RE = re.compile(
 DATE_RE = re.compile(r"\b(?:19|20)\d{2}\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(?:19|20)\d{2}\b", re.I)
 EMAIL_RE = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
 PHONE_RE = re.compile(r"(?<!\w)(?:\+?1[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}(?!\w)")
-URL_RE = re.compile(r"https?://|www\.", re.I)
+URL_VALUE_RE = re.compile(r"(?:https?://|www\.)\S+", re.I)
+LINKEDIN_URL_RE = re.compile(r"(?:https?://)?(?:www\.)?linkedin\.com/\S+", re.I)
 
 ACTION_VERBS = {
     "analyzed", "automated", "built", "calculated", "created", "developed", "designed",
@@ -40,6 +41,14 @@ WEAK_PHRASES = ("responsible for", "duties included", "helped with", "worked on"
 
 def load_aliases() -> dict[str, list[str]]:
     return json.loads(ALIASES_PATH.read_text(encoding="utf-8"))
+
+
+def redact_contact_values(text: str) -> str:
+    """Mask direct contact details before excerpts or bullet text are returned."""
+    value = EMAIL_RE.sub("[email redacted]", text)
+    value = PHONE_RE.sub("[phone redacted]", value)
+    value = LINKEDIN_URL_RE.sub("[profile URL redacted]", value)
+    return URL_VALUE_RE.sub("[URL redacted]", value)
 
 
 def normalize_heading(line: str) -> str:
@@ -82,7 +91,7 @@ def find_skill_evidence(text: str, aliases: dict[str, list[str]] | None = None) 
         for line_number, line in enumerate(lines, start=1):
             matched = next((term for term in terms if _term_pattern(term).search(line)), None)
             if matched:
-                hits.append({"line": line_number, "matched_term": matched, "excerpt": line.strip()[:240]})
+                hits.append({"line": line_number, "matched_term": matched, "excerpt": redact_contact_values(line.strip())[:240]})
         if hits:
             evidence[skill_id] = hits
     return evidence
@@ -95,7 +104,7 @@ def analyze_resume_text(text: str) -> dict[str, Any]:
     sections = extract_sections(text)
     found_sections = [name for name, values in sections.items() if name != "unclassified" and values]
     bullets = [
-        {"line": number, "text": line.strip()}
+        {"line": number, "text": redact_contact_values(line.strip())}
         for number, line in enumerate(lines, start=1)
         if BULLET_RE.match(line)
     ]
@@ -160,7 +169,7 @@ def analyze_resume_text(text: str) -> dict[str, Any]:
         "contact_presence": {
             "email_present": bool(EMAIL_RE.search(text)),
             "phone_present": bool(PHONE_RE.search(text)),
-            "url_present": bool(URL_RE.search(text)),
+            "url_present": bool(URL_VALUE_RE.search(text) or LINKEDIN_URL_RE.search(text)),
             "linkedin_present": bool(re.search(r"linkedin\.com", text, re.I)),
         },
         "date_years_detected": sorted(set(DATE_RE.findall(text))),
