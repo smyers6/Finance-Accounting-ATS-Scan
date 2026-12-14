@@ -76,7 +76,20 @@ with sync_playwright() as pw:
     act('privacy');act('erase');p.wait_for_selector('.hero');p.reload();p.wait_for_selector('.hero')
     act('paste');p.fill('#input','Education\nNorth University\nExperience\n• Built 42 models');act('create')
     p.wait_for_selector('.score');p.reload();p.wait_for_selector('.hero')
+    proof=[]
+    for i,rating in enumerate([5,8,10],1):
+        act('preview',i)
+        assert 'Alex Jones' in p.inner_text('#preview')
+        assert f'{rating}/10' in p.inner_text('.margin')
+        proof.append(p.inner_text('#preview .marked'))
+        shot('example-'+str(i))
+    assert len(set(proof))==3 and '$8,400' in proof[-1]
     act('sample');p.wait_for_selector('.score')
+    for i,rating in enumerate([5,8,10],1):
+        act('open',i)
+        assert p.inner_text('#doc .marked')==proof[i-1]
+        assert f'{rating}/10' in p.inner_text('.panel .exampleNote')
+        assert '/ 100' in p.inner_text('.score')
     for w in [1440,1280,1024,768,390]:
         size(w);shot('review-'+str(w))
     act("switch");p.wait_for_selector(".panel");shot("mobile-notes");axe()

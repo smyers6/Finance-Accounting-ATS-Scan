@@ -775,3 +775,7 @@ footer a {
 .criteria details{padding:12px 0}
 .criterion{padding:16px 0 0 22px}
 .criterion small{margin-top:4px}
+.proof .tabs button{padding-inline:4px;font-size:clamp(13px,1.15vw,16px)}
+.panel>.exampleNote{padding:16px;margin-bottom:20px;background:#edf2f6;color:var(--navy)}
+.panel>.exampleNote b{display:block;margin-bottom:4px}
+@media(max-width:365px){.proof .tabs button{font-size:12px;padding-inline:1px}}

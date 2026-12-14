@@ -129,24 +129,33 @@ try {
 } catch {
   note("Storage unavailable. This tab is temporary.");
 }
-const sample = (i) => `Jordan Ellis
+const examples = [
+  { rating: 5, bullet: "Reviewed vendor invoices for duplicate charges.", note: "The task is clear. How many invoices did Alex check, and how?" },
+  { rating: 8, bullet: "Matched 240 vendor invoices against payment records in Excel to check for duplicates.", note: "Now we know the volume and the method. What did Alex find?" },
+  { rating: 10, bullet: "Matched 240 vendor invoices against payment records in Excel, catching 6 duplicates and preventing $8,400 in overpayments.", note: "Six duplicates show what Alex caught. The $8,400 shows why it mattered." }
+];
+function exampleNote(i) {
+  const item = examples[i];
+  return `<div class="exampleNote"><b>Sample bullet · ${item.rating}/10</b><div>${esc(item.note)}</div></div>`;
+}
+const sample = (i) => `Alex Jones
 Chicago, IL   ·   Fictional sample
 Education
 North Lake University · May 2028
 B.S. in Accounting   /   GPA 3.7
 Experience
 Accounting Intern   ·   Lakeview Supply
-${i > 1 ? "• Reconciled 42 vendor accounts in Excel and flagged duplicate invoices." : "• Helped with vendor accounts and invoices."}
+• ${examples[i].bullet}
 • Prepared monthly schedules for the accounting team.
 Projects
 Audit case   /   Student Accounting Society
-${i > 0 ? "• Tested internal controls and traced journal entries to source documents." : "• Worked on an audit case."}
+• Tested internal controls and traced journal entries to source documents.
 • Reviewed financial statements with a four-person team.
 Leadership
 Treasurer   ·   Campus Volunteer Club
 • Managed the annual budget and presented quarterly updates.
 Skills
-Excel, ${i ? "SQL, Power BI, " : ""}financial reporting`;
+Excel, SQL, Power BI, financial reporting`;
 const drop = () =>
   `<div class="drop"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M3 14v6h18v-6"/></svg><div><strong>Drop your resume here</strong><small>PDF or TXT · up to 10 MB</small></div>${btn("upload", "Choose file", "primary")}</div>`;
 function landing() {
@@ -154,9 +163,9 @@ function landing() {
  <p>Compare revisions, check your resume against a job posting and see which lines need work.</p>
  ${drop()}<div class="choices">${btn("sample", "Try a sample resume →", "link")}${btn("paste", "Paste text", "link")}</div>
  <small>Processed in this browser. ${saved ? "Local saving is on." : "Nothing is saved unless you choose to keep it."}</small></section>
- <section class="proof"><div class="tabs">${[1, 2, 3].map((i) => btn("preview", "Draft " + i, i === 3 ? "active" : "", i)).join("")}</div><div id="preview"></div></section></div>
+ <section class="proof"><div class="tabs">${[1, 2, 3].map((i) => btn("preview", "Draft " + i + " · " + examples[i-1].rating + "/10", i === 1 ? "active" : "", i)).join("")}</div><div id="preview" aria-live="polite"></div></section></div>
  <footer>${btn("method", "How scoring works", "link")}${btn("profiles", "50 career profiles", "link")}<a href="https://github.com/smyers6/Finance-Accounting-ATS-Scan" target="_blank" rel="noreferrer">GitHub</a></footer>`;
-  preview(3);
+  preview(1);
 }
 function preview(i) {
   document
@@ -164,7 +173,7 @@ function preview(i) {
     .forEach((b) => b.classList.toggle("active", b.dataset.v == i));
   $("#preview").innerHTML =
     paper(sample(i - 1), 8, true) +
-    `<div class="margin"><b>${i == 3 ? "Revision" : "Review"} · Line 8</b><div>${i == 3 ? "“Reconciled” names the work. The account count shows its scope." : "What did you do with the accounts? Name the task and the tool you used."}</div></div>`;
+    `<div class="margin">${exampleNote(i-1)}</div>`;
 }
 function paper(text, mark = 0, short = false) {
   return `<div class="sheet">${text
@@ -252,7 +261,7 @@ async function readFile(f) {
 }
 async function renderDoc(el, d) {
   if (!d.file || (textMode && screen !== "Compare")) {
-    el.innerHTML = paper(d.text, highlight);
+    el.innerHTML = paper(d.text, highlight || (d.example !== undefined && screen === "Review" ? 8 : 0));
     let sheet = el.firstChild;
     sheet.style.width = zoom * 100 + "%";
     sheet.style.fontSize = zoom + "em";
@@ -431,7 +440,7 @@ function review(d) {
   const f = findings(d),
     a = d.a;
   return (
-    breakdown(d) +
+    (d.example !== undefined ? exampleNote(d.example) : "") + breakdown(d) +
     `<details><summary>Reading order &amp; skills</summary><p>${a.word_count} words · ${a.bullets.length} bullets · ${a.line_count} lines</p><p>Headings found · ${esc(a.recognized_sections.join(", ") || "None")}</p><p>Skill terms · ${esc(Object.keys(a.skill_evidence).join(", ") || "None recognized")}</p><p>Verify columns, fonts and missing lines against your original.</p>${btn("text", "See extracted text")}</details>
  <h2>Review notes <small>${f.filter((_, i) => !d.status[i]).length} open</small></h2>${f.map((x, i) => `<div class="finding"><div class="split"><b>${x.level}</b>${x.line ? btn("line", "Line " + x.line + " ›", "link", x.line) : "Document"}</div><blockquote>${esc(x.quote)}</blockquote><p>${esc(x.msg)}</p>${x.line ? btn("edit", "Edit bullet", "", x.line) : ""} ${btn("resolve", d.status[i] ? "Reopen" : "Mark reviewed", "link", i)}</div>`).join("") || "No automatic flags. Check the original layout."}`
   );
@@ -781,8 +790,9 @@ async function action(a, v) {
         state.job = 1;
       }
       for (let i = 0; i < 3; i++)
-        await add({ text: sample(i), source: "Sample resume · " + (i + 1) });
-      openDraft(state.active);
+        await add({ text: sample(i), source: "Sample bullet · " + examples[i].rating + "/10", example:i });
+      oldId=state.drafts.at(-3).id;newId=state.active;
+      openDraft(oldId);
     } finally {
       busy = false;
     }
