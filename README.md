@@ -37,9 +37,9 @@ Extract the repository and open its root. Python 3.10+ is required.
 
     cd finance-accounting-ats-scan
     py -m venv .venv
-    .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt
-    .\\.venv\\Scripts\\python.exe scripts/ats.py check-modules
-    .\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+    .\.venv\Scripts\python.exe scripts/ats.py check-modules
+    .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 
 ## v2 commands
 
