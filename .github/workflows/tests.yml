@@ -23,3 +23,5 @@ jobs:
       - run: python scripts/ats.py analyze-resume examples/resumes/sample-student.txt
       - run: python scripts/ats.py match-job examples/resumes/sample-student.txt examples/jobs/audit-internship.txt
       - run: python scripts/ats.py bullet-check "Built a Python accounting tool" --limit 125
+      - run: python scripts/ats.py rewrite-audit "Reviewed 120 transactions" "Analyzed 120 transactions"
+      - run: python scripts/ats.py compare-resumes examples/resumes/sample-student.txt examples/resumes/sample-student.txt

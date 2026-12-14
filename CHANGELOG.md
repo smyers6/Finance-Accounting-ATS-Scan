@@ -5,6 +5,8 @@
 - Added maintained finance and accounting skill aliases.
 - Added job-description skill extraction and transparent required/preferred coverage.
 - Added exact character counting, numeric-claim rewrite auditing, and text-level resume comparison.
+- Added line-level resume version comparison with added/removed bullet reporting.
+- Redacted contact values from resume analysis excerpts and comparison output.
 - Added synthetic job descriptions and resume examples.
 - Expanded the reusable Agent Skill and documentation.
 - Preserved the v1 scoring rubric, 50 career profiles, schemas, and existing tests.

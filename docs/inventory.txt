@@ -13,6 +13,7 @@ docs/privacy-review.md
 docs/release.md
 docs/test-results.txt
 docs/v2-status.md
+docs/v2-test-results.txt
 finance-accounting-ats-scan/SKILL.md
 finance-accounting-ats-scan/examples/adversarial.md
 finance-accounting-ats-scan/examples/expectations/case-01.json

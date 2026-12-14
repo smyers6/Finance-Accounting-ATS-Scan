@@ -37,9 +37,9 @@ Extract the repository and open its root. Python 3.10+ is required.
 
     cd finance-accounting-ats-scan
     py -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-    .\.venv\Scripts\python.exe scripts/ats.py check-modules
-    .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+    .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt
+    .\\.venv\\Scripts\\python.exe scripts/ats.py check-modules
+    .\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v
 
 ## v2 commands
 
@@ -67,6 +67,8 @@ Local utilities make no network calls. Resume analysis returns contact-presence 
 
 Visual layout inspection, OCR, proprietary ATS testing, semantic matching, full eligibility extraction, native resume editing, and genuine Agent model evaluations are not implemented in this development increment. See docs/v2-status.md.
 
-## Contributing and testing
+## Testing
 
-Run python -m unittest discover -s tests -v from the Skill directory. GitHub Actions is configured for pushes and pull requests. Check the actual Actions run before reporting hosted CI success. Preserve the MIT license and original career profiles.
+The v2 development branch passed 58 automated test methods across Ubuntu and Windows using Python 3.10 and 3.12. See docs/v2-test-results.txt. GitHub Actions is configured for pushes and pull requests; verify future runs before describing them as passing.
+
+Run python -m unittest discover -s tests -v from the Skill directory. Preserve the MIT license and original career profiles.

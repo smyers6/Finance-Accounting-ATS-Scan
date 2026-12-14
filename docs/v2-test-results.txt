@@ -1,0 +1,29 @@
+Finance & Accounting ATS Scan v2 development validation
+=====================================================
+
+Commit: 98e8402771385ada70749d57128e7c9ca77b8720
+Branch: feat/ats-scan-v2
+Workflow: Local utilities
+GitHub Actions run: 49392061398 (run number 10)
+Result: SUCCESS
+
+Matrix results:
+- ubuntu-latest / Python 3.10: 58 tests, 0 failures.
+- ubuntu-latest / Python 3.12: 58 tests, 0 failures.
+- windows-latest / Python 3.10: 58 tests, 0 failures.
+- windows-latest / Python 3.12: 58 tests, 0 failures.
+
+Each matrix job ran:
+  python -m unittest discover -s tests -v
+  python scripts/ats.py check-modules
+  python scripts/ats.py analyze-resume examples/resumes/sample-student.txt
+  python scripts/ats.py match-job examples/resumes/sample-student.txt examples/jobs/audit-internship.txt
+  python scripts/ats.py bullet-check "Built a Python accounting tool" --limit 125
+
+The 58 test methods include the original 36 regression tests and 22 v2 tests. The v2 tests cover text section recognition, contact-value redaction, skill aliases, job requirement classification, job coverage arithmetic, exact character counts, bullet diagnostics, numeric rewrite checks, and line-level resume version comparison.
+
+Limitations:
+- These are deterministic software tests on synthetic fixtures.
+- No genuine model/Agent evaluation was run.
+- No real employer ATS platform was tested.
+- The results do not establish hiring prediction accuracy or real-world fairness.
