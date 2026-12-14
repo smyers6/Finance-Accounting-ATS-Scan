@@ -41,6 +41,12 @@ class TestResumeIntelligence(unittest.TestCase):
         evidence = find_skill_evidence("jordan@example.test | Excel")
         self.assertNotIn("jordan@example.test", str(evidence))
 
+    def test_phone_and_profile_urls_are_redacted(self):
+        phone_evidence = find_skill_evidence("555-010-2020 | Excel")
+        profile_evidence = find_skill_evidence("linkedin.com/in/jordan | Excel")
+        self.assertNotIn("555-010-2020", str(phone_evidence))
+        self.assertNotIn("linkedin.com/in/jordan", str(profile_evidence))
+
     def test_bullet_output_redacts_contact_values(self):
         result = analyze_resume_text("EXPERIENCE\n• Used Excel; contact jordan@example.test")
         self.assertNotIn("jordan@example.test", str(result))
