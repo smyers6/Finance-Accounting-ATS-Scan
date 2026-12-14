@@ -8,7 +8,7 @@
   "tableau": ["tableau"],
   "financial-modeling": ["financial modeling", "financial modelling", "financial models"],
   "valuation": ["valuation", "discounted cash flow", "dcf", "comparable company analysis", "precedent transactions", "trading comparables"],
-  "financial-statement-analysis": ["financial statement analysis", "financial statements", "financial reporting"],
+  "financial-statement-analysis": ["financial statement analysis", "financial reporting"],
   "gaap": ["gaap", "generally accepted accounting principles"],
   "journal-entries": ["journal entry", "journal entries", "journalizing"],
   "general-ledger": ["general ledger", "general-ledger", "gl accounting"],
