@@ -761,3 +761,17 @@ footer a {
   }
 }
 .sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;margin:0}
+.grade{font:32px var(--serif);color:var(--navy)}
+.score{margin:0}
+.score strong{font-size:40px}
+.target button{white-space:normal;text-align:left}
+.criteria{margin:18px 0 0}
+.criteria summary{display:grid;align-items:center;grid-template-columns:16px 1fr auto;gap:6px}
+.criteria summary::before{content:"›";font-size:20px;line-height:1}
+.criteria details[open] summary::before{transform:rotate(90deg)}
+.criteria progress{grid-column:2/4;border:0;height:5px;width:100%;accent-color:var(--navy)}
+.criteria progress::-webkit-progress-bar{background:#e4e8eb}
+.criteria progress::-webkit-progress-value{background:var(--navy)}
+.criteria details{padding:12px 0}
+.criterion{padding:16px 0 0 22px}
+.criterion small{margin-top:4px}

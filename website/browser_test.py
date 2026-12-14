@@ -69,6 +69,9 @@ with sync_playwright() as pw:
     act('export')
     with p.expect_download() as info:act('download',2)
     assert json.loads(info.value.path().read_text())['draft']=='Draft 1'
+    analysis=json.loads(info.value.path().read_text())['analysis']
+    assert analysis['summary']['coverage']==100 and analysis['summary']['grade'] and sum(map(len,analysis['scores'].values()))==23
+    assert analysis['visual_layout_assessment'].startswith('PDF')
     other=b.new_page();other.goto(url);other.wait_for_selector('.hero');other.close()
     act('privacy');act('erase');p.wait_for_selector('.hero');p.reload();p.wait_for_selector('.hero')
     act('paste');p.fill('#input','Education\nNorth University\nExperience\n• Built 42 models');act('create')
@@ -78,6 +81,7 @@ with sync_playwright() as pw:
         size(w);shot('review-'+str(w))
     act("switch");p.wait_for_selector(".panel");shot("mobile-notes");axe()
     act('nav','Profiles');assert p.locator('#role option').count()==50
+    p.select_option('#role','1');p.wait_for_selector('#notice:empty',state='attached');act('nav','Review');p.wait_for_selector('.target:has-text("Internal Audit")');assert '/ 100' in p.inner_text('.score')
     act('nav','Progress');assert p.locator('circle').count()==3
     act('nav','Compare');p.select_option('#old','1');p.wait_for_selector('.gain');shot('mobile-compare')
     size(1280);shot('compare')

@@ -208,7 +208,7 @@ async function readFile(f) {
   if (!/\.pdf$/i.test(f.name))
     throw Error("Export your document as PDF or plain text first.");
   const doc = await pdf(f),
-    pages = [];
+    pages = [], layout={count:0,sized:0,inside:0,margin:0};
   try {
     if (doc.numPages > 12) throw Error("Please limit the PDF to 12 pages.");
     for (let i = 1; i <= doc.numPages; i++) {
@@ -217,6 +217,14 @@ async function readFile(f) {
         out = "";
       for (let item of (await page.getTextContent()).items) {
         if (!item.transform) continue;
+        if(item.str.trim()){
+          const [l,b,r,t]=page.view, x=item.transform[4],y=item.transform[5],h=Math.abs(item.height);
+          const inset=Math.min(x-l,r-x-item.width,y-b,t-y-h);
+          layout.count++;
+          if(h>=9&&h<=24)layout.sized++;
+          if(inset>=-1)layout.inside++;
+          if(inset>=12)layout.margin++;
+        }
         if (
           last &&
           Math.abs(item.transform[5] - last) > 3 &&
@@ -236,7 +244,7 @@ async function readFile(f) {
       text: pages.join("\n"),
       source: f.name,
       file: f,
-      pages: pages.length,
+      pages: pages.length, layout,
     };
   } finally {
     await doc.destroy();
@@ -285,7 +293,7 @@ async function add(input) {
   )
     throw Error("Use readable text up to 50,000 characters and 1,500 lines.");
   note("Checking resume text…", true);
-  const a = await run("analyze", text);
+  const a = await scoreDraft(input);
   let id = ++state.seq;
   state.drafts.push({
     ...input,
@@ -361,28 +369,25 @@ const point = (d) =>
   d.a.summary.coverage
     ? d.a.summary.earned + " / " + d.a.summary.coverage
     : "Unassessed";
+function scoreDraft(d,role=state.role,stage=state.stage){
+ return run("analyze",d.text,roles[role],stage,d.layout||null)
+}
+async function rescore(role,stage){
+ busy=true;note("Scoring drafts for "+roles[role].name+"…",true);
+ try{
+ const results=[]
+ for(const d of state.drafts){
+ if(d.file&&!d.layout)d.layout=(await extract(d.file)).layout
+ results.push(await scoreDraft(d,role,stage))
+ }
+ state.role=role;state.stage=stage
+ state.drafts.forEach((d,i)=>{if(d.a.method!=="Studio 2")d.status={};d.a=results[i]})
+ await persist();note("")
+ }finally{busy=false}
+}
 function advice(b) {
-  if (b.generic_phrases.length)
-    return (
-      "Replace “" +
-      b.generic_phrases[0] +
-      "” with the action you took. Identify the work product and who used it."
-    );
-  if (!b.starts_with_recognized_action_verb)
-    return "Check the opening verb. If it already describes your contribution precisely, keep it.";
-  if (b.characters > 150)
-    return (
-      "This line runs to " +
-      b.characters +
-      " characters. Keep the action and result together, then trim background detail."
-    );
-  if (/prepared/i.test(b.text))
-    return "Who used the schedules or output, and what decision did it support?";
-  if (/tested/i.test(b.text))
-    return "Name one test and the evidence it produced. Include the sample size only if you can verify it.";
-  if (/reviewed/i.test(b.text))
-    return "What did you look for during the review? Mention an exception or the conclusion you reached.";
-  return "Identify the scope or result if known. A number is optional.";
+ if(b.flags.length)return b.flags.join(" ");
+ return "";
 }
 function findings(d) {
   let f = d.a.diagnostics.map((x) => ({
@@ -412,20 +417,15 @@ function findings(d) {
 }
 function breakdown(d) {
   const a = d.a;
-  return `<div class="score"><div><small>Assessed points</small><strong>${point(d)}</strong></div><div>${100 - a.summary.coverage} of 100 points<br>need further review</div></div>
- <details><summary>Rubric &amp; evidence</summary>${Object.entries(a.rubric)
-   .map(
-     ([c, group]) =>
-       `<h3>${title(c)} · ${Object.values(group).reduce((x, y) => x + y)}</h3>${Object.entries(
-         group,
-       )
-         .map(([k, max]) => {
-           const row = a.scores[c][k];
-           return `<div class="split">${title(k)} <b>${row.score ?? "—"} / ${max}</b></div>${row.reason ? `<small>${esc(row.reason)} · ${esc(Array.isArray(row.evidence) ? row.evidence.join(", ") : "Review lines " + (row.evidence.review.join(", ") || "none"))}</small>` : ""}`;
-         })
-         .join("")}`,
-   )
-   .join("")}${btn("method", "Scoring method", "link")}</details>`;
+  const names={formatting:"Formatting",technical:"Technical alignment",experience:"Experience",bullets:"Bullet quality",organization:"Organization"};
+  return `<div class="score"><div><small>Estimated readiness</small><strong>${point(d)}</strong></div><div class="grade">${a.summary.grade}</div></div>
+  <div class="target">${btn("nav",roles[state.role].name+" · "+title(state.stage)+" ›","link","Profiles")}</div>
+  <small>Studio 2 · Automated estimate${d.file?" · PDF layout measured":" · Text layout only"}</small>
+  <div class="criteria">${Object.entries(a.rubric).map(([c,group])=>{
+  const {earned,coverage}=a.summary.categories[c]
+  return `<details><summary><span>${names[c]}</span><b>${earned} / ${coverage}</b><progress aria-label="${names[c]}" max="${coverage}" value="${earned}"></progress></summary>
+  ${Object.entries(group).map(([k,max])=>{const row=a.scores[c][k];return `<div class="criterion"><div class="split">${title(k)} <b>${row.score} / ${max}</b></div><small>${esc(row.reason)}</small><small>${esc(row.evidence.join(" · "))}</small></div>`}).join("")}</details>`
+  }).join("")}</div>${btn("method","How the score works","link")}`;
 }
 function review(d) {
   const f = findings(d),
@@ -523,8 +523,8 @@ function progress(d) {
   const x = (i) =>
       group.length === 1 ? 150 : 12 + (276 * i) / (group.length - 1),
     y = (r) => 115 - (100 * r.a.summary.earned) / (max || 1);
-  return `<h2>Draft progress</h2><p>Same coverage · ${max} possible points. Job and career selections do not affect these checks.</p>${max ? `<svg viewBox="0 0 300 135" aria-label="Points by draft"><path d="M10 15H290M10 115H290" stroke="#cdd3d7"/><polyline fill="none" stroke="#153760" stroke-width="2" points="${group.map((r, i) => [x(i), y(r)].join(",")).join(" ")}"/>${group.map((r, i) => `<circle data-a="open" data-v="${r.id}" cx="${x(i)}" cy="${y(r)}" r="6" fill="#153760"><title>${esc(r.name)} · ${point(r)}</title></circle>`).join("")}</svg>` : ""}
- <table><thead><tr><th>Draft</th><th>Structure</th><th>Bullets</th><th>Points</th></tr></thead><tbody>${group.map((r) => `<tr><td>${btn("open", r.name, "link", r.id)}</td><td>${r.a.summary.categories.formatting.earned}</td><td>${r.a.summary.categories.bullets.earned}</td><td>${point(r)}</td></tr>`).join("")}</tbody></table><p>${all.length - group.length} excluded for different coverage.</p>`;
+  return `<h2>Draft progress</h2><p>All drafts scored for ${esc(roles[state.role].name)} · ${title(state.stage)}. Job coverage is separate.</p>${max ? `<svg viewBox="0 0 300 135" aria-label="Points by draft"><path d="M10 15H290M10 115H290" stroke="#cdd3d7"/><polyline fill="none" stroke="#153760" stroke-width="2" points="${group.map((r, i) => [x(i), y(r)].join(",")).join(" ")}"/>${group.map((r, i) => `<circle data-a="open" data-v="${r.id}" cx="${x(i)}" cy="${y(r)}" r="6" fill="#153760"><title>${esc(r.name)} · ${point(r)}</title></circle>`).join("")}</svg>` : ""}
+ <table><thead><tr><th>Draft</th><th>Formatting</th><th>Bullets</th><th>Points</th></tr></thead><tbody>${group.map((r) => `<tr><td>${btn("open", r.name, "link", r.id)}</td><td>${r.a.summary.categories.formatting.earned}</td><td>${r.a.summary.categories.bullets.earned}</td><td>${point(r)}</td></tr>`).join("")}</tbody></table><p>${all.length - group.length} excluded for different coverage.</p>`;
 }
 function diffSummary(a, b) {
   let same = a.a.summary.coverage === b.a.summary.coverage;
@@ -661,7 +661,7 @@ async function report() {
   const d = draft(),
     m = job() ? await run("match", d.text, job().text) : null;
   let data = {
-    method: "Studio 1 · partial educational checks",
+    method: "Studio 2 · 100-point estimate",
     draft: d.name,
     career: roles[state.role].name,
     stage: state.stage,
@@ -675,7 +675,7 @@ async function report() {
   };
   const body = `# Resume Studio · ${d.name}
 ${data.career} / ${state.stage} · ${data.method}
-Assessed points ${point(d)} · ${100 - d.a.summary.coverage} unassessed
+Estimated readiness ${point(d)} · ${d.a.summary.grade}
 
 ## Evidence
 ${Object.entries(d.a.scores)
@@ -793,7 +793,7 @@ async function action(a, v) {
   if (a === "method")
     return modal(
       "How scoring works",
-      `<p>Studio 1 uses three checks from the 100-point framework. Two recognized sections earn 4 structure points, three or more earn 5. Fewer than two leave structure unassessed.</p><p>Clarity awards up to 4 points for the share of bullets starting with a listed verb. Conciseness awards up to 3 for the share within 150 characters. Both round to quarter points. Without bullets, neither is scored.</p><p>The remaining 88 points require judgment. These checks cannot predict interviews or reproduce employer systems. Job coverage uses a separate vocabulary match.</p>${btn("profiles", "Browse careers")}`,
+      `<p>Studio 2 uses the GitHub rubric’s five weights, 23 criteria and letter grades. Each criterion earns points in quarter-point increments. Open any category to see its evidence.</p><p>Career and stage changes rescore all drafts. Job matching stays separate. PDF layout uses font size and page geometry. For text drafts, line length is a proxy for wrapping in Studio.</p><p>These are automated estimates. Check extracted text and technical context before relying on the score. A grade cannot predict interviews.</p>${btn("profiles", "Browse careers")}`,
     );
   if (a === "add")
     return modal("Add a draft", drop() + btn("paste", "Paste text", "link"));
@@ -820,7 +820,7 @@ async function action(a, v) {
     } else
       input =
         a === "duplicate"
-          ? { text: d.text, file: d.file, source: d.source, pages: d.pages }
+          ? { text: d.text, file: d.file, source: d.source, pages: d.pages, layout:d.layout }
           : { text: $("#input").value, source: "Pasted text" };
     dlg.close();
     await add(input);
@@ -1024,17 +1024,22 @@ document.oninput = (e) => {
     $("#role").selectedIndex = -1;
   }
 };
-document.onchange = (e) => {
+document.onchange = async (e) => {
   let { id, value } = e.target;
   if (id === "old") oldId = +value;
   else if (id === "new") newId = +value;
   else if (id === "mode") mode = value;
   else if (id === "bullet") bullet = +value;
   else if (["role", "job", "stage"].includes(id)) {
-    state[id] = value;
+    if(busy)return;
+    if(id==="job")state.job=value;
+    else try{await rescore(id==="role"?value:state.role,id==="stage"?value:state.stage)}catch(e){fail(e);return}
     persist();
     if (dlg.open) return modal("Explore 50 careers", profiles());
   } else return;
   render();
 };
+if(state.drafts.some(d=>d.a.method!=="Studio 2")){
+ try{await rescore(state.role,state.stage)}catch(e){fail(e);home=true}
+}
 render();

@@ -75,4 +75,4 @@ Run python -m unittest discover -s tests -v from the Skill directory. Preserve t
 
 ## Resume Studio for the browser
 
-The [website](website/README.md) provides local PDF review, draft comparison, bullet editing, career guidance and job matching. It adds a partial assessment with explicit coverage. The original CLI and Skill remain available independently.
+The [website](website/README.md) provides local PDF review, draft comparison, bullet editing, career guidance and job matching. It adds an automated 100-point estimate across 23 criteria. The original CLI and Skill remain available independently.

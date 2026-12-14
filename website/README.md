@@ -20,7 +20,15 @@ PDF.js extracts selectable text and paints the original pages. Work is queued be
 
 A module worker runs local Pyodide. build.py bundles four original Python modules and uses AST extraction to include grade and summarize verbatim without the CLI schema dependencies. The browser bridge loads all 50 role records and the existing aliases and rubric. The JS controller combines document state, view rendering, persistence, comparisons and export. No AI service is connected.
 
-Studio 1 is an educational proxy. Structure gets 4/5 for two recognized headings with content or 5/5 for more, otherwise unavailable. Clarity is 4 times the share of bullets opening with a recognized action verb. Conciseness is 3 times the share at or below 150 characters excluding markers and surrounding spaces. Each rounds to the nearest quarter using Python round. No bullets leaves both unassessed. Only 12 of 100 points can be assessed. Scores use the engine's redacted bullet text. Correct extraction errors before interpreting results. No additional deductions for a missing metric. All other judgments require human review. Progress groups equal coverage. Career and stage guidance and job coverage do not affect the subtotal. Job matching uses the original dictionary, 75% required and 25% preferred when both are present and one group alone otherwise. No recognized group means no score.
+Studio 2 gives an automated 100-point estimate using all 23 rubric weights, the repository's summarize function, and its grade thresholds. Individual scores are rounded to quarter points. Expand categories for the measured evidence. This is a separate browser methodology. The original agent can leave items unassessed and apply contextual judgment, so its results may differ. No 12-point subtotal is rescaled.
+
+- Formatting (25) measures text corruption and volume, distinct headings, PDF font size and page bounds, field types and marker consistency. Text-only drafts substitute a line wrapping proxy for original layout. A PDF and an edited text draft may therefore differ for presentation reasons.
+- Technical alignment (25) uses distinct profile terms, action lines, methods, applied tools, terminology in context and measurable detail. Lexical matches do not verify proficiency.
+- Experience (20) includes project and work actions, education, project artifacts, leadership and stage-specific evidence. Students can demonstrate skills through projects.
+- Bullet quality (15) measures the share with direct openings, specific context, results or beneficiaries and concise phrasing. Written quantities and deliverables count. A number is optional.
+- Organization (15) measures the opening hierarchy, early role evidence, links between actions and results, and supporting sections.
+
+Changing profile or stage reevaluates the workspace. Job coverage stays independent. Old Studio 1 drafts are rescored on load and their obsolete note statuses reset. For reproducible checks run python score_test.py after building. For a single-file Chromium version run cd dist followed by python ../portable.py. The output appears one directory up as Resume-Studio-100.html. Its PDF renderer can use a main-thread fallback.
 
 ## Privacy and limits
 

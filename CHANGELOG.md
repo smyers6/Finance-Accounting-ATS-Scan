@@ -17,4 +17,4 @@ Initial educational prototype: 50 offline career profiles, 10 agent-guided modes
 
 ## Unreleased — Resume Studio
 
-Added a browser workspace, a static build, a synthetic Chromium test and a documented three-check partial assessment. Existing Python modules and career profile files remain unchanged.
+Added a browser workspace, a static build, a synthetic Chromium test and a 100-point browser estimate using all 23 rubric weights. Existing Python modules and career profile files remain unchanged.
