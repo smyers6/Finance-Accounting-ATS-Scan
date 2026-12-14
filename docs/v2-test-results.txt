@@ -1,17 +1,17 @@
 Finance & Accounting ATS Scan v2 development validation
 =====================================================
 
-Commit: 98e8402771385ada70749d57128e7c9ca77b8720
+Commit: ba3e7b9b0daa330ca695c45e385ca08807449324
 Branch: feat/ats-scan-v2
 Workflow: Local utilities
-GitHub Actions run: 49392061398 (run number 10)
+GitHub Actions run: 49392755800 (run number 12)
 Result: SUCCESS
 
 Matrix results:
-- ubuntu-latest / Python 3.10: 58 tests, 0 failures.
-- ubuntu-latest / Python 3.12: 58 tests, 0 failures.
-- windows-latest / Python 3.10: 58 tests, 0 failures.
-- windows-latest / Python 3.12: 58 tests, 0 failures.
+- ubuntu-latest / Python 3.10: 59 tests, 0 failures.
+- ubuntu-latest / Python 3.12: 59 tests, 0 failures.
+- windows-latest / Python 3.10: 59 tests, 0 failures.
+- windows-latest / Python 3.12: 59 tests, 0 failures.
 
 Each matrix job ran:
   python -m unittest discover -s tests -v
@@ -19,8 +19,10 @@ Each matrix job ran:
   python scripts/ats.py analyze-resume examples/resumes/sample-student.txt
   python scripts/ats.py match-job examples/resumes/sample-student.txt examples/jobs/audit-internship.txt
   python scripts/ats.py bullet-check "Built a Python accounting tool" --limit 125
+  python scripts/ats.py rewrite-audit "Reviewed 120 transactions" "Analyzed 120 transactions"
+  python scripts/ats.py compare-resumes examples/resumes/sample-student.txt examples/resumes/sample-student.txt
 
-The 58 test methods include the original 36 regression tests and 22 v2 tests. The v2 tests cover text section recognition, contact-value redaction, skill aliases, job requirement classification, job coverage arithmetic, exact character counts, bullet diagnostics, numeric rewrite checks, and line-level resume version comparison.
+The 59 test methods include the original 36 regression tests and 23 v2 tests. The v2 tests cover text section recognition, contact-value redaction, skill aliases, job requirement classification, job coverage arithmetic, exact character counts, bullet diagnostics, numeric rewrite checks, and line-level resume version comparison.
 
 Limitations:
 - These are deterministic software tests on synthetic fixtures.

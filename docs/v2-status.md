@@ -18,7 +18,7 @@ Development label: 2.0.0-dev.1
 - Deterministic line-level resume comparison, including added/removed bullets and skill changes.
 - Local CLI commands integrated into scripts/ats.py.
 - Synthetic job descriptions and a synthetic resume fixture.
-- 58 automated test methods, including the original 36 regression tests.
+- 59 automated test methods, including the original 36 regression tests.
 
 ## Not implemented or not verified in this increment
 
@@ -34,6 +34,6 @@ Development label: 2.0.0-dev.1
 
 ## Validation
 
-GitHub Actions run 10 passed on Windows and Ubuntu with Python 3.10 and 3.12. Each of the four matrix jobs passed all 58 tests. See docs/v2-test-results.txt for the recorded results.
+GitHub Actions run 10 passed on Windows and Ubuntu with Python 3.10 and 3.12. Each of the four matrix jobs passed all 59 tests. See docs/v2-test-results.txt for the recorded results.
 
 These are deterministic software tests on synthetic fixtures, not evidence of real-world ATS performance or hiring outcomes.
