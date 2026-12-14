@@ -36,6 +36,14 @@ class TestResumeIntelligence(unittest.TestCase):
         self.assertTrue(result["contact_presence"]["linkedin_present"])
         self.assertNotIn("jordan@example.test", str(result))
 
+    def test_skill_evidence_redacts_contact_values(self):
+        evidence = find_skill_evidence("jordan@example.test | Excel")
+        self.assertNotIn("jordan@example.test", str(evidence))
+
+    def test_bullet_output_redacts_contact_values(self):
+        result = analyze_resume_text("EXPERIENCE\n• Used Excel; contact jordan@example.test")
+        self.assertNotIn("jordan@example.test", str(result))
+
     def test_analysis_reports_visual_layout_unassessed(self):
         result = analyze_resume_text(self.resume)
         self.assertEqual(result["visual_layout_assessment"], "not_assessed")
