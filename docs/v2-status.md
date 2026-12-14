@@ -14,7 +14,7 @@ Development label: 2.0.0-dev.1
 - Explicit separation of skill coverage from eligibility assessment.
 - Exact Python character counting with optional bullet-marker exclusion.
 - Numeric-claim change detection for rewritten bullets.
-- Deterministic resume text comparison by recognized skills and basic text statistics.
+- Deterministic line-level resume comparison, including added/removed bullets and skill changes, with contact-value redaction.
 - Local CLI commands integrated into scripts/ats.py.
 - Synthetic job descriptions and a synthetic resume fixture.
 - Automated tests for the new deterministic functions.

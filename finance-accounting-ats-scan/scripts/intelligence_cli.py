@@ -10,6 +10,7 @@ import ats
 from bullet_tools import audit_rewrite, count_characters, inspect_bullet
 from job_matching import match_resume_to_job
 from resume_intelligence import analyze_resume_text
+from version_comparison import compare_resume_texts
 
 
 def _read_text(path_value: str) -> tuple[str, list[str]]:
@@ -73,18 +74,9 @@ def main() -> int:
         elif args.command == "compare-resumes":
             before, before_warnings = _read_text(args.before_file)
             after, after_warnings = _read_text(args.after_file)
-            before_analysis = analyze_resume_text(before)
-            after_analysis = analyze_resume_text(after)
-            before_skills = set(before_analysis["skill_evidence"])
-            after_skills = set(after_analysis["skill_evidence"])
-            _print({
-                "before": {"word_count": before_analysis["word_count"], "bullet_count": before_analysis["bullet_summary"]["total"]},
-                "after": {"word_count": after_analysis["word_count"], "bullet_count": after_analysis["bullet_summary"]["total"]},
-                "skills_added": sorted(after_skills - before_skills),
-                "skills_removed": sorted(before_skills - after_skills),
-                "extraction_warnings": {"before": before_warnings, "after": after_warnings},
-                "limitations": ["This is a deterministic text comparison, not a quality score. Review the original documents and the actual changes."]
-            })
+            result = compare_resume_texts(before, after)
+            result["extraction_warnings"] = {"before": before_warnings, "after": after_warnings}
+            _print(result)
         return 0
     except Exception as exc:
         print(

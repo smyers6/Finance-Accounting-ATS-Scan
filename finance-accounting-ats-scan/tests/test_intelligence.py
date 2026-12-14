@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from bullet_tools import audit_rewrite, count_characters, inspect_bullet
 from job_matching import extract_job_requirements, match_resume_to_job
 from resume_intelligence import analyze_resume_text, extract_sections, find_skill_evidence
+from version_comparison import compare_resume_texts
 
 
 class TestResumeIntelligence(unittest.TestCase):
@@ -133,6 +134,22 @@ class TestResumeIntelligence(unittest.TestCase):
     def test_rewrite_audit_flags_removed_numbers(self):
         result = audit_rewrite("Reviewed 120 transactions.", "Reviewed transactions.")
         self.assertEqual(result["removed_numeric_claims"], ["120"])
+
+    def test_version_comparison_reports_added_and_removed_bullets(self):
+        before = "EDUCATION\nB.S. Accounting\nEXPERIENCE\n• Reviewed transactions.\nSKILLS\nExcel"
+        after = "EDUCATION\nB.S. Accounting\nEXPERIENCE\n• Built a Python tool.\nSKILLS\nExcel, Python"
+        result = compare_resume_texts(before, after)
+        self.assertEqual(result["changes"]["skills_added"], ["python"])
+        self.assertEqual(len(result["changes"]["added_bullets"]), 1)
+        self.assertEqual(len(result["changes"]["removed_bullets"]), 1)
+        self.assertFalse(result["same_text"])
+
+    def test_version_comparison_redacts_contact_details(self):
+        before = "EXPERIENCE\n• Used Excel."
+        after = "EXPERIENCE\n• Used Excel; contact jordan@example.test"
+        result = compare_resume_texts(before, after)
+        self.assertNotIn("jordan@example.test", str(result))
+        self.assertIn("[email redacted]", str(result))
 
     def test_no_automatic_quality_score_for_bullets(self):
         result = inspect_bullet("Prepared accurate reconciliations.")

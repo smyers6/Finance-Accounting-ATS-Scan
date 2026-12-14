@@ -127,6 +127,7 @@ finance-accounting-ats-scan/scripts/bullet_tools.py
 finance-accounting-ats-scan/scripts/intelligence_cli.py
 finance-accounting-ats-scan/scripts/job_matching.py
 finance-accounting-ats-scan/scripts/resume_intelligence.py
+finance-accounting-ats-scan/scripts/version_comparison.py
 finance-accounting-ats-scan/templates/comprehensive.md
 finance-accounting-ats-scan/tests/test_ats.py
 finance-accounting-ats-scan/tests/test_intelligence.py

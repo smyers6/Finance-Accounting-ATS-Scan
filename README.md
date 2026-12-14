@@ -27,7 +27,7 @@ All utilities run locally and make no network or AI calls.
 - Transparent job alignment: 75% required-skill coverage plus 25% preferred-skill coverage when both categories are available.
 - Bullet checks: exact character count, action-verb heuristics, generic-phrase flags, and quantified-evidence prompts.
 - Rewrite audit: flags numeric claims added or removed by a rewrite.
-- Resume comparison: compares recognized skills and basic text statistics.
+- Resume comparison: shows added and removed lines and bullets, recognized skill changes, and basic text statistics; contact values are redacted.
 
 The job alignment percentage is lexical skill coverage in the supplied text. It is not an interview probability, eligibility decision, or proprietary ATS score. Missing matches mean "not demonstrated in the supplied resume," not "unqualified."
 
