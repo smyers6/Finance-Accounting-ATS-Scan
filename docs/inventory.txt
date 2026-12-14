@@ -7,10 +7,12 @@ LICENSE
 PRIVACY.md
 README.md
 SECURITY.md
+docs/inventory.txt
 docs/limitations.md
 docs/privacy-review.md
 docs/release.md
 docs/test-results.txt
+docs/v2-status.md
 finance-accounting-ats-scan/SKILL.md
 finance-accounting-ats-scan/examples/adversarial.md
 finance-accounting-ats-scan/examples/expectations/case-01.json
@@ -57,6 +59,9 @@ finance-accounting-ats-scan/examples/sample-03.json
 finance-accounting-ats-scan/examples/sample-03.md
 finance-accounting-ats-scan/examples/sample-10.json
 finance-accounting-ats-scan/examples/sample-10.md
+finance-accounting-ats-scan/examples/jobs/audit-internship.txt
+finance-accounting-ats-scan/examples/jobs/tax-internship.txt
+finance-accounting-ats-scan/examples/resumes/sample-student.txt
 finance-accounting-ats-scan/industries/accounting-advisory.json
 finance-accounting-ats-scan/industries/accounting-information-systems.json
 finance-accounting-ats-scan/industries/asset-management.json
@@ -92,7 +97,6 @@ finance-accounting-ats-scan/industries/mergers-and-acquisitions.json
 finance-accounting-ats-scan/industries/partnership-and-pass-through-tax.json
 finance-accounting-ats-scan/industries/portfolio-management.json
 finance-accounting-ats-scan/industries/private-equity.json
-finance-accounting-ats-scan/industries/public-accounting.json
 finance-accounting-ats-scan/industries/quantitative-finance.json
 finance-accounting-ats-scan/industries/registry.json
 finance-accounting-ats-scan/industries/restructuring-and-turnaround-advisory.json
@@ -108,8 +112,10 @@ finance-accounting-ats-scan/industries/treasury.json
 finance-accounting-ats-scan/industries/valuation-advisory.json
 finance-accounting-ats-scan/industries/venture-capital.json
 finance-accounting-ats-scan/industries/wealth-management-and-private-banking.json
+finance-accounting-ats-scan/references/job-match-method.md
 finance-accounting-ats-scan/references/method.md
 finance-accounting-ats-scan/references/rubric.json
+finance-accounting-ats-scan/references/skill-aliases.json
 finance-accounting-ats-scan/references/sources.json
 finance-accounting-ats-scan/requirements.txt
 finance-accounting-ats-scan/schemas/benchmark.schema.json
@@ -117,6 +123,10 @@ finance-accounting-ats-scan/schemas/career-module.schema.json
 finance-accounting-ats-scan/schemas/evaluation-input.schema.json
 finance-accounting-ats-scan/schemas/evaluation-output.schema.json
 finance-accounting-ats-scan/scripts/ats.py
+finance-accounting-ats-scan/scripts/bullet_tools.py
+finance-accounting-ats-scan/scripts/intelligence_cli.py
+finance-accounting-ats-scan/scripts/job_matching.py
+finance-accounting-ats-scan/scripts/resume_intelligence.py
 finance-accounting-ats-scan/templates/comprehensive.md
 finance-accounting-ats-scan/tests/test_ats.py
-docs/inventory.txt
+finance-accounting-ats-scan/tests/test_intelligence.py

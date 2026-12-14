@@ -1,41 +1,72 @@
 # Finance & Accounting ATS Scan
 
-**v1.0.0 — candidate-facing educational prototype**
+**Stable baseline:** v1.0.0  
+**Development branch:** feat/ats-scan-v2 — 2.0.0-dev.1
 
-Resume advice is often opaque. This project helps candidates distinguish real evidence of accounting and finance skills from keyword lists, improve resume clarity, and identify practical learning projects. It is not a proprietary ATS, hiring classifier, or interview predictor.
+Finance & Accounting ATS Scan is an open-source, candidate-facing resume evaluation Skill with 50 finance and accounting career profiles, a transparent 100-point review rubric, and local Python utilities. The v2 development increment adds deterministic resume text diagnostics, job-description skill coverage, bullet checks, and resume comparison.
 
-## What is included
-- Portable Agent Skill with 50 differentiated offline career profiles across accounting, tax, advisory, capital markets, investment management and corporate finance.
-- Ten agent-guided modes: comprehensive, job match, cross-career, optimization, version comparison, quick scan, recruiter perspective, development roadmap, benchmark generation and formatting diagnostics.
-- Local Python utilities: PDF/DOCX/text/Markdown/JSON extraction, schema and score checks, grade calculation, report rendering, character counting, comparison and module validation.
-- Twenty synthetic inputs and manual adversarial cases, two illustrative scored reports, test suite and CI workflow.
+It is a career-development tool. It is not a proprietary ATS, employer-side candidate ranking system, hiring classifier, or interview predictor.
+
+## Existing v1 functionality
+
+- 50 differentiated offline career profiles.
+- Ten agent-guided review modes.
+- Transparent 100-point rubric: formatting (25), technical alignment (25), experience (20), bullets (15), and organization (15).
+- PDF, DOCX, text, Markdown, and JSON extraction utilities.
+- Input/output schemas, 20 synthetic inputs, evaluation examples, local report generation, and regression tests.
+- Reusable Agent Skill.
+
+The original 36-test result is documented in docs/test-results.txt; it is historical and must be rerun in the current environment.
+
+## New v2 development utilities
+
+All utilities run locally and make no network or AI calls.
+
+- Resume text analysis: recognized sections, bullet diagnostics, contact-presence flags, skill evidence, and extraction limitations.
+- Job matching: recognized required, preferred, responsibility, and unclassified skills from a supplied posting.
+- Transparent job alignment: 75% required-skill coverage plus 25% preferred-skill coverage when both categories are available.
+- Bullet checks: exact character count, action-verb heuristics, generic-phrase flags, and quantified-evidence prompts.
+- Rewrite audit: flags numeric claims added or removed by a rewrite.
+- Resume comparison: compares recognized skills and basic text statistics.
+
+The job alignment percentage is lexical skill coverage in the supplied text. It is not an interview probability, eligibility decision, or proprietary ATS score. Missing matches mean "not demonstrated in the supplied resume," not "unqualified."
 
 ## Quick start (Windows PowerShell)
-Extract the archive and open its root. Python 3.10+ is required. No API key for local utilities.
 
-```powershell
-cd finance-accounting-ats-scan
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe scripts/ats.py check-modules
-.\.venv\Scripts\python.exe scripts/ats.py validate-input examples/inputs/case-03.json
-.\.venv\Scripts\python.exe scripts/ats.py report examples/sample-03.json
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
+Extract the repository and open its root. Python 3.10+ is required.
+
+    cd finance-accounting-ats-scan
+    py -m venv .venv
+    .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt
+    .\\.venv\\Scripts\\python.exe scripts/ats.py check-modules
+    .\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v
+
+## v2 commands
+
+Run these from the finance-accounting-ats-scan directory.
+
+    python scripts/ats.py analyze-resume examples/resumes/sample-student.txt
+    python scripts/ats.py match-job examples/resumes/sample-student.txt examples/jobs/audit-internship.txt
+    python scripts/ats.py bullet-check "Built a Python accounting tool for 20 synthetic cases" --limit 125
+    python scripts/ats.py rewrite-audit "Reviewed 20 transactions" "Analyzed 20 transactions"
+    python scripts/ats.py compare-resumes examples/resumes/sample-student.txt examples/resumes/sample-student.txt
+
+Use your own resume only in a local private directory. Do not commit it to Git.
 
 ## Install the Agent Skill
-Copy the entire `finance-accounting-ats-scan` directory into your target project's `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Install its dependencies in an approved Python environment. Open that project in your agent. Ask it to use the installed `finance-accounting-ats-scan` Skill on your own resume; in Codex you can explicitly mention `$finance-accounting-ats-scan`, in Claude Code `/finance-accounting-ats-scan`. These are documented conventions, not runtime-tested here. GitHub hosting does not install a Skill automatically. See [method](finance-accounting-ats-scan/references/method.md).
 
-Example request: “Use finance-accounting-ats-scan to review my resume for external audit internships. Use offline mode, and report any formatting fields you cannot assess.”
+Copy the entire finance-accounting-ats-scan directory into .agents/skills/ for Codex or .claude/skills/ for Claude Code. GitHub hosting does not install a Skill automatically. Ask the agent to use finance-accounting-ats-scan on your resume and provide the target job description. See finance-accounting-ats-scan/SKILL.md.
 
-## Architecture
-Resume -> local extraction -> agent evidence review + selected role profile -> structured report -> deterministic validation -> Markdown report. Python does not generate the substantive AI judgment. Use actual source documents only with authorization.
+## Scoring and interpretation
 
-## Scoring
-25 formatting + 25 technical + 20 experience + 15 bullet quality + 15 organization = 100. Unassessable fields stay null, coverage and bounds are reported; no grade for incomplete scores. Scores are original rubric judgments, not ATS vendor outputs. See [sample audit review](finance-accounting-ats-scan/examples/sample-03.md) and [sample equity research review](finance-accounting-ats-scan/examples/sample-10.md); these are illustrative author judgments, not actual Codex runs.
+The existing 100-point rubric remains an evidence-based Agent Skill evaluation with deterministic validation; Python does not independently generate all contextual judgments. The new job matcher is a separate deterministic skill-coverage metric. See finance-accounting-ats-scan/references/method.md and finance-accounting-ats-scan/references/job-match-method.md.
 
-## Research and privacy
-Offline modules are original educational criteria, not independently verified employer benchmarks. The Skill directs live research when supported; sources are not retrieved automatically by Python. A broad official occupational-source registry provides context. Keep real resumes and private outputs out of Git. Local utilities make no network calls; the host agent may process content under its own data policies. See [privacy](PRIVACY.md), [security](SECURITY.md) and [limitations](docs/limitations.md).
+## Privacy, fairness, and limitations
 
-## Testing and contribution
-See [test results](docs/test-results.txt), [contribution guide](CONTRIBUTING.md), [release checklist](docs/release.md), and [MIT license](LICENSE). GitHub Actions is configured but hosted runs are unverified. No guarantee of hiring outcomes or production readiness.
+Local utilities make no network calls. Resume analysis returns contact-presence flags rather than extracted contact values. Keep real resumes and private reports out of Git. The tool must not infer protected characteristics or penalize career breaks, nontraditional education, names, photographs, or employment gaps. See PRIVACY.md, SECURITY.md, and docs/limitations.md.
+
+Visual layout inspection, OCR, proprietary ATS testing, semantic matching, full eligibility extraction, native resume editing, and genuine Agent model evaluations are not implemented in this development increment. See docs/v2-status.md.
+
+## Contributing and testing
+
+Run python -m unittest discover -s tests -v from the Skill directory. GitHub Actions is configured for pushes and pull requests. Check the actual Actions run before reporting hosted CI success. Preserve the MIT license and original career profiles.

@@ -138,4 +138,10 @@ def main():
     except Exception as exc:
         # Do not echo input values or private filenames in errors.
         print(f'Validation or processing failed ({type(exc).__name__}). Inspect schema and local input.',file=sys.stderr);return 1
-if __name__=='__main__': sys.exit(main())
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] in {
+        "analyze-resume", "match-job", "bullet-check", "rewrite-audit", "compare-resumes"
+    }:
+        from intelligence_cli import main as intelligence_main
+        raise SystemExit(intelligence_main())
+    raise SystemExit(main())

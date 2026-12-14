@@ -1,0 +1,23 @@
+Jordan Example
+jordan@example.test | linkedin.com/in/example
+
+EDUCATION
+B.S. Accounting, Example University, May 2028
+Relevant Coursework: Financial Accounting, Auditing, Corporate Tax
+
+EXPERIENCE
+• Reviewed 120 synthetic transactions and documented exceptions.
+• Prepared monthly account reconciliations using Microsoft Excel.
+• Coordinated project tasks with a four-person student team.
+
+PROJECTS
+• Built a Python tool to validate synthetic journal entries and export review summaries.
+• Developed a financial analysis project using GAAP concepts and supporting schedules.
+
+LEADERSHIP
+• Led a student workshop and coordinated event logistics for 45 attendees.
+
+SKILLS
+Microsoft Excel, Python, GAAP, audit testing, account reconciliations, PowerPoint
+
+All names, organizations, and results in this sample are fictional.

@@ -20,3 +20,6 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: python scripts/ats.py check-modules
+      - run: python scripts/ats.py analyze-resume examples/resumes/sample-student.txt
+      - run: python scripts/ats.py match-job examples/resumes/sample-student.txt examples/jobs/audit-internship.txt
+      - run: python scripts/ats.py bullet-check "Built a Python accounting tool" --limit 125
