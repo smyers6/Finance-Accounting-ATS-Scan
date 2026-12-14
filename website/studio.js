@@ -1,0 +1,1040 @@
+const $ = (s) => document.querySelector(s),
+  main = $("main"),
+  dlg = $("dialog");
+const esc = (x) =>
+  String(x ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const btn = (a, t, c = "", v = "") =>
+  `<button class="${c}" data-a="${a}" data-v="${esc(v)}">${esc(t)}</button>`;
+const select = (id, label, items, v) =>
+  `<select id="${id}" aria-label="${label}">${items.map(([k, t]) => `<option value="${esc(k)}" ${k == v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
+const title = (x) =>
+  x.replaceAll("_", " ").replace(/^./, (m) => m.toUpperCase());
+const lines = (x) => x.map((i) => `<li>${esc(i)}</li>`).join("");
+const roles = await fetch("roles.json").then((r) => r.json());
+let worker,
+  serial = 0,
+  pending = new Map();
+function run(...args) {
+  if (!worker) {
+    worker = new Worker("worker.js", { type: "module" });
+    worker.onmessage = ({ data: [id, result, error] }) => {
+      let [ok, bad] = pending.get(id);
+      pending.delete(id);
+      error
+        ? bad(Error("Analysis failed. Check the text or reload the studio."))
+        : ok(result);
+    };
+    worker.onerror = () => {
+      for (let [, bad] of pending.values())
+        bad(Error("Could not load the analysis engine. Reload and try again."));
+      worker = null;
+      pending.clear();
+    };
+  }
+  return new Promise((ok, bad) => {
+    pending.set(++serial, [ok, bad]);
+    worker.postMessage([serial, args]);
+  });
+}
+let timer;
+function note(s, sticky = false) {
+  clearTimeout(timer);
+  $("#notice").textContent = s;
+  if (!sticky) timer = setTimeout(() => note("", true), 5000);
+}
+function modal(t, body) {
+  dlg.innerHTML =
+    btn("close", "Close ×", "close") + `<h2>${esc(t)}</h2>` + body;
+  if (!dlg.open) dlg.showModal();
+}
+function fail(e) {
+  note("");
+  modal(
+    "Please check this",
+    `<p>${esc(e.message)}</p>` + btn("paste", "Paste resume text"),
+  );
+}
+const empty = () => ({
+  drafts: [],
+  jobs: [],
+  seq: 0,
+  active: 0,
+  events: [],
+  role: 0,
+  stage: "student",
+  job: "",
+  favorite: 0,
+});
+let state = empty(),
+  saved = false,
+  db,
+  screen = "Review",
+  home = true,
+  textMode = false,
+  zoom = 1,
+  rev = 0,
+  busy = false,
+  oldId,
+  newId,
+  comparison,
+  highlight = 0,
+  mobile = false,
+  bullet = 0,
+  match,
+  mode = "Changes";
+const draft = () => state.drafts.find((x) => x.id === state.active),
+  job = () => state.jobs.find((x) => x.id == state.job);
+function persist(event) {
+  if (event) state.events.unshift([new Date().toLocaleString(), event]);
+  if (!saved) return;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction("studio", "readwrite");
+      tx.oncomplete = () => resolve(true);
+      tx.onabort = () => {
+        note(
+          "Save failed. Storage may be full. Previous data may remain. Export a copy.",
+          true,
+        );
+        resolve(false);
+      };
+      tx.objectStore("studio").put(state, "workspace");
+    } catch {
+      note("Local save unavailable. Export your work.", true);
+      resolve(false);
+    }
+  });
+}
+try {
+  db = await new Promise((ok, bad) => {
+    const r = indexedDB.open("resume-studio-v1", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("studio");
+    r.onsuccess = () => ok(r.result);
+    r.onerror = bad;
+  });
+  const data = await new Promise((ok, bad) => {
+    let r = db.transaction("studio").objectStore("studio").get("workspace");
+    r.onsuccess = () => ok(r.result);
+    r.onerror = bad;
+  });
+  if (data) {
+    state = data;
+    saved = true;
+    home = !draft();
+  }
+} catch {
+  note("Storage unavailable. This tab is temporary.");
+}
+const sample = (i) => `Jordan Ellis
+Chicago, IL   ·   Fictional sample
+Education
+North Lake University · May 2028
+B.S. in Accounting   /   GPA 3.7
+Experience
+Accounting Intern   ·   Lakeview Supply
+${i > 1 ? "• Reconciled 42 vendor accounts in Excel and flagged duplicate invoices." : "• Helped with vendor accounts and invoices."}
+• Prepared monthly schedules for the accounting team.
+Projects
+Audit case   /   Student Accounting Society
+${i > 0 ? "• Tested internal controls and traced journal entries to source documents." : "• Worked on an audit case."}
+• Reviewed financial statements with a four-person team.
+Leadership
+Treasurer   ·   Campus Volunteer Club
+• Managed the annual budget and presented quarterly updates.
+Skills
+Excel, ${i ? "SQL, Power BI, " : ""}financial reporting`;
+const drop = () =>
+  `<div class="drop"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M3 14v6h18v-6"/></svg><div><strong>Drop your resume here</strong><small>PDF or TXT · up to 10 MB</small></div>${btn("upload", "Choose file", "primary")}</div>`;
+function landing() {
+  main.innerHTML = `<div class="hero"><section><div class="kicker">Finance &amp; Accounting</div><h1>A better resume,<br>one draft <em>at a time.</em></h1>
+ <p>Compare revisions, check your resume against a job posting and see which lines need work.</p>
+ ${drop()}<div class="choices">${btn("sample", "Try a sample resume →", "link")}${btn("paste", "Paste text", "link")}</div>
+ <small>Processed in this browser. ${saved ? "Local saving is on." : "Nothing is saved unless you choose to keep it."}</small></section>
+ <section class="proof"><div class="tabs">${[1, 2, 3].map((i) => btn("preview", "Draft " + i, i === 3 ? "active" : "", i)).join("")}</div><div id="preview"></div></section></div>
+ <footer>${btn("method", "How scoring works", "link")}${btn("profiles", "50 career profiles", "link")}<a href="https://github.com/smyers6/Finance-Accounting-ATS-Scan" target="_blank" rel="noreferrer">GitHub</a></footer>`;
+  preview(3);
+}
+function preview(i) {
+  document
+    .querySelectorAll(".proof button")
+    .forEach((b) => b.classList.toggle("active", b.dataset.v == i));
+  $("#preview").innerHTML =
+    paper(sample(i - 1), 8, true) +
+    `<div class="margin"><b>${i == 3 ? "Revision" : "Review"} · Line 8</b><div>${i == 3 ? "“Reconciled” names the work. The account count shows its scope." : "What did you do with the accounts? Name the task and the tool you used."}</div></div>`;
+}
+function paper(text, mark = 0, short = false) {
+  return `<div class="sheet">${text
+    .split("\n")
+    .slice(0, short ? 13 : undefined)
+    .map(
+      (l, i) =>
+        `<div data-line="${i + 1}" class="${i === 0 ? "name" : /^(Education|Experience|Projects|Leadership|Skills|Summary|Certifications)$/i.test(l) ? "heading" : /^•/.test(l) ? "point" : ""} ${i + 1 === mark ? "marked" : ""}">${esc(l) || "<br>"}</div>`,
+    )
+    .join("")}</div>`;
+}
+let pdfjs;
+async function pdf(file) {
+  pdfjs ??= await import("./pdf.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = "./pdf.worker.mjs";
+  if (!(await file.slice(0, 5).text()).startsWith("%PDF-"))
+    throw Error("This file has no PDF header.");
+  return pdfjs.getDocument({
+    data: new Uint8Array(await file.arrayBuffer()),
+    isEvalSupported: false,
+    standardFontDataUrl: new URL("standard_fonts/", location.href).href,
+    cMapUrl: new URL("cmaps/", location.href).href,
+    cMapPacked: true,
+    wasmUrl: new URL("wasm/", location.href).href,
+    maxImageSize: 16000000,
+  }).promise;
+}
+let queue = Promise.resolve();
+function serialize(task) {
+  const next = queue.then(task);
+  queue = next.catch(() => {});
+  return next;
+}
+const draw = (el, d) =>
+  serialize(() => (el.isConnected ? renderDoc(el, d) : null));
+const extract = (f) => serialize(() => readFile(f));
+async function readFile(f) {
+  if (!f.size || f.size > 10000000)
+    throw Error("Choose a nonempty file under 10 MB.");
+  if (/\.txt$/i.test(f.name)) return { text: await f.text(), source: f.name };
+  if (!/\.pdf$/i.test(f.name))
+    throw Error("Export your document as PDF or plain text first.");
+  const doc = await pdf(f),
+    pages = [];
+  try {
+    if (doc.numPages > 12) throw Error("Please limit the PDF to 12 pages.");
+    for (let i = 1; i <= doc.numPages; i++) {
+      let page = await doc.getPage(i),
+        last,
+        out = "";
+      for (let item of (await page.getTextContent()).items) {
+        if (!item.transform) continue;
+        if (
+          last &&
+          Math.abs(item.transform[5] - last) > 3 &&
+          !out.endsWith("\n")
+        )
+          out += "\n";
+        out += item.str + (item.hasEOL ? "\n" : "");
+        last = item.transform[5];
+      }
+      if (!out.trim())
+        throw Error(
+          "A page has no readable text. OCR is unavailable. Paste your text or upload a searchable PDF.",
+        );
+      pages.push(out.trim());
+    }
+    return {
+      text: pages.join("\n"),
+      source: f.name,
+      file: f,
+      pages: pages.length,
+    };
+  } finally {
+    await doc.destroy();
+  }
+}
+async function renderDoc(el, d) {
+  if (!d.file || (textMode && screen !== "Compare")) {
+    el.innerHTML = paper(d.text, highlight);
+    let sheet = el.firstChild;
+    sheet.style.width = zoom * 100 + "%";
+    sheet.style.fontSize = zoom + "em";
+    sheet.querySelector(".marked")?.scrollIntoView({ block: "center" });
+    return;
+  }
+  const doc = await pdf(d.file);
+  try {
+    for (let i = 1; i <= doc.numPages && el.isConnected; i++) {
+      const p = await doc.getPage(i),
+        canvas = document.createElement("canvas"),
+        view = p.getViewport({ scale: 1 });
+      let scale = Math.min(2.5, 2600 / Math.max(view.width, view.height)),
+        viewport = p.getViewport({ scale });
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      canvas.style.width = 100 * zoom + "%";
+      canvas.setAttribute("aria-label", "PDF page " + i);
+      el.append(canvas);
+      await p.render({ canvasContext: canvas.getContext("2d"), viewport })
+        .promise;
+    }
+  } finally {
+    await doc.destroy();
+  }
+}
+async function add(input) {
+  input.text = input.text.replace(
+    /\r\n?|[\u2028\u2029\v\f\x1c-\x1e\x85]/g,
+    "\n",
+  );
+  const { text, source } = input;
+  if (
+    !text.trim() ||
+    text.length > 50000 ||
+    text.includes("\0") ||
+    text.split("\n").length > 1500
+  )
+    throw Error("Use readable text up to 50,000 characters and 1,500 lines.");
+  note("Checking resume text…", true);
+  const a = await run("analyze", text);
+  let id = ++state.seq;
+  state.drafts.push({
+    ...input,
+    id,
+    name: "Draft " + id,
+    date: new Date().toLocaleString(),
+    a,
+    status: {},
+    notes: "",
+  });
+  state.active = id;
+  oldId = state.drafts.at(-2)?.id;
+  newId = id;
+  await persist("Added Draft " + id + " · " + source);
+  note("");
+}
+function visible() {
+  return state.drafts
+    .filter((x) => !x.archived)
+    .sort((a, b) => (a.rank ?? a.id) - (b.rank ?? b.id));
+}
+function scrollTabs() {
+  let el = $("#stripTabs .active");
+  if (el) el.scrollIntoView({ block: "nearest", inline: "center" });
+}
+window.addEventListener("resize", scrollTabs);
+function openDraft(id) {
+  state.active = +id;
+  if (draft()) draft().archived = false;
+  screen = "Review";
+  home = textMode = mobile = false;
+  highlight = bullet = 0;
+  zoom = 1;
+  persist();
+  render();
+}
+async function loadFile(f) {
+  if (!f || busy) return;
+  busy = true;
+  dlg.close();
+  note("Reading file…", true);
+  try {
+    await add(await extract(f));
+    openDraft(state.active);
+  } catch (e) {
+    fail(
+      e.name === "PasswordException"
+        ? Error("Remove the PDF password first.")
+        : e,
+    );
+  } finally {
+    busy = false;
+  }
+}
+$("#file").onchange = (e) => {
+  loadFile(e.target.files[0]);
+  e.target.value = "";
+};
+document.ondragover = (e) => {
+  e.preventDefault();
+  document.body.classList.add("drag");
+};
+document.ondragleave = (e) => {
+  if (!e.relatedTarget) document.body.classList.remove("drag");
+};
+document.ondrop = (e) => {
+  e.preventDefault();
+  document.body.classList.remove("drag");
+  loadFile(e.dataTransfer.files[0]);
+};
+
+const point = (d) =>
+  d.a.summary.coverage
+    ? d.a.summary.earned + " / " + d.a.summary.coverage
+    : "Unassessed";
+function advice(b) {
+  if (b.generic_phrases.length)
+    return (
+      "Replace “" +
+      b.generic_phrases[0] +
+      "” with the action you took. Identify the work product and who used it."
+    );
+  if (!b.starts_with_recognized_action_verb)
+    return "Check the opening verb. If it already describes your contribution precisely, keep it.";
+  if (b.characters > 150)
+    return (
+      "This line runs to " +
+      b.characters +
+      " characters. Keep the action and result together, then trim background detail."
+    );
+  if (/prepared/i.test(b.text))
+    return "Who used the schedules or output, and what decision did it support?";
+  if (/tested/i.test(b.text))
+    return "Name one test and the evidence it produced. Include the sample size only if you can verify it.";
+  if (/reviewed/i.test(b.text))
+    return "What did you look for during the review? Mention an exception or the conclusion you reached.";
+  return "Identify the scope or result if known. A number is optional.";
+}
+function findings(d) {
+  let f = d.a.diagnostics.map((x) => ({
+    msg: x.message,
+    level: x.severity === "review" ? "Check" : "Detail",
+    line: 0,
+    quote: x.code.replaceAll("_", " ").toLowerCase(),
+  }));
+  for (let b of d.a.bullets) {
+    if (b.flags.length)
+      f.push({
+        line: b.line,
+        quote: b.text,
+        msg: advice(b),
+        level: b.generic_phrases.length
+          ? "Priority"
+          : b.starts_with_recognized_action_verb
+            ? "Detail"
+            : "Check",
+      });
+  }
+  return f.sort(
+    (x, y) =>
+      ["Priority", "Check", "Detail"].indexOf(x.level) -
+      ["Priority", "Check", "Detail"].indexOf(y.level),
+  );
+}
+function breakdown(d) {
+  const a = d.a;
+  return `<div class="score"><div><small>Assessed points</small><strong>${point(d)}</strong></div><div>${100 - a.summary.coverage} of 100 points<br>need further review</div></div>
+ <details><summary>Rubric &amp; evidence</summary>${Object.entries(a.rubric)
+   .map(
+     ([c, group]) =>
+       `<h3>${title(c)} · ${Object.values(group).reduce((x, y) => x + y)}</h3>${Object.entries(
+         group,
+       )
+         .map(([k, max]) => {
+           const row = a.scores[c][k];
+           return `<div class="split">${title(k)} <b>${row.score ?? "—"} / ${max}</b></div>${row.reason ? `<small>${esc(row.reason)} · ${esc(Array.isArray(row.evidence) ? row.evidence.join(", ") : "Review lines " + (row.evidence.review.join(", ") || "none"))}</small>` : ""}`;
+         })
+         .join("")}`,
+   )
+   .join("")}${btn("method", "Scoring method", "link")}</details>`;
+}
+function review(d) {
+  const f = findings(d),
+    a = d.a;
+  return (
+    breakdown(d) +
+    `<details><summary>Reading order &amp; skills</summary><p>${a.word_count} words · ${a.bullets.length} bullets · ${a.line_count} lines</p><p>Headings found · ${esc(a.recognized_sections.join(", ") || "None")}</p><p>Skill terms · ${esc(Object.keys(a.skill_evidence).join(", ") || "None recognized")}</p><p>Verify columns, fonts and missing lines against your original.</p>${btn("text", "See extracted text")}</details>
+ <h2>Review notes <small>${f.filter((_, i) => !d.status[i]).length} open</small></h2>${f.map((x, i) => `<div class="finding"><div class="split"><b>${x.level}</b>${x.line ? btn("line", "Line " + x.line + " ›", "link", x.line) : "Document"}</div><blockquote>${esc(x.quote)}</blockquote><p>${esc(x.msg)}</p>${x.line ? btn("edit", "Edit bullet", "", x.line) : ""} ${btn("resolve", d.status[i] ? "Reopen" : "Mark reviewed", "link", i)}</div>`).join("") || "No automatic flags. Check the original layout."}`
+  );
+}
+function profiles() {
+  let r = roles[state.role];
+  return `<h2>Career profile</h2><input id="search" placeholder="Find a career" aria-label="Find a career">${roleSelect("")}
+ ${select(
+   "stage",
+   "Career stage",
+   [
+     ["student", "Student / internship"],
+     ["experienced", "Experienced professional"],
+     ["career_changer", "Career changer"],
+   ],
+   state.stage,
+ )}
+ <p>${esc(r.stage_adjustments[state.stage])}</p><h3>${esc(r.name)} · evidence to show</h3>${r.competencies.map((c) => `<p><b>${esc(title(c.name))}</b> · ${draft()?.text.toLowerCase().includes(c.name.toLowerCase()) ? "Term present" : "Check for related evidence"}</p><small>${esc(c.evidence)}</small>`).join("")}
+ <h3>Tools</h3>${esc(r.tools.join(", "))}<h3>Practice project</h3>${esc(r.project)}<p>Editorial guidance. Employers may use different criteria.</p>`;
+}
+function roleSelect(q) {
+  return select(
+    "role",
+    "Career",
+    roles
+      .map((r, i) => [i, r.name])
+      .filter((x) => x[1].toLowerCase().includes(q.toLowerCase())),
+    state.role,
+  );
+}
+function jobs() {
+  return `<h2>Job alignment</h2>${select("job", "Saved job", [["", "Choose a job"], ...state.jobs.map((j) => [j.id, j.name])], state.job)}
+ ${btn("newJob", "Add job", "primary")} ${job() ? btn("removeJob", "Delete job") : ""}
+ <div id="match">${job() ? "Checking requirements…" : "Paste the posting to compare required and preferred skills."}</div>`;
+}
+async function showMatch(d, n) {
+  if (!job()) return;
+  const m = await run("match", d.text, job().text);
+  if (n !== rev) return;
+  match = m;
+  $("#match").innerHTML =
+    `<h2>${m.alignment_score == null ? "No classified skills" : m.alignment_score + "% coverage"}</h2><p>${esc(m.calculation)}</p>${Object.entries(
+      m.requirements,
+    )
+      .map(
+        ([k, r]) =>
+          `<h3>${title(k)} · ${r.demonstrated} / ${r.total}</h3>${r.items.map((x) => `<div class="split">${esc(x.skill_name)} ${x.demonstrated_in_resume ? btn("line", "Line " + x.resume_evidence[0].line, "link", x.resume_evidence[0].line) : "No match"}</div>`).join("")}`,
+      )
+      .join("")}
+ <p>Only add skills you can substantiate. Eligibility and proficiency require manual review.</p><details><summary>Original posting</summary><pre>${esc(job().text)}</pre></details>`;
+}
+const original = () =>
+  draft().text.split("\n")[draft().a.bullets[bullet]?.line - 1] || "";
+function editor(d) {
+  if (!d.a.bullets.length)
+    return `<h2>No bullet markers found</h2><p>Start a line with • and a space to mark a bullet.</p>${btn("revise", "Edit a text copy")}`;
+  return `<h2>Edit a bullet</h2>${select(
+    "bullet",
+    "Bullet",
+    d.a.bullets.map((b, i) => [
+      i,
+      "Line " + b.line + " · " + b.text.slice(0, 48),
+    ]),
+    bullet,
+  )}
+ <blockquote>${esc(original())}</blockquote><textarea id="rewrite" aria-label="Revised bullet">${esc(original())}</textarea>
+ <div class="row"><label>Character target<input type="number" min="1" id="limit" value="125" list="sizes"></label><datalist id="sizes">${[100, 120, 125, 130, 150].map((i) => "<option>" + i + "</option>").join("")}</datalist><label>Word limit<input type="number" id="words" min="1" value="30"></label></div>
+ <label><input type="checkbox" checked id="strip"> Exclude bullet marker</label><p id="audit" aria-live="polite"></p>${btn("apply", "Save as new text draft", "primary")}<p>The original file stays intact. Verify every claim before using it.</p>${job() ? `<details><summary>Target job</summary><pre>${esc(job().text)}</pre></details>` : ""}`;
+}
+let auditId = 0;
+async function audit() {
+  let id = ++auditId,
+    limit = Math.max(1, +$("#limit").value || 125),
+    s = $("#rewrite").value;
+  let a = await run("audit", original(), s, limit, $("#strip").checked);
+  if (id !== auditId || !$("#audit")) return;
+  $("#audit").innerHTML =
+    `<b>${a.count.characters} / ${limit} characters · ${a.count.difference_to_limit === 0 ? "Exact" : Math.abs(a.count.difference_to_limit) + (a.count.within_limit ? " short" : " over")}</b><br>${a.words} words ${a.words > +$("#words").value ? "· Over limit" : ""}<br>${a.new_numeric_claims.length || a.removed_numeric_claims.length ? `<strong class="warn">Verify changed numbers</strong>` : ""}
+ <br>Numbers · ${esc(a.numeric_claims_before.join(", ") || "none")} → ${esc(a.numeric_claims_after.join(", ") || "none")}<br>Skills · ${esc(a.skills.join(", ") || "none")} ${a.lost.length ? " · Removed " + esc(a.lost.join(", ")) : ""}<br>${esc(a.flags.join(" "))}`;
+  return a;
+}
+function history() {
+  return `<h2>Draft history</h2>${state.drafts.map((d) => `<div class="finding">${btn("open", (d.id === state.favorite ? "★ " : "") + d.name, "link", d.id)} ${d.archived ? "· Archived · click to restore" : ""} · ${point(d)}<small>${esc(d.source)} · ${d.date}</small></div>`).join("")}<h3>Activity</h3>${state.events.map(([t, x]) => `<p>${esc(x)}<small>${esc(t)}</small></p>`).join("")}`;
+}
+function progress(d) {
+  let all = state.drafts,
+    group = all.filter((x) => x.a.summary.coverage === d.a.summary.coverage),
+    max = d.a.summary.coverage;
+  const x = (i) =>
+      group.length === 1 ? 150 : 12 + (276 * i) / (group.length - 1),
+    y = (r) => 115 - (100 * r.a.summary.earned) / (max || 1);
+  return `<h2>Draft progress</h2><p>Same coverage · ${max} possible points. Job and career selections do not affect these checks.</p>${max ? `<svg viewBox="0 0 300 135" aria-label="Points by draft"><path d="M10 15H290M10 115H290" stroke="#cdd3d7"/><polyline fill="none" stroke="#153760" stroke-width="2" points="${group.map((r, i) => [x(i), y(r)].join(",")).join(" ")}"/>${group.map((r, i) => `<circle data-a="open" data-v="${r.id}" cx="${x(i)}" cy="${y(r)}" r="6" fill="#153760"><title>${esc(r.name)} · ${point(r)}</title></circle>`).join("")}</svg>` : ""}
+ <table><thead><tr><th>Draft</th><th>Structure</th><th>Bullets</th><th>Points</th></tr></thead><tbody>${group.map((r) => `<tr><td>${btn("open", r.name, "link", r.id)}</td><td>${r.a.summary.categories.formatting.earned}</td><td>${r.a.summary.categories.bullets.earned}</td><td>${point(r)}</td></tr>`).join("")}</tbody></table><p>${all.length - group.length} excluded for different coverage.</p>`;
+}
+function diffSummary(a, b) {
+  let same = a.a.summary.coverage === b.a.summary.coverage;
+  return `${point(a)} → ${point(b)} · ${same && a.a.summary.coverage ? "Change " + (b.a.summary.earned - a.a.summary.earned) : "No comparable total"}`;
+}
+async function compare(n) {
+  let list = state.drafts;
+  if (list.length < 2) {
+    $("#desk").innerHTML =
+      "<section><h2>Add another draft to compare.</h2>" +
+      btn("add", "Add draft") +
+      "</section>";
+    return;
+  }
+  let opts = list.map((x) => [x.id, x.name]);
+  if (!list.some((x) => x.id == oldId)) oldId = list[0].id;
+  if (!list.some((x) => x.id == newId)) newId = list.at(-1).id;
+  const a = list.find((x) => x.id == oldId),
+    b = list.find((x) => x.id == newId);
+  $("#desk").innerHTML =
+    `<section class="compare"><div class="row">${select("old", "Earlier draft", opts, oldId)} → ${select("new", "Later draft", opts, newId)}${select(
+      "mode",
+      "Comparison mode",
+      ["Changes", "Documents", "Bullets", "Scores"].map((x) => [x, x]),
+      mode,
+    )}</div><div id="diff"></div></section>`;
+  if (a === b) {
+    $("#diff").textContent = "Select two different drafts.";
+    return;
+  }
+  let c = await run("compare", a.text, b.text);
+  if (n !== rev) return;
+  comparison = {
+    before: a.name,
+    after: b.name,
+    points: diffSummary(a, b),
+    ...c,
+    previous: findings(a),
+    current: findings(b),
+  };
+  const ch = c.changes;
+  $("#diff").innerHTML =
+    `<div class="summary">${diffSummary(a, b)} · +${ch.added_lines.length} lines / −${ch.removed_lines.length} lines<br>Skills added · ${esc(ch.skills_added.join(", ") || "none")} &nbsp; Removed · ${esc(ch.skills_removed.join(", ") || "none")}</div>`;
+  if (mode === "Documents") {
+    $("#diff").innerHTML +=
+      '<label><input id="sync" type="checkbox" checked> Scroll together</label><div class="pair"><div class="viewer" id="left"></div><div class="viewer" id="right"></div></div>';
+    const l = $("#left"),
+      r = $("#right");
+    for (let [one, two] of [
+      [l, r],
+      [r, l],
+    ])
+      one.onscroll = () => {
+        if ($("#sync")?.checked && one.matches(":hover"))
+          two.scrollTop =
+            (one.scrollTop / Math.max(1, one.scrollHeight - one.clientHeight)) *
+            (two.scrollHeight - two.clientHeight);
+      };
+    await Promise.all([draw(l, a), draw(r, b)]);
+  } else if (mode === "Scores")
+    $("#diff").innerHTML += [a, b]
+      .map((r) => `<h2>${esc(r.name)}</h2>${breakdown(r)}`)
+      .join("");
+  else if (mode === "Bullets") {
+    const rows = [
+      ...ch.removed_bullets.map((x) => ["−", x]),
+      ...ch.added_bullets.map((x) => ["+", x]),
+    ];
+    $("#diff").innerHTML +=
+      rows
+        .map(
+          ([k, v]) =>
+            `<p class="${k === "+" ? "gain" : "loss"}">${k} ${esc(v.text)} <small>${Array.from(v.text).length} characters including marker · Numbers ${esc(v.text.match(/\d[\d,.%]*/g)?.join(", ") || "none")}</small></p>`,
+        )
+        .join("") || "No bullet changes.";
+  } else
+    $("#diff").innerHTML += c.diff
+      .map(
+        ([k, t]) =>
+          `<div class="change ${k === "+" ? "gain" : k === "-" ? "loss" : ""}">${k}  ${esc(t)}</div>`,
+      )
+      .join("");
+}
+
+const tools = [
+  "Review",
+  "Jobs",
+  "Bullets",
+  "Compare",
+  "Progress",
+  "Profiles",
+  "History",
+];
+function render() {
+  let n = ++rev,
+    d = draft();
+  match = comparison = null;
+  $("#links").innerHTML =
+    (home
+      ? d
+        ? btn("open", "Return to draft", "primary", d.id)
+        : btn("method", "Methodology", "link")
+      : btn("export", "Export")) +
+    btn("privacy", saved ? "Saved locally" : "Privacy", "link");
+  if (home || !d) {
+    home = true;
+    return landing();
+  }
+  main.innerHTML = `<h1 class="sr">${esc(d.name)} · ${screen}</h1><div class="tabs"><div id="stripTabs">${visible()
+    .map((x) =>
+      btn(
+        "open",
+        x.name + (x.id === state.favorite ? " ★" : ""),
+        d === x ? "active" : "",
+        x.id,
+      ),
+    )
+    .join(
+      "",
+    )}</div>${btn("add", "+ Add draft", "primary")}${btn("manage", "Manage")}</div>
+ <nav>${tools.map((t) => btn("nav", t, t === screen ? "active" : "", t)).join("")}</nav><div id="desk" class="${mobile ? "feedback" : ""}"></div>`;
+  scrollTabs();
+  $("nav .active").scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (screen === "Compare") return compare(n).catch(fail);
+  $("#desk").innerHTML =
+    `<button class="switch" data-a="switch">${mobile ? "Show document" : "Show feedback"}</button>
+ <section class="document"><div class="bar"><span>${esc(d.source)} ${d.pages ? " · " + d.pages + " pp." : ""}</span>${d.file ? btn("toggle", textMode ? "Original PDF" : "View text") : ""}${btn("minus", "−")}${btn("plus", "+")}${btn("fit", "Fit")}</div><div class="viewer" id="doc"></div></section>
+ <section class="panel">${{ Review: review, Profiles: profiles, Jobs: jobs, Bullets: editor, History: history, Progress: progress }[screen](d)}</section>`;
+  draw($("#doc"), d).catch(fail);
+  if (screen === "Jobs") showMatch(d, n).catch(fail);
+  if (screen === "Bullets" && $("#rewrite")) audit().catch(fail);
+}
+async function report() {
+  const d = draft(),
+    m = job() ? await run("match", d.text, job().text) : null;
+  let data = {
+    method: "Studio 1 · partial educational checks",
+    draft: d.name,
+    career: roles[state.role].name,
+    stage: state.stage,
+    posting: job(),
+    alignment: m,
+    analysis: d.a,
+    recommendations: findings(d),
+    reviewed: d.status,
+    notes: d.notes,
+    comparison,
+  };
+  const body = `# Resume Studio · ${d.name}
+${data.career} / ${state.stage} · ${data.method}
+Assessed points ${point(d)} · ${100 - d.a.summary.coverage} unassessed
+
+## Evidence
+${Object.entries(d.a.scores)
+  .map(
+    ([c, g]) =>
+      title(c) +
+      "\n" +
+      Object.entries(g)
+        .map(
+          ([k, v]) =>
+            "- " +
+            title(k) +
+            " · " +
+            (v.score ?? "Unassessed") +
+            " / " +
+            d.a.rubric[c][k] +
+            " " +
+            (v.reason || "") +
+            " " +
+            (v.evidence ? JSON.stringify(v.evidence) : ""),
+        )
+        .join("\n"),
+  )
+  .join("\n")}
+Skills · ${Object.keys(d.a.skill_evidence).join(", ")}
+
+## Job
+${job()?.text || "None selected"}
+${
+  m
+    ? (m.alignment_score ?? "Unassessed") +
+      " · " +
+      m.calculation +
+      "\n" +
+      Object.entries(m.requirements)
+        .map(
+          ([k, g]) =>
+            k +
+            " · " +
+            g.items
+              .map(
+                (x) =>
+                  x.skill_name + (x.demonstrated_in_resume ? " ✓" : " missing"),
+              )
+              .join(", "),
+        )
+        .join("\n")
+    : ""
+}
+
+## Review notes
+${data.recommendations.map((x, i) => "- " + (d.status[i] ? "Reviewed" : x.level) + " · " + (x.line || "Document") + " · " + x.quote + "\n" + x.msg).join("\n")}
+${d.notes}
+${comparison ? "\n## " + comparison.before + " → " + comparison.after + "\n" + comparison.points + "\n" + comparison.diff.map((row) => row.join(" ")).join("\n") : ""}
+
+## Limits
+${d.a.limitations.join("\n")}`;
+  return { data, body };
+}
+function download(text, ext) {
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([text], { type: "text/plain;charset=utf-8" }),
+  );
+  a.download = "Resume-Studio-" + state.active + "." + ext;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+async function action(a, v) {
+  let d = draft();
+  if (a === "close") return dlg.close();
+  if (a === "home") {
+    home = true;
+    render();
+    return;
+  }
+  if (a === "sample") {
+    if (busy) return;
+    busy = true;
+    try {
+      if (!state.jobs.length) {
+        state.jobs = [
+          "Audit",
+          "Tax",
+          "Internal audit",
+          "Corporate finance",
+          "Financial analytics",
+        ].map((name, i) => ({
+          name: name + " internship · sample",
+          id: i + 1,
+          text:
+            name +
+            " internship\nRequired: Excel and " +
+            [
+              "financial statements",
+              "tax",
+              "internal controls",
+              "financial modeling",
+              "SQL",
+            ][i] +
+            "\nPreferred: Power BI",
+        }));
+        state.job = 1;
+      }
+      for (let i = 0; i < 3; i++)
+        await add({ text: sample(i), source: "Sample resume · " + (i + 1) });
+      openDraft(state.active);
+    } finally {
+      busy = false;
+    }
+    return;
+  }
+  if (a === "preview") return preview(+v);
+  if (a === "profiles") return modal("Explore 50 careers", profiles());
+  if (a === "method")
+    return modal(
+      "How scoring works",
+      `<p>Studio 1 uses three checks from the 100-point framework. Two recognized sections earn 4 structure points, three or more earn 5. Fewer than two leave structure unassessed.</p><p>Clarity awards up to 4 points for the share of bullets starting with a listed verb. Conciseness awards up to 3 for the share within 150 characters. Both round to quarter points. Without bullets, neither is scored.</p><p>The remaining 88 points require judgment. These checks cannot predict interviews or reproduce employer systems. Job coverage uses a separate vocabulary match.</p>${btn("profiles", "Browse careers")}`,
+    );
+  if (a === "add")
+    return modal("Add a draft", drop() + btn("paste", "Paste text", "link"));
+  if (a === "upload") return $("#file").click();
+  if (a === "paste" || a === "revise")
+    return modal(
+      "New text draft",
+      `<p>Creates a separate text version. PDF layout is not carried over.</p><textarea id="input" aria-label="Resume text" maxlength="50000">${a === "revise" ? esc(d.text) : ""}</textarea>${btn("create", "Analyze draft", "primary")}`,
+    );
+  if (a === "create" || a === "duplicate" || a === "apply") {
+    let input;
+    if (a === "apply") {
+      const result = await audit();
+      if (!result || !$("#rewrite").value.trim()) return;
+      if (
+        (result.new_numeric_claims.length ||
+          result.removed_numeric_claims.length) &&
+        !confirm("Numbers changed. Have you verified them?")
+      )
+        return;
+      const arr = d.text.split("\n");
+      arr[d.a.bullets[bullet].line - 1] = $("#rewrite").value;
+      input = { text: arr.join("\n"), source: "Revision of " + d.name };
+    } else
+      input =
+        a === "duplicate"
+          ? { text: d.text, file: d.file, source: d.source, pages: d.pages }
+          : { text: $("#input").value, source: "Pasted text" };
+    dlg.close();
+    await add(input);
+    return openDraft(state.active);
+  }
+  if (a === "open") {
+    dlg.close();
+    return openDraft(v);
+  }
+  if (a === "nav") {
+    screen = v;
+    mobile = true;
+    highlight = 0;
+    zoom = 1;
+  }
+  if (a === "switch") {
+    mobile = !mobile;
+    $("#desk").classList.toggle("feedback", mobile);
+    $(".switch").textContent = mobile ? "Show document" : "Show feedback";
+    return;
+  }
+  if (a === "toggle" || a === "line" || a === "text") {
+    textMode = a === "toggle" ? !textMode : true;
+    highlight = +v;
+    mobile = false;
+  }
+  if (["plus", "minus", "fit"].includes(a)) {
+    zoom =
+      a === "fit"
+        ? 1
+        : Math.min(2.5, Math.max(0.6, zoom + (a === "plus" ? 0.2 : -0.2)));
+    let el = $("#doc");
+    el.innerHTML = "";
+    let replacement = el.cloneNode();
+    el.replaceWith(replacement);
+    return draw(replacement, d);
+  }
+  if (a === "edit") {
+    bullet = d.a.bullets.findIndex((b) => b.line == v);
+    screen = "Bullets";
+    highlight = +v;
+    textMode = mobile = true;
+  }
+  if (a === "resolve") {
+    d.status[v] = !d.status[v];
+    persist(
+      d.name +
+        " · note " +
+        (+v + 1) +
+        (d.status[v] ? " reviewed" : " reopened"),
+    );
+    let y = $(".panel").scrollTop;
+    $(".panel").innerHTML = review(d);
+    $(".panel").scrollTop = y;
+    return;
+  }
+  if (a === "manage")
+    return modal(
+      "Manage draft",
+      `<label>Name<input id="rename" maxlength="60" value="${esc(d.name)}"></label><label>Private notes<textarea id="notes">${esc(d.notes)}</textarea></label>${btn("rename", "Save details", "primary")} ${btn("star", state.favorite === d.id ? "Unmark favorite" : "Mark favorite")}<hr>${btn("duplicate", "Duplicate")} ${btn("revise", "Edit text copy")} ${btn("archive", "Archive")} ${btn("back", "Move tab left")} ${btn("forward", "Move tab right")} ${btn("delete", "Delete", "danger")}`,
+    );
+  if (a === "rename") {
+    d.name = $("#rename").value.trim() || d.name;
+    d.notes = $("#notes").value;
+    d.modified = new Date().toLocaleString();
+    persist("Updated " + d.name);
+    dlg.close();
+  }
+  if (a === "star") {
+    state.favorite = state.favorite === d.id ? 0 : d.id;
+    persist();
+    dlg.close();
+  }
+  if (a === "archive") {
+    if (visible().length === 1)
+      return modal(
+        "Keep one tab open",
+        "Add or restore another draft before archiving this one.",
+      );
+    d.archived = true;
+    persist("Archived " + d.name);
+    dlg.close();
+    openDraft(visible()[0].id);
+    note("Archived. Open History to restore.");
+    return;
+  }
+  if (a === "back" || a === "forward") {
+    const list = visible(),
+      i = list.indexOf(d),
+      j = i + (a === "back" ? -1 : 1);
+    if (list[j]) {
+      [list[i], list[j]] = [list[j], list[i]];
+      list.forEach((x, k) => (x.rank = k + 1));
+      persist("Moved " + d.name);
+    }
+    dlg.close();
+  }
+  if (a === "delete" && confirm("Permanently delete this version?")) {
+    state.drafts = state.drafts.filter((x) => x !== d);
+    state.active = state.drafts.at(-1)?.id || 0;
+    state.events = [];
+    persist("Deleted a draft");
+    dlg.close();
+    home = !draft();
+    return openDraft(state.active);
+  }
+  if (a === "newJob")
+    return modal(
+      "Add a target",
+      `<input id="jobName" aria-label="Job title" placeholder="Role and company" maxlength="120"><textarea id="posting" aria-label="Posting" placeholder="Paste the job description" maxlength="30000"></textarea>${btn("saveJob", "Check requirements", "primary")}`,
+    );
+  if (a === "saveJob") {
+    let text = $("#posting").value.trim();
+    if (!text) return;
+    state.job = Date.now();
+    state.jobs.push({
+      name: $("#jobName").value.trim() || text.slice(0, 50),
+      text,
+      id: state.job,
+    });
+    persist("Added a job");
+    dlg.close();
+  }
+  if (a === "removeJob" && confirm("Delete this job from the workspace?")) {
+    state.jobs = state.jobs.filter((j) => j.id != state.job);
+    state.job = "";
+    persist();
+  }
+  if (a === "privacy")
+    return modal(
+      "Privacy & storage",
+      `<p>PDFs, text, jobs and notes are processed here. No account, analytics or remote AI service. Temporary drafts disappear on reload.</p><p>Local saving uses this browser’s storage. Anyone using the same browser profile can reopen your work. Storage limits vary and clearing site data removes saved drafts. Downloads are separate.</p>${btn("save", saved ? "Stop saving & erase stored copy" : "Keep drafts on this device", "primary")} ${btn("erase", "Delete all data", "danger")}`,
+    );
+  if (a === "save" || a === "erase") {
+    if (saved || a === "erase") {
+      if (
+        !confirm(
+          a === "erase"
+            ? "Delete all drafts, jobs and history?"
+            : "Erase the saved copy and keep this tab temporary?",
+        )
+      )
+        return;
+      if (db)
+        await new Promise((ok, bad) => {
+          let tx = db.transaction("studio", "readwrite");
+          tx.objectStore("studio").clear();
+          tx.oncomplete = ok;
+          tx.onabort = () =>
+            bad(Error("Could not erase storage. Clear browser site data."));
+        });
+      saved = false;
+      if (a === "erase") {
+        window.erasing = true;
+        location.reload();
+        return;
+      }
+    } else {
+      if (!db) throw Error("Storage unavailable in this browser.");
+      saved = true;
+      saved = !!(await persist());
+    }
+    dlg.close();
+  }
+  if (a === "export")
+    return modal(
+      "Export review",
+      `<p>Includes the selected draft, job and notes${comparison ? " plus the selected comparison" : ""}. Downloads may contain personal information.</p>${["Print / PDF", "Markdown", "JSON", "Plain text", "Resume text"].map((t, i) => btn("download", t, "", i)).join(" ")}`,
+    );
+  if (a === "download") {
+    let { data, body } = await report();
+    dlg.close();
+    if (v === "0") {
+      $("#print").textContent = body;
+      window.print();
+      $("#print").textContent = "";
+      return;
+    }
+    return download(
+      v === "2" ? JSON.stringify(data, null, 2) : v === "4" ? d.text : body,
+      ["", "md", "json", "txt", "txt"][v],
+    );
+  }
+  render();
+}
+window.addEventListener("beforeunload", (e) => {
+  if (!saved && state.drafts.length && !window.erasing) {
+    e.preventDefault();
+    e.returnValue = true;
+  }
+});
+document.onclick = (e) => {
+  let el = e.target.closest("[data-a]");
+  if (el && !busy) action(el.dataset.a, el.dataset.v).catch(fail);
+};
+document.oninput = (e) => {
+  if (["rewrite", "limit", "words", "strip"].includes(e.target.id))
+    audit().catch(fail);
+  if (e.target.id === "search") {
+    $("#role").outerHTML = roleSelect(e.target.value);
+    $("#role").selectedIndex = -1;
+  }
+};
+document.onchange = (e) => {
+  let { id, value } = e.target;
+  if (id === "old") oldId = +value;
+  else if (id === "new") newId = +value;
+  else if (id === "mode") mode = value;
+  else if (id === "bullet") bullet = +value;
+  else if (["role", "job", "stage"].includes(id)) {
+    state[id] = value;
+    persist();
+    if (dlg.open) return modal("Explore 50 careers", profiles());
+  } else return;
+  render();
+};
+render();

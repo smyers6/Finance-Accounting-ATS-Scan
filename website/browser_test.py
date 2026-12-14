@@ -1,0 +1,88 @@
+"""Run against a locally served build using Playwright, ReportLab and optional axe-core."""
+import os,json,time
+from pathlib import Path
+from io import BytesIO
+from reportlab.pdfgen import canvas
+from playwright.sync_api import sync_playwright
+out=Path(os.getenv('OUTPUT','/tmp/review'))
+out.mkdir(exist_ok=True)
+url=os.getenv('URL','http://127.0.0.1:8133/')
+def fixture(number=42,pages=1,password=None,blank=False):
+    stream=BytesIO()
+    doc=canvas.Canvas(stream,encrypt=password)
+    for i in range(pages):
+        if not blank:
+            for k,line in enumerate(['Alex Example','Education','School of Business','Experience',f'- Reviewed {number} invoices in Excel','Skills','Excel, SQL']):
+                doc.drawString(40,760-k*28,line)
+        doc.showPage()
+    doc.save()
+    return stream.getvalue()
+if not os.getenv("URL"):
+    import threading,http.server,functools
+    server=http.server.ThreadingHTTPServer(("127.0.0.1",8133),functools.partial(http.server.SimpleHTTPRequestHandler,directory="dist"))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path=os.getenv('CHROME_PATH'),args=['--no-sandbox','--disable-gpu'])
+    p=b.new_page(bypass_csp=bool(os.getenv("AXE")))
+    p.set_default_timeout(10000)
+    errors=[];outside=[]
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.on('request',lambda r:outside.append(r.url) if r.url.startswith('http') and not r.url.startswith(url) else None)
+    p.on('dialog',lambda d:d.accept())
+    def act(a,v=None):
+        p.locator(f'[data-a="{a}"]'+(f'[data-v="{v}"]' if v!=None else '')).first.click()
+    def shot(name):
+        p.evaluate('document.fonts.ready')
+        p.screenshot(path=out/(name+'.png'),full_page=True)
+    def size(w):
+        p.set_viewport_size(dict(width=w,height=900 if w>800 else 844))
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),w
+    def axe():
+        if os.getenv('AXE'):
+            p.add_script_tag(content=Path(os.environ['AXE']).read_text(),type='text/javascript')
+            print('axe',p.evaluate('async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes.length])'))
+    def file(payload,name='test.pdf'):
+        p.set_input_files('#file',dict(name=name,mimeType='application/pdf',buffer=payload))
+    p.goto(url)
+    p.wait_for_selector('.hero')
+    for w in [1440,1280,1024,768,390]:
+        size(w);shot('home-'+str(w))
+    size(1440);axe()
+    for payload,name in [(b'bad','invalid.pdf'),(fixture(password='x'),'locked.pdf'),(fixture(blank=True),'scan.pdf'),(b'x'*10000001,'big.pdf'),(b'x','wrong.docx')]:
+        file(payload,name);p.wait_for_selector('dialog[open]');print(name,p.locator('dialog p').inner_text());act('close')
+    start=time.monotonic()
+    p.evaluate("""data=>{let dt=new DataTransfer();dt.items.add(new File([new Uint8Array(data)],'resume.pdf',{type:'application/pdf'}));document.querySelector('.drop').dispatchEvent(new DragEvent('drop',{bubbles:true,dataTransfer:dt}))}""",list(fixture()))
+    p.wait_for_selector('canvas')
+    print('PDF seconds',round(time.monotonic()-start,2))
+    act('toggle');assert '42 invoices' in p.inner_text('#doc')
+    file(fixture(56,2));p.wait_for_selector('canvas:nth-child(2)')
+    act('nav','Compare');p.wait_for_selector('.gain');assert '56 invoices' in p.inner_text('#diff')
+    p.select_option('#mode','Documents');p.wait_for_selector('#right canvas:nth-child(2)');p.wait_for_selector('#left canvas');p.wait_for_timeout(300);shot('docs')
+    act('open',1);act('nav','Bullets')
+    p.fill('#rewrite','• '+'a'*125);p.wait_for_selector('#audit:has-text("Exact")')
+    p.fill('#rewrite','• Reconciled 47 invoices');p.wait_for_selector('.warn')
+    act('apply');p.wait_for_selector('#stripTabs [data-v="3"]')
+    act('nav','Jobs');act('newJob');p.fill('#posting','Required: SQL and Excel');act('saveJob');p.wait_for_selector('#match h2')
+    act('privacy');act('save');p.wait_for_selector('text=Saved locally');p.reload();p.wait_for_selector('#stripTabs')
+    assert p.locator('#stripTabs button').count()==3
+    act('open',1);p.wait_for_selector('canvas')
+    act('export')
+    with p.expect_download() as info:act('download',2)
+    assert json.loads(info.value.path().read_text())['draft']=='Draft 1'
+    other=b.new_page();other.goto(url);other.wait_for_selector('.hero');other.close()
+    act('privacy');act('erase');p.wait_for_selector('.hero');p.reload();p.wait_for_selector('.hero')
+    act('paste');p.fill('#input','Education\nNorth University\nExperience\n• Built 42 models');act('create')
+    p.wait_for_selector('.score');p.reload();p.wait_for_selector('.hero')
+    act('sample');p.wait_for_selector('.score')
+    for w in [1440,1280,1024,768,390]:
+        size(w);shot('review-'+str(w))
+    act("switch");p.wait_for_selector(".panel");shot("mobile-notes");axe()
+    act('nav','Profiles');assert p.locator('#role option').count()==50
+    act('nav','Progress');assert p.locator('circle').count()==3
+    act('nav','Compare');p.select_option('#old','1');p.wait_for_selector('.gain');shot('mobile-compare')
+    size(1280);shot('compare')
+    act('open',2);act('manage');act('archive');act('nav','History');act('open',2);assert p.locator('#stripTabs button').count()==3
+    act('manage');act('back');assert p.locator('#stripTabs button').first.inner_text()=='Draft 2'
+    print('Errors',errors,'external requests',outside)
+    assert not errors and not outside
+    print('PASS')

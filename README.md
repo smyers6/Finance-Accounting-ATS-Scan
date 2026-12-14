@@ -72,3 +72,7 @@ Visual layout inspection, OCR, proprietary ATS testing, semantic matching, full 
 The v2 development branch passed 59 automated test methods across Ubuntu and Windows using Python 3.10 and 3.12. See docs/v2-test-results.txt. GitHub Actions is configured for pushes and pull requests; verify future runs before describing them as passing.
 
 Run python -m unittest discover -s tests -v from the Skill directory. Preserve the MIT license and original career profiles.
+
+## Resume Studio for the browser
+
+The [website](website/README.md) provides local PDF review, draft comparison, bullet editing, career guidance and job matching. It adds a partial assessment with explicit coverage. The original CLI and Skill remain available independently.

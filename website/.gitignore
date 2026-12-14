@@ -1,0 +1,4 @@
+node_modules/
+dist/
+.taste-skill/
+/.figma/entity_refs.json
