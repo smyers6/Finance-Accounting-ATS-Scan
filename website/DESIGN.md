@@ -23,3 +23,7 @@ Use [Website-Design-Defaults.md](Website-Design-Defaults.md) when changing this 
 The demo opens the selected version. Draft buttons show the actual score so readers can choose where to start. The score opens its breakdown in place. Open, Priority and Reviewed filters keep feedback manageable. Unapplied bullet edits stay with the selected draft and bullet during navigation in the current tab. Apply changes before reloading.
 
 Compare aligns both scores with their signed change. Expand a category to check individual criteria. Swap reverses the direction of comparison. Keyboard focus and reduced motion remain available throughout.
+
+## The working copy
+
+Finance applicants can pull a sheet sideways to see how a single invoice bullet becomes an accomplishment. Keep the Inter scale, ivory paper, ink background and acid highlighter. Use coral for the editor's note. A horizontal drag advances one version after 40 pixels, with a short return to rest. Vertical scrolling stays native. Arrow keys and draft buttons offer equivalent navigation. Reduced motion skips the sheet movement. Highlight new language in the transcript, leaving repeated words in ivory.

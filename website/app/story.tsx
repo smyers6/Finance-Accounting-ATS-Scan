@@ -16,6 +16,21 @@ function Icon({name}:{name:string}){
  pen:"M4 20l4-1L21 6l-3-3L5 16zM15 6l3 3M4 20h16"}
  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>
 }
+function Revision({draft,prior}:{draft:Draft,prior?:Draft}){
+ const words=(d:Draft)=>d.text.split('\n')[7].replace(/^• /,'').split(' ')
+ const line=words(draft)
+ if(!prior)return <>{line.join(' ')}</>
+ const old=new Set(words(prior).map(word=>word.replace(/[.,]$/,'')))
+ // Group new words so the highlighter runs continuously through a phrase.
+ const runs:{added:boolean,text:string}[]=[]
+ for(const word of line){
+   const added=!old.has(word.replace(/[.,]$/,''))
+   const last=runs[runs.length-1]
+   if(last?.added===added)last.text+=' '+word
+   else runs.push({added,text:word})
+ }
+ return <>{runs.map((run,i)=><React.Fragment key={i}>{i?' ':''}{run.added?<mark>{run.text}</mark>:run.text}</React.Fragment>)}</>
+}
 function Story({drafts}:StoryProps){
  const [step,setStep]=useState(0),reduce=useReducedMotion()
  const stage=useRef<HTMLDivElement>(null),track=useRef<ScrollTrigger|null>(null)
@@ -46,6 +61,20 @@ function Story({drafts}:StoryProps){
    setStep(i)
    if(t)window.scrollTo({top:t.start+(t.end-t.start)*(i===0?0:(i+.26)/4),behavior:'instant'})
  }
+ const drag=useRef<{id:number,x:number,y:number}|null>(null)
+ function release(e:React.PointerEvent<HTMLDivElement>){
+   const start=drag.current
+   if(!start||start.id!==e.pointerId)return
+   drag.current=null
+   e.currentTarget.firstElementChild?.removeAttribute("data-moving")
+   const sheet=e.currentTarget.firstElementChild as HTMLElement
+   sheet.style.translate=""
+   const dx=e.clientX-start.x
+   if(e.type==="pointerup"&&Math.abs(dx)>Math.max(40,Math.abs(e.clientY-start.y)*1.4)){
+     const next=step+(dx<0?1:-1)
+     if(drafts[next])jump(next)
+   }
+ }
  return <div ref={stage} className="hero">
  <div className="storyPin">
  <div className="stageGrid">
@@ -58,7 +87,21 @@ function Story({drafts}:StoryProps){
  <div className="local flex items-center gap-2"><Icon name="lock"/>Files stay in your browser <button className="pasteNow" data-a="paste">Paste text</button></div>
  </section>
  <section className="proof" aria-label="Alex Jones resume evolution">
- <div className="deskArt">
+ <div className="deskArt" title="Drag sideways to change drafts"
+ onPointerDown={e=>{
+   if(!e.isPrimary||e.button!==0)return
+   drag.current={id:e.pointerId,x:e.clientX,y:e.clientY}
+   e.currentTarget.setPointerCapture(e.pointerId)
+ }}
+ onPointerMove={e=>{
+   const start=drag.current
+   if(!start||start.id!==e.pointerId||reduce)return
+   const sheet=e.currentTarget.firstElementChild as HTMLElement
+   const dx=e.clientX-start.x
+   sheet.dataset.moving=""
+   sheet.style.translate=Math.max(-32,Math.min(32,dx*.35))+"px"
+ }}
+ onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}>
  <div className="pile"><Band/>
  <div className="backPage"/><div className="backPage closest"/>
  <motion.div className="page" animate={{rotate:reduce?0:[-5,-3,-1.5,0][step]}} transition={{duration:reduce?0:.45,ease:[.22,.61,.36,1]}}>
@@ -76,13 +119,20 @@ function Story({drafts}:StoryProps){
  <motion.div className="proofNote" aria-live="polite" key={step} initial={reduce?false:{y:4,opacity:0}} animate={{y:0,opacity:1}} transition={{duration:reduce?0:.25,ease:"easeOut"}}><div><b><Icon name="pen"/>Invoice bullet · {d.rating}/10</b><div className={/^[“‘"']/.test(d.note)?"quotation hangStart":"quotation"}>{d.note}</div></div></motion.div>
  </div>
  </div>
- <div className="draftRail flex" role="group" aria-label="Example versions">{drafts.map((v,i)=><button key={i} aria-pressed={step===i} data-preview={i+1} onClick={()=>jump(i)}>{v.name}<small>{v.score}</small></button>)}</div>
+ <div className="draftRail flex" role="group" aria-label="Example versions">{drafts.map((v,i)=><button key={i} aria-pressed={step===i} data-preview={i+1} onKeyDown={e=>{
+ const index=({ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:drafts.length-1} as Record<string,number>)[e.key]
+ if(index===undefined)return
+ e.preventDefault()
+ if(!drafts[index])return
+ jump(index)
+ e.currentTarget.parentElement?.querySelector<HTMLButtonElement>('[data-preview="'+(index+1)+'"]')?.focus({preventScroll:true})
+ }} onClick={()=>jump(i)}>{v.name}<small>{v.score}</small></button>)}</div>
  <span className="sr" aria-live="polite">{d.name} · {d.score} of 100 · External Audit student</span>
  </section>
  </div>
  <div className="storyFoot flex items-center justify-between">
  <button className="scrollGuide" onClick={()=>step<3?jump(step+1):document.querySelector('#start')?.scrollIntoView({behavior:reduce?'instant':'smooth'})}><Icon name="down"/>{step<3?'Explore the drafts':'Start your review'}</button>
- <motion.div className="excerpt" key={step} initial={reduce?false:{opacity:0,y:4}} animate={{opacity:1,y:0}} transition={{duration:reduce?0:.25}}><b>Alex Jones &nbsp; / &nbsp; External Audit &nbsp; / &nbsp; {d.name}</b>{d.text.split('\n')[7].replace(/^• /,'')}</motion.div>
+ <motion.div className="excerpt" key={step} initial={reduce?false:{opacity:0,y:4}} animate={{opacity:1,y:0}} transition={{duration:reduce?0:.25}}><b>Alex Jones &nbsp; / &nbsp; External Audit &nbsp; / &nbsp; {d.name}{previous?" · New words highlighted":""}</b><Revision draft={d} prior={previous}/></motion.div>
  <div className="counter flex items-center gap-3"><b>0{step+1}</b><span className="railLine"><i style={{width:"100%",transformOrigin:"left",transform:"scaleX("+((step+1)/4)+")"}}/></span>04</div>
 
  </div>
