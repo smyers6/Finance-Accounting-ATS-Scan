@@ -139,7 +139,7 @@ function exampleNote(i){
 const drop = () =>
   `<div class="drop"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M3 14v6h18v-6"/></svg><div><strong>Drop your resume here</strong><small>PDF or TXT · up to 10 MB</small></div>${btn("upload", "Choose file", "primary")}</div>`;
 function landing(){
-  main.innerHTML=`<div id="story"></div><section id="start"><div><div class="eyebrow">Your workspace</div><h2>Start with your resume.</h2><p>Select a file or paste text. Change your target role at any time.</p>${btn("paste","Paste resume text","link")} &nbsp; ${btn("profiles","Explore 50 roles","link")}</div>${drop()}</section><footer><span>Resume Studio &nbsp; / &nbsp; Finance &amp; Accounting</span><a href="https://github.com/smyers6/Finance-Accounting-ATS-Scan" target="_blank" rel="noreferrer">GitHub ↗︎</a></footer>`
+  main.innerHTML=`<div id="story"></div><section id="start"><div><div class="eyebrow">Your workspace</div><h2>Review your resume.</h2><p>Choose a role, edit your bullets and download your suggestions as a PDF or Excel workbook.</p>${btn("paste","Paste resume text","link")} &nbsp; ${btn("profiles","Explore 50 roles","link")}</div>${drop()}</section><footer><span>Resume Studio &nbsp; / &nbsp; Finance &amp; Accounting</span><a href="https://github.com/smyers6/Finance-Accounting-ATS-Scan" target="_blank" rel="noreferrer">GitHub ↗︎</a></footer>`
   unmount=window.mountStudioStory($("#story"),examples)
 }
 function paper(text, mark = 0, short = false) {
@@ -697,9 +697,9 @@ function render() {
     (home
       ? d
         ? btn("open", "Return to draft", "primary", d.id)
-        : btn("method", "Methodology", "link")
+        : btn("method", "Scoring", "link")
       : btn("export", "Export")) +
-    btn("privacy", saved ? "Saved locally" : "Privacy", "link")+(home?btn("upload","Upload resume","headerUpload"):"");
+    btn("privacy", saved ? "Saved locally" : "Privacy", "link")+(home?btn("upload","Upload resume ↗","headerUpload"):"");
   if (home || !d) {
     home = true;
     return landing();

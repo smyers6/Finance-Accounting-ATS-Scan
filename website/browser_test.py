@@ -123,6 +123,7 @@ with sync_playwright() as pw:
         assert d['score']==float(p.inner_text('.paperScore div span'))
         assert d['lines'][0] in p.inner_text('.selectedLine')
         assert str(d['rating'])+'/10' in p.inner_text('.proofNote')
+        assert d["lines"][0] in p.inner_text(".excerpt")
         shot('example-'+str(i))
     act('sample');p.wait_for_selector('#stripTabs [data-v="4"]')
     act('open',1)

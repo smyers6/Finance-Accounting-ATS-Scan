@@ -1,4 +1,5 @@
 "use client"
+import {Band,Wheel} from "./press"
 import React,{useState,useRef,useLayoutEffect} from "react"
 import {createRoot} from 'react-dom/client'
 import {gsap} from 'gsap'
@@ -49,18 +50,18 @@ function Story({drafts}:StoryProps){
  <div className="storyPin">
  <div className="stageGrid">
  <section className="pitch">
- <div className="eyebrow flex items-center gap-3">Finance &amp; Accounting</div>
- <h1>Make every<br/>line count<span>.</span></h1>
- <p>Check your resume against 50 finance and accounting roles. Edit bullets and compare drafts side by side.</p>
+ <div className="eyebrow flex items-center gap-3"><Wheel/> Finance &amp; Accounting</div>
+ <h1>Make every<br/><span>line count.</span></h1>
+ <p>Choose from 50 finance and accounting roles. Get a score out of 100, see what to fix and compare drafts.</p>
  <div className="heroActs flex items-center"><button data-a="upload" className="solid"><Icon name="upload"/>Upload resume</button>
- <button data-a="sample" className="textAct">Try the example <Icon name="arrow"/></button></div>
+ <button data-a="sample" className="textAct">Try the demo <Icon name="arrow"/></button></div>
  <div className="local flex items-center gap-2"><Icon name="lock"/>Files stay in your browser</div>
  </section>
  <section className="proof" aria-label="Alex Jones resume evolution">
  <div className="deskArt">
- <div className="pile">
+ <div className="pile"><Band/>
  <div className="backPage"/><div className="backPage closest"/>
- <motion.div className="page" animate={{rotate:reduce?0:[-2.4,-1.55,-.7,0][step]}} transition={{duration:reduce?0:.45,ease:[.22,.61,.36,1]}}>
+ <motion.div className="page" animate={{rotate:reduce?0:[-5,-3,-1.5,0][step]}} transition={{duration:reduce?0:.45,ease:[.22,.61,.36,1]}}>
  <div className="docHead"><div>Alex Jones</div><div className="docMono">RESUME &nbsp; / &nbsp; 0{step+1}</div></div>
  <motion.div key={step} initial={reduce?false:{opacity:.4,y:3}} animate={{opacity:1,y:0}} transition={{duration:reduce?0:.24,ease:"easeOut"}}>
  {d.text.split('\n').map((line,i)=>{
@@ -71,7 +72,7 @@ function Story({drafts}:StoryProps){
  })}
  </motion.div>
  </motion.div>
- <div className="paperScore"><span>Readiness</span><div><span ref={value}>{drafts[0].score}</span><small> / 100</small></div><div className="meter"><motion.i style={{width:"100%",transformOrigin:"left"}} animate={{scaleX:d.score/100}} transition={{duration:reduce?0:.38}}/></div></div>
+ <Band front/><div className="paperScore"><span>Resume score</span><div><span ref={value}>{drafts[0].score}</span><small> / 100</small></div><div className="meter"><motion.i style={{width:"100%",transformOrigin:"left"}} animate={{scaleX:d.score/100}} transition={{duration:reduce?0:.38}}/></div></div>
  <motion.div className="proofNote" aria-live="polite" key={step} initial={reduce?false:{y:4,opacity:0}} animate={{y:0,opacity:1}} transition={{duration:reduce?0:.25,ease:"easeOut"}}><div><b><Icon name="pen"/>Invoice bullet · {d.rating}/10</b><div className={/^[“‘"']/.test(d.note)?"quotation hangStart":"quotation"}>{d.note}</div></div></motion.div>
  </div>
  </div>
@@ -81,8 +82,9 @@ function Story({drafts}:StoryProps){
  </div>
  <div className="storyFoot flex items-center justify-between">
  <button className="scrollGuide" onClick={()=>step<3?jump(step+1):document.querySelector('#start')?.scrollIntoView({behavior:reduce?'instant':'smooth'})}><Icon name="down"/>{step<3?'Explore the drafts':'Start your review'}</button>
- <div className="flex items-center gap-3"><b>0{step+1}</b><span className="railLine"><i style={{width:"100%",transformOrigin:"left",transform:"scaleX("+((step+1)/4)+")"}}/></span>04</div>
- <span>Alex Jones &nbsp; / &nbsp; External Audit &nbsp; / &nbsp; Student</span>
+ <motion.div className="excerpt" key={step} initial={reduce?false:{opacity:0,y:4}} animate={{opacity:1,y:0}} transition={{duration:reduce?0:.25}}><b>Alex Jones &nbsp; / &nbsp; External Audit &nbsp; / &nbsp; {d.name}</b>{d.text.split('\n')[7].replace(/^• /,'')}</motion.div>
+ <div className="counter flex items-center gap-3"><b>0{step+1}</b><span className="railLine"><i style={{width:"100%",transformOrigin:"left",transform:"scaleX("+((step+1)/4)+")"}}/></span>04</div>
+
  </div>
  </div>
  </div>

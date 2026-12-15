@@ -7,7 +7,7 @@ export const metadata={
  openGraph:{type:'website',siteName:'Resume Studio',title,description,images:[image]},
  twitter:{card:'summary_large_image',title,description,images:[image]}
 }
-export const viewport={themeColor:'#f8f7f2'}
+export const viewport={themeColor:'#0c100e'}
 export default function Layout({children}:{children:ReactNode}){
  return <html lang="en"><head><link rel="stylesheet" href="./style.css" /></head><body>{children}</body></html>
 }

@@ -4,7 +4,7 @@ The first screen shows the issue the editor helps solve. An invoice review start
 
 ## Type and color
 
-Use locally bundled Inter with tabular figures. Deep ink carries the main copy on warm ivory. White sheets separate the document from its controls. Navy carries editorial notes. Emerald highlights the selected line and gains. Regressions include a minus sign and a heading. Uploaded PDF pages keep their own typography.
+Use locally bundled Inter with tabular figures. On the landing page, warm ivory headlines sit on near-black ink. Chartreuse links the primary action, score and selected sentence. Coral identifies the editor’s note. The halftone ribbon and folded wheel in app/press.tsx are original SVG artwork. The scrolled example repeats the edited sentence at reading size under the draft controls. In the workspace, light paper and dark text keep the resume readable. Regressions include a minus sign and a heading. Uploaded PDF pages keep their own typography.
 
 ## Interaction
 
@@ -12,7 +12,7 @@ GSAP ScrollTrigger follows a sticky document on large screens. Framer Motion rot
 
 ## Figma source
 
-The development plugin in figma contains the Inter components, desktop states, mobile composition and prototype connections. Use a blank Figma Design file in the desktop app. Import manifest.json through Plugins, Development, Import plugin from manifest, then run Resume Studio / Evolution. If a local plugin ID is required, create a new development plugin and use its ID in the manifest. The script reuses a blank current page and creates two additional pages. The initial remote prototype attempt hit a self-link error and the Starter tool limit. The corrected source skips self-links. It was syntax checked but has not been run to completion in Figma.
+The earlier light design’s development plugin in figma contains the Inter components, desktop states, mobile composition and prototype connections. Use a blank Figma Design file in the desktop app. Import manifest.json through Plugins, Development, Import plugin from manifest, then run Resume Studio / Evolution. If a local plugin ID is required, create a new development plugin and use its ID in the manifest. The script reuses a blank current page and creates two additional pages. The initial remote prototype attempt hit a self-link error and the Starter tool limit. The corrected source skips self-links. It was syntax checked but has not been run to completion in Figma.
 
 ## Website defaults
 

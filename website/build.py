@@ -42,7 +42,7 @@ assert len(roles)==50
 
 from demo import generate
 generate()
-(p/'style.css').write_text((p/'utilities.css').read_text()+Path('style.css').read_text()+Path('edition.css').read_text())
+(p/'style.css').write_text((p/'utilities.css').read_text()+Path('style.css').read_text()+Path('edition.css').read_text()+Path('press.css').read_text())
 (p/'utilities.css').unlink()
 pub=Path('public')
 pub.mkdir(exist_ok=True)
