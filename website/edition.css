@@ -226,3 +226,15 @@ table button{max-width:100%}
 #desk .sheet .point.marked{padding-left:1.48em}
 #desk .sheet .heading{border-bottom:none}
 @media(max-width:340px){.brand{gap:2px}#links{gap:6px}#links button{padding-inline:4px}}
+.fixes{margin:18px 0 28px}
+.fixes h2{margin:0;font-size:22px}
+.fixes .split>b{font-size:13px;color:var(--green)}
+.suggestDownloads{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.suggestDownloads button{font-size:14px;padding:10px 14px}
+.fixes .finding{padding:18px 0;border-top:1px solid var(--rule)}
+.fixes h3{font-size:17px;margin:5px 0 8px;letter-spacing:-.025em}
+.rewriteHint{background:var(--paper);padding:14px 16px;margin:12px 0 16px;line-height:1.5}
+.rewriteHint p{margin:6px 0}
+.rewriteHint small{margin-top:8px}
+.fixes .finding>button{margin-right:12px}
+@media(max-width:360px){.suggestDownloads button{padding-inline:10px;font-size:13px}}

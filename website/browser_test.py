@@ -69,6 +69,17 @@ with sync_playwright() as pw:
     assert tax_score[0]!=audit_score[0] and tax_score[1]!=audit_score[1]
     assert switch(0,'External Audit')==audit_score
     print('Dropped PDF audit',audit_score,'tax',tax_score)
+    assert p.locator('.fixes .finding').count()>0
+    for ext,magic in [('pdf',b'%PDF'),('xlsx',b'PK')]:
+        if ext=='xlsx':act('export')
+        with p.expect_download() as fileinfo:
+            p.locator(('dialog ' if ext=='xlsx' else '.fixes ')+f'[data-a="suggestions"][data-v="{ext}"]').click()
+        path=out/('Suggestions.'+ext)
+        fileinfo.value.save_as(path)
+        assert path.read_bytes().startswith(magic)
+    print('PDF and Excel downloads passed')
+    act('rubric');assert p.evaluate("document.activeElement.tagName")=='SUMMARY'
+    p.eval_on_selector('.panel','el=>el.scrollTop=0')
     shot('field-change')
     act('plus');p.wait_for_selector('.magnified canvas')
     assert p.eval_on_selector('#doc','el=>el.scrollWidth<=el.clientWidth')
@@ -114,6 +125,13 @@ with sync_playwright() as pw:
         assert str(d['rating'])+'/10' in p.inner_text('.proofNote')
         shot('example-'+str(i))
     act('sample');p.wait_for_selector('#stripTabs [data-v="4"]')
+    act('open',1)
+    act('resolve')
+    assert 'Reviewed' in p.locator('.finding').first.inner_text()
+    act('edit');act('useHint')
+    assert '[' in p.input_value('#rewrite')
+    act('apply')
+    assert 'bracketed' in p.inner_text('#notice')
     for i,d in enumerate(examples,1):
         act('open',i)
         assert d['score']==float(p.inner_text('.score strong').split()[0])

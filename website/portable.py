@@ -22,6 +22,7 @@ const {loadPyodide}=await import(jsurl(code('pyodide.mjs')))""").replace('new UR
 worker=worker.replace('onmessage = async','const processMessage = async')+'\nself.onmessage=processMessage;for(const event of backlog)processMessage(event);'
 s=read('studio.js').replace('new Worker("worker.js",','new Worker(jsurl("const backlog=[];self.onmessage=e=>backlog.push(e);const pack="+JSON.stringify(pack)+";"+runtime),').replace('import("./pdf.mjs")','import(jsurl(code("pdf.mjs")))').replace('"./pdf.worker.mjs"','pdfWorker').replace(', location.href)',', "https://offline.invalid/")')
 worker='(async()=>{'+worker+'})()';s=s.replace('{ type: "module" }','{}')
+s=s.replace('import("./reports.mjs")','import(jsurl(code("reports.mjs")))')
 s=s.replace('isEvalSupported: false,','isEvalSupported: false, useSystemFonts:false, disableFontFace:true,')
 prefix='const pack='+json.dumps(files)+';'+loader+'const runtime='+json.dumps(loader+worker)+';const pdfWorker=jsurl("const pack="+JSON.stringify(pack)+";"+'+json.dumps(loader)+'+code("pdf.worker.mjs"));\n'
 h=h.replace('<script type="module" src="studio.js"></script>','<script type="module">'+(prefix+s).replace('</script','<\\/script')+'</script>')

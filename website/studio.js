@@ -389,35 +389,75 @@ async function rescore(role,stage){
  await persist();note("")
  }finally{busy=false}
 }
-function advice(b) {
- if(b.flags.length)return b.flags.join(" ");
- return "";
-}
 function findings(d) {
-  let f = d.a.diagnostics.map((x) => ({
-    msg: x.message,
-    level: x.severity === "review" ? "Check" : "Detail",
-    line: 0,
-    quote: x.code.replaceAll("_", " ").toLowerCase(),
-  }));
-  for (let b of d.a.bullets) {
-    if (b.flags.length)
-      f.push({
-        line: b.line,
-        quote: b.text,
-        msg: advice(b),
-        level: b.generic_phrases.length
-          ? "Priority"
-          : b.starts_with_recognized_action_verb
-            ? "Detail"
-            : "Check",
-      });
+ const a=d.a, f=[], role=roles[state.role].name
+ const push=(key,level,topic,quote,msg,line=0,example="")=>{
+   const id=[a.role,a.stage,key].join("/")
+   f.push({id,level,topic,quote,msg,line,example,reviewed:!!d.status[id]})
+ }
+ for(const b of a.bullets){
+   const gaps=b.missing_checks||[], raw=b.text.replace(/^[•●▪◦*–—-]\s*/,"").trim()
+   const missed=key=>gaps.includes(key)
+   if(!gaps.length&&!b.flags.length)continue
+   const steps=[]
+   const weak=/^(helped|assisted|worked on|supported|responsible for|tasked with|involved in)\b/i.test(raw)
+   if(weak||missed("clarity"))steps.push(weak?"Replace the opening with what you personally did. Keep a supporting role clear if someone else led the work.":"Check the first verb. If it already describes your action precisely, keep it.")
+   if(missed("specificity"))steps.push("Name the records, tool or method you used. A number is optional.")
+   if(missed("impact"))steps.push("Explain what you produced, who used it or what changed.")
+   if(missed("conciseness"))steps.push("Cut "+(b.characters-150)+" characters to reach 150. Keep the action and result, and move unrelated work to another bullet.")
+   if(!steps.length)steps.push(...b.flags)
+   let example=""
+   if(!missed("conciseness")){
+    if(weak && /invoices?/i.test(raw))example="[Action you took] invoices using [method or records checked] and [what you found or delivered]."
+    else if(weak && /case|project/i.test(raw))example="[Action you took] [your part of the project] using [method] to [purpose]."
+    else if(weak)example="[Your action] "+raw.replace(/^(helped|assisted|worked on|supported|responsible for|tasked with|involved in)\s*(with |on |the )?/i,"").replace(/[.]$/,"")+" using [method] for [recipient or purpose]."
+    else if(missed("specificity")||missed("impact"))example=raw.replace(/[.]$/,"")+(missed("specificity")?" using [method or source]":"")+(missed("impact")?" to [purpose]":"")+"."
+   }
+   push("line-"+b.line,weak||gaps.length>1?"Priority":"Check",gaps.length?gaps.map(title).join(" · "):"Bullet wording",b.text,steps.join(" "),b.line,example)
+ }
+ const fields=["Contact","Dates","Education","Role titles"].filter(x=>!a.scores.formatting.field_clarity.evidence.includes(x))
+ const terms=Object.entries(a.profile_evidence).filter(([,ids])=>!ids.length).slice(0,3).map(([t])=>t)
+ const advice={
+  extraction:"Check the extracted text for missing words and broken characters. If it differs from your PDF, paste a clean copy before editing.",
+  structure:"Use familiar headings such as Education, Experience and Skills for the sections you have. Put each heading on its own line.",
+  visual:d.file?"Check the page edges and small type in the original PDF. Keep text within the margins and make body copy easy to read.":"Inspect the longest lines in the original document. Split unrelated details if they wrap awkwardly.",
+  field_clarity:"Check whether the reader can find these details easily — "+fields.join(", ")+". If they are present, check the extracted text first.",
+  consistency:"Use one bullet symbol throughout. Remove extra spaces before commas and periods.",
+  core:"Describe how you applied a skill relevant to "+role+"."+(terms.length?" Possible topics to consider if accurate — "+terms.join(", ")+".":" Connect the skill to a specific decision or output."),
+  applied:"Pick a relevant project and name both the method and the work product. For example, specify which records you compared and what you reported.",
+  tools:"Move a tool you used from the skills list into the bullet where you used it. Describe the task it helped you complete.",
+  terminology:"Use the specific "+role+" term for a procedure you performed and explain the context. Skip unfamiliar terms.",
+  differentiators:"Add a verified scope or method to a second relevant task. A sample size, reporting period or source document can establish scope.",
+  practical:"Describe the part of a job or project you completed yourself. Include the input, your action and the deliverable.",
+  academic:"Pair the institution or training provider with the subject, degree or credential and its completion date.",
+  projects:"If you completed a case or project, give it a title and a separate bullet explaining what you delivered.",
+  transferable:"Give an example of coordinating people, explaining a finding or training someone. Name the audience and your responsibility.",
+  stage:roles[state.role].stage_adjustments[a.stage]+" Use the experience that best shows this in your opening section.",
+  hierarchy:"Start with a clear section heading near the top and place supporting bullets beneath each role or project.",
+  relevance:"Move your strongest evidence for "+role+" into the first half of the resume.",
+  narrative:"Connect a method with an outcome in the same bullet. For example, state what you compared and what the comparison revealed.",
+  supporting:"Group relevant skills, projects, certifications or leadership under clear headings when you have enough material."
+ }
+ if(!a.bullets.length)push("markers","Priority","Bullet formatting","No bullet markers detected","Check the extracted text. Start each accomplishment with a bullet and a space so it can be reviewed individually.")
+ for(const x of a.diagnostics)push("diagnostic-"+x.code,"Check","Document check",title(x.code.toLowerCase()),x.message)
+ for(const [cat,group] of Object.entries(a.scores)){
+  if(cat==="bullets")continue
+  for(const [key,r] of Object.entries(group)){
+   const max=a.rubric[cat][key]
+   if(r.score>=max)continue
+   push(key,r.score===0?"Check":"Detail",title(cat)+" · "+title(key),r.score+" / "+max+" points · "+r.evidence.join(" · "),advice[key]||r.reason)
   }
-  return f.sort(
-    (x, y) =>
-      ["Priority", "Check", "Detail"].indexOf(x.level) -
-      ["Priority", "Check", "Detail"].indexOf(y.level),
-  );
+ }
+ return f.sort((x,y)=>["Priority","Check","Detail"].indexOf(x.level)-["Priority","Check","Detail"].indexOf(y.level))
+}
+const suggestionButtons=()=>'<div class="suggestDownloads">'+btn("suggestions","Download PDF","primary","pdf")+btn("suggestions","Excel (.xlsx)","","xlsx")+'</div>'
+function fixes(d){
+ const items=findings(d),open=items.filter(x=>!x.reviewed).length
+ return '<section class="fixes"><div class="split"><h2>Fixes &amp; suggestions</h2><b>'+open+' open</b></div>'+suggestionButtons()+btn('rubric','Jump to score breakdown ↓','link')+
+ (items.length?items.map(x=>`<article class="finding"><div class="split"><b>${x.reviewed?"Reviewed":x.level}</b>${x.line?btn("line","Line "+x.line+" ›","link",x.line):""}</div>
+ <h3>${esc(x.topic)}</h3><blockquote>${esc(x.quote)}</blockquote><p>${esc(x.msg)}</p>
+ ${x.example?`<div class="rewriteHint"><b>Suggested wording</b><p>${esc(x.example)}</p><small>Replace brackets with verified details. Keep only what you did.</small></div>`:""}
+ ${x.line?btn("edit","Edit bullet","",x.line):btn("revise","Edit text copy")} ${btn("resolve",x.reviewed?"Reopen":"Mark reviewed","link",x.id)}</article>`).join(""):"<p>No automatic issues found. Before submitting, confirm your dates, figures and contact details against the original.</p>")+"</section>"
 }
 function fieldSummary(d) {
  if(!d)return "";
@@ -432,6 +472,7 @@ function breakdown(d) {
   const names={formatting:"Formatting",technical:"Technical alignment",experience:"Experience",bullets:"Bullet quality",organization:"Organization"};
   return `${screen==="Review"?'<label class="fieldPick">Career field'+roleSelect("")+'</label>':""}
   ${fieldSummary(d)}
+  ${screen==="Review"?fixes(d):""}
   <div class="target">${btn("nav","Career profile and stage ›","link","Profiles")}</div>
   <small>Studio 2.1 · Automated estimate${d.file?" · PDF layout measured":" · Text layout only"}</small>
   <div class="criteria">${Object.entries(a.rubric).map(([c,group])=>{
@@ -441,12 +482,11 @@ function breakdown(d) {
   }).join("")}</div>${btn("method","How the score works","link")}`;
 }
 function review(d) {
-  const f = findings(d),
-    a = d.a;
+  const a = d.a;
   return (
     (examples[d.example]?.text===d.text ? exampleNote(d.example) : "") + breakdown(d) +
     `<details><summary>Reading order &amp; skills</summary><p>${a.word_count} words · ${a.bullets.length} bullets · ${a.line_count} lines</p><p>Headings found · ${esc(a.recognized_sections.join(", ") || "None")}</p><p>Skill terms · ${esc(Object.keys(a.skill_evidence).join(", ") || "None recognized")}</p><p>Verify columns, fonts and missing lines against your original.</p>${btn("text", "See extracted text")}</details>
- <h2>Review notes <small>${f.filter((_, i) => !d.status[i]).length} open</small></h2>${f.map((x, i) => `<div class="finding"><div class="split"><b>${x.level}</b>${x.line ? btn("line", "Line " + x.line + " ›", "link", x.line) : "Document"}</div><blockquote>${esc(x.quote)}</blockquote><p>${esc(x.msg)}</p>${x.line ? btn("edit", "Edit bullet", "", x.line) : ""} ${btn("resolve", d.status[i] ? "Reopen" : "Mark reviewed", "link", i)}</div>`).join("") || "No automatic flags. Check the original layout."}`
+`
   );
 }
 function profiles() {
@@ -501,6 +541,7 @@ const original = () =>
 function editor(d) {
   if (!d.a.bullets.length)
     return `<h2>No bullet markers found</h2><p>Start a line with • and a space to mark a bullet.</p>${btn("revise", "Edit a text copy")}`;
+  const hint=findings(d).find(x=>x.line===d.a.bullets[bullet]?.line)
   return `<h2>Edit a bullet</h2>${select(
     "bullet",
     "Bullet",
@@ -510,7 +551,7 @@ function editor(d) {
     ]),
     bullet,
   )}
- <blockquote>${esc(original())}</blockquote><textarea id="rewrite" aria-label="Revised bullet">${esc(original())}</textarea>
+ <blockquote>${esc(original())}</blockquote>${hint?`<div class="rewriteHint"><p>${esc(hint.msg)}</p>${hint.example?`<b>Suggested wording</b><p>${esc(hint.example)}</p>${btn("useHint","Use as starting point")}<small>Replace each bracket with details you can verify.</small>`:""}</div>`:""}<textarea id="rewrite" aria-label="Revised bullet">${esc(original())}</textarea>
  <div class="row"><label>Character target<input type="number" min="1" id="limit" value="125" list="sizes"></label><datalist id="sizes">${[100, 120, 125, 130, 150].map((i) => "<option>" + i + "</option>").join("")}</datalist><label>Word limit<input type="number" id="words" min="1" value="30"></label></div>
  <label><input type="checkbox" checked id="strip"> Exclude bullet marker</label><p id="audit" aria-live="polite"></p>${btn("apply", "Save as new text draft", "primary")}<p>The original file stays intact. Verify every claim before using it.</p>${job() ? `<details><summary>Target job</summary><pre>${esc(job().text)}</pre></details>` : ""}`;
 }
@@ -680,7 +721,7 @@ function render() {
   $("nav .active").scrollIntoView({ block: "nearest", inline: "nearest" });
   if (screen === "Compare") return compare(n).catch(fail);
   $("#desk").innerHTML =
-    `<button class="switch" data-a="switch">${mobile ? "Show document" : "Show feedback"}</button>
+    `<button class="switch" data-a="switch">${mobile ? "Show document" : "Show fixes & feedback"}</button>
  <section class="document"><div class="bar"><span>${esc(d.source)} ${d.pages ? " · " + d.pages + " pp." : ""}</span>${d.file ? btn("toggle", textMode ? "Original PDF" : "View text") : ""}${btn("minus", "−")}${btn("plus", "+")}${btn("fit", "Fit")}</div><div class="viewer" id="doc"></div></section>
  <div role="separator" tabindex="0" aria-label="Resize review panel" aria-orientation="vertical" aria-valuemin="38" aria-valuemax="70" class="divider"></div><section class="panel">${{ Review: review, Profiles: profiles, Jobs: jobs, Bullets: editor, History: history, Evolution: progress }[screen](d)}</section>`;
   for(const q of main.querySelectorAll("blockquote,.quotation")){
@@ -762,7 +803,7 @@ ${
 }
 
 ## Review notes
-${data.recommendations.map((x, i) => "- " + (d.status[i] ? "Reviewed" : x.level) + " · " + (x.line || "Document") + " · " + x.quote + "\n" + x.msg).join("\n")}
+${data.recommendations.map((x, i) => "- " + (x.reviewed ? "Reviewed" : x.level) + " · " + (x.line || "Document") + " · " + x.quote + "\n" + x.msg + (x.example?"\nSuggested wording · "+x.example:"")).join("\n")}
 ${d.notes}
 ${comparison ? "\n## " + comparison.before + " → " + comparison.after + "\n" + comparison.points + "\n" + comparison.diff.map((row) => row.join(" ")).join("\n") : ""}
 
@@ -773,9 +814,9 @@ ${d.a.limitations.join("\n")}`;
 function download(text, ext) {
   let a = document.createElement("a");
   a.href = URL.createObjectURL(
-    new Blob([text], { type: "text/plain;charset=utf-8" }),
+    new Blob([text], { type: ext==="pdf"?"application/pdf":ext==="xlsx"?"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":"text/plain;charset=utf-8" }),
   );
-  a.download = "Resume-Studio-" + state.active + "." + ext;
+  a.download = (["pdf","xlsx"].includes(ext)?"Resume-Suggestions-":"Resume-Studio-") + state.active + "." + ext;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
@@ -843,6 +884,7 @@ async function action(a, v) {
   if (a === "create" || a === "duplicate" || a === "apply") {
     let input;
     if (a === "apply") {
+      if($("#rewrite").dataset.template&&/\[|\]/.test($("#rewrite").value)){note("Replace the bracketed prompts before saving.");$("#rewrite").focus();return}
       const result = await audit();
       if (!result || !$("#rewrite").value.trim()) return;
       if (
@@ -878,7 +920,7 @@ async function action(a, v) {
   if (a === "switch") {
     mobile = !mobile;
     $("#desk").classList.toggle("feedback", mobile);
-    $(".switch").textContent = mobile ? "Show document" : "Show feedback";
+    $(".switch").textContent = mobile ? "Show document" : "Show fixes & feedback";
     return;
   }
   if (a === "toggle" || a === "line" || a === "text") {
@@ -897,6 +939,16 @@ async function action(a, v) {
     el.replaceWith(replacement);
     return draw(replacement, d);
   }
+  if(a==="useHint"){
+    const box=$("#rewrite"),hint=findings(d).find(x=>x.line===d.a.bullets[bullet].line)
+    if(box.value!==original()&&!confirm("Replace your unsaved wording with the suggested starting point?"))return
+    box.value="• "+hint.example
+    box.dataset.template="yes"
+    box.focus()
+    const first=box.value.match(/\[[^\]]+\]/)
+    if(first)box.setSelectionRange(first.index,first.index+first[0].length)
+    return audit()
+  }
   if (a === "edit") {
     bullet = d.a.bullets.findIndex((b) => b.line == v);
     screen = "Bullets";
@@ -908,7 +960,7 @@ async function action(a, v) {
     persist(
       d.name +
         " · note " +
-        (+v + 1) +
+        v +
         (d.status[v] ? " reviewed" : " reopened"),
     );
     let y = $(".panel").scrollTop;
@@ -1024,10 +1076,28 @@ async function action(a, v) {
     }
     dlg.close();
   }
+  if(a==="rubric"){
+    const target=$(".panel .criteria summary")
+    target.focus({preventScroll:true})
+    target.scrollIntoView({block:"center"})
+    return
+  }
+  if(a==="suggestions"){
+    busy=true
+    dlg.close()
+    note("Preparing your suggestions…",true)
+    try{
+      const {makeReport}=await import("./reports.mjs")
+      const bytes=await makeReport(v,{draft:d.name,career:roles[state.role].name,stage:title(state.stage),score:d.a.summary.earned,grade:d.a.summary.grade,items:findings(d),categories:d.a.summary.categories})
+      download(bytes,v)
+      note("")
+    } finally {busy=false}
+    return
+  }
   if (a === "export")
     return modal(
       "Export review",
-      `<p>Includes the selected draft, job and notes${comparison ? " plus the selected comparison" : ""}. Downloads may contain personal information.</p>${["Print / PDF", "Markdown", "JSON", "Plain text", "Resume text"].map((t, i) => btn("download", t, "", i)).join(" ")}`,
+      `<h3>Fixes &amp; suggestions</h3>${suggestionButtons()}<h3>Full review</h3><p>Includes the selected draft, job and notes${comparison ? " plus the selected comparison" : ""}. Downloads may contain personal information.</p>${["Print / PDF", "Markdown", "JSON", "Plain text", "Resume text"].map((t, i) => btn("download", t, "", i)).join(" ")}`,
     );
   if (a === "download") {
     let { data, body } = await report();
@@ -1114,7 +1184,7 @@ document.onchange = async (e) => {
   } else return;
   render();
 };
-if(state.drafts.some(d=>d.a.method!=="Studio 2.1"||d.a.role!==roles[state.role].id||d.a.stage!==state.stage)){
+if(state.drafts.some(d=>d.a.feedback_version!==2||d.a.method!=="Studio 2.1"||d.a.role!==roles[state.role].id||d.a.stage!==state.stage)){
  try{await rescore(state.role,state.stage)}catch(e){fail(e);home=true}
 }
 render();

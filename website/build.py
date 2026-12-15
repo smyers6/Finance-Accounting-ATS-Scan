@@ -9,12 +9,21 @@ subprocess.run(['node_modules/.bin/esbuild','app/offline.tsx','--bundle','--mini
 shutil.copy('bridge.py',p/'bridge.txt')
 s=Path('../finance-accounting-ats-scan')
 n=Path('node_modules')
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
+for weight,name in [(400,'regular'),(700,'bold')]:
+    font=TTFont(n/'@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+    font.flavor=None
+    instantiateVariableFont(font,{'wght':weight},inplace=True)
+    font.save(p/(name+'.ttf'))
+subprocess.run(['node_modules/.bin/esbuild','reports.js','--bundle','--format=esm','--loader:.ttf=base64','--outfile=dist/reports.mjs','--minify','--legal-comments=inline'],check=True)
+for name in ['regular','bold']:(p/(name+'.ttf')).unlink()
 for path in ['resume-studio-preview.png','index.html','style.css','studio.js','worker.js']:
     shutil.copy(path,p)
 for pattern in ['pdfjs-dist/build/pdf*.mjs','pyodide/pyodide.asm.*','pyodide/pyodide.mjs','pyodide/python_stdlib.zip','pyodide/pyodide-lock.json','@fontsource-variable/inter/files/inter-latin-wght-normal.woff2']:
     for file in n.glob(pattern):
         if "sandbox" not in file.name and ".min." not in file.name:shutil.copy(file,p)
-for pkg in ['@fontsource-variable/inter','next','gsap','framer-motion','react','react-dom','tailwindcss','pdfjs-dist','pyodide']:
+for pkg in ['jspdf','exceljs','@fontsource-variable/inter','next','gsap','framer-motion','react','react-dom','tailwindcss','pdfjs-dist','pyodide']:
     for license in (n/pkg).glob('LICENSE*'):
         shutil.copy(license,p/(pkg.split('/')[-1]+'-LICENSE.txt'))
 for d in ['cmaps','standard_fonts','wasm']:

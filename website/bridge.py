@@ -162,12 +162,16 @@ def analyze(text,role,stage,layout=None):
     put(E,'transferable',len(ownership)/2,'Two examples of communication, coordination or leadership.',where(ownership))
     signals={'student':[school,projects or hands],'experienced':[ownership,applied],'career_changer':[ownership,projects or applied]}[stage]
     put(E,'stage',sum(map(bool,signals))/2,{'student':'Study plus applied work or initiative.','experienced':'Ownership plus role-specific work.','career_changer':'Transferable skills plus a project or target-role experience.'}[stage],where(sorted(set(signals[0]+signals[1]))))
+    for row in rows:row['missing_checks']=[]
     for k,rule,desc in [
       ('clarity',lambda r:r['starts_with_recognized_action_verb'] and not r['generic_phrases'],'Direct action opening without generic phrasing'),
       ('specificity',lambda r:r['numeric_or_scale_evidence_present'] or r['line'] in hit or has(method,r['text']),'Scale, a role term or an explicit method'),
       ('impact',lambda r:r['result'] or has(r'\b(?:for|supporting|providing|enabling|serving|protect\w*|guiding)\b',r['text']),'Outcome, work product or beneficiary'),
       ('conciseness',lambda r:r['characters']<=150,'Up to 150 characters without the bullet marker')]:
-        good=[r['line'] for r in rows if rule(r)]
+        good=[]
+        for row in rows:
+            if rule(row):good.append(row['line'])
+            else:row['missing_checks'].append(k)
         put(B,k,len(good)/max(len(rows),1),f'{desc} · {len(good)} of {len(rows)} bullets',where(good))
     heads=[i for i,s in lines if normalize_heading(s) in {normalize_heading(alias) for v in HEADING_ALIASES.values() for alias in v}]
     put(O,'hierarchy',.5*bool(heads and heads[0]<=lines[min(8,len(lines)-1)][0])+.5*bool(bullets and heads and min(bullets)>heads[0]),'A section starts in the first nine nonempty lines and bullet detail follows a heading.',where(heads))
@@ -178,7 +182,7 @@ def analyze(text,role,stage,layout=None):
     support=[s for s in sections if s in ('leadership','projects','skills','certifications','awards')]
     put(O,'supporting',len(support)/2,'Two supporting sections with content.',support)
     a['limitations'].append('Studio 2 estimates all criteria from observable signals. It does not verify claims or replace a contextual review.')
-    return dict(a,summary=summarize(scores),scores=scores,rubric=RUBRIC,method='Studio 2.1',role=role['id'],stage=stage)
+    return dict(a,feedback_version=2,summary=summarize(scores),scores=scores,rubric=RUBRIC,method='Studio 2.1',role=role['id'],stage=stage)
 
 def compare(old,new):
     c=compare_resume_texts(old,new)

@@ -6,10 +6,17 @@ The website lives on feat/resume-studio. The original Python CLI, tests, MIT lic
 
 Extract the offline ZIP and open resume-studio.html in current Chrome or Edge. Choose Try the example or drop a searchable PDF anywhere in the app. The embedded Python and PDF runtimes account for most of the file size.
 
+## Fixes and suggestions
+
+Open Review and look directly below the score. On narrow screens choose Show fixes & feedback. The list combines the scoring engine’s per-bullet checks with document and career criteria that lost points. Use the line link to verify the source and Edit bullet to revise a copy. Suggested wording is a template. Replace brackets with facts you can support. Mark reviewed changes the checklist only and is tracked separately by role, stage and draft.
+
+Download PDF or Excel (.xlsx) in Review or Export. Both reports contain the current draft’s score, priorities, line references, evidence, fixes, optional wording and review status. Excel adds editable status cells, notes and a category breakdown. Downloads stay on your device and may include personal excerpts. The full print report is still available. The offline export bundle uses jsPDF, ExcelJS and the same Inter family as the app. FontTools converts the web font into the two static PDF weights at build time.
+
 ## Build and serve
 
 From website with Node 22+ and Python 3.11+ run
 
+    python -m pip install "fonttools[woff]>=4.50"
     npm ci --ignore-scripts
     npm run build
     python -m http.server 8133 --bind 127.0.0.1 -d out
