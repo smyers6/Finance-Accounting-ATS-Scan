@@ -222,7 +222,7 @@ async function readFile(f) {
     if (doc.numPages > 12) throw Error("Please limit the PDF to 12 pages.");
     for (let i = 1; i <= doc.numPages; i++) {
       let page = await doc.getPage(i),
-        last,
+        last, right,
         out = "";
       for (let item of (await page.getTextContent()).items) {
         if (!item.transform) continue;
@@ -240,6 +240,9 @@ async function readFile(f) {
           !out.endsWith("\n")
         )
           out += "\n";
+        if(item.str && right!=null && !/\s$/.test(out) && !/^\s/.test(item.str) &&
+           (item.transform[4]-right>Math.max(1,item.height*.18)||/[•●▪◦‣]$/.test(out))) out+=" ";
+        if(item.str)right=item.transform[4]+item.width;
         out += item.str + (item.hasEOL ? "\n" : "");
         last = item.transform[5];
       }
@@ -340,7 +343,8 @@ function openDraft(id) {
   render();
 }
 async function loadFile(f) {
-  if (!f || busy) return;
+  if(!f)return;
+  if(busy){note("Finish the current check, then drop the PDF again.");return}
   busy = true;
   dlg.close();
   note("Reading file…", true);
@@ -381,6 +385,7 @@ const point = (d) =>
 function scoreDraft(d,role=state.role,stage=state.stage){
  return run("analyze",d.text,roles[role],stage,d.layout||null)
 }
+let previousScores=new Map(), requested=null, changing=false;
 async function rescore(role,stage){
  busy=true;note("Scoring drafts for "+roles[role].name+"…",true);
  try{
@@ -389,8 +394,9 @@ async function rescore(role,stage){
  if(d.file&&!d.layout)d.layout=(await extract(d.file)).layout
  results.push(await scoreDraft(d,role,stage))
  }
+ previousScores=new Map(state.drafts.filter(d=>d.a.method==="Studio 2.1").map(d=>[d.id,{role:roles[state.role].name,stage:state.stage,score:d.a.summary.earned,grade:d.a.summary.grade}]))
  state.role=role;state.stage=stage
- state.drafts.forEach((d,i)=>{if(d.a.method!=="Studio 2")d.status={};d.a=results[i]})
+ state.drafts.forEach((d,i)=>{if(d.a.method!=="Studio 2.1")d.status={};d.a=results[i]})
  await persist();note("")
  }finally{busy=false}
 }
@@ -424,12 +430,21 @@ function findings(d) {
       ["Priority", "Check", "Detail"].indexOf(y.level),
   );
 }
+function fieldSummary(d) {
+ if(!d)return "";
+ const a=d.a, prior=previousScores.get(d.id), delta=prior?a.summary.earned-prior.score:0;
+ const areas=Object.entries(a.profile_evidence||{}).filter(([,ids])=>ids.length).map(([term])=>term);
+ const change=prior?`<small>${delta===0?"Same score":(delta>0?"+":"")+delta+" points"} vs. ${esc(prior.role)} · ${title(prior.stage)} (${prior.score}, ${prior.grade})</small>`:"";
+ return `<div class="fieldResult" aria-live="polite"><div class="score"><div><small>${esc(roles[state.role].name)} · ${title(state.stage)}</small><strong>${point(d)}</strong></div><div class="grade">${a.summary.grade}</div></div>
+ ${change}<small>Technical alignment · ${a.summary.categories.technical.earned} / 25</small><small>Matched · ${esc(areas.join(", ")||"No profile terms found")}</small></div>`;
+}
 function breakdown(d) {
   const a = d.a;
   const names={formatting:"Formatting",technical:"Technical alignment",experience:"Experience",bullets:"Bullet quality",organization:"Organization"};
-  return `<div class="score"><div><small>Estimated readiness</small><strong>${point(d)}</strong></div><div class="grade">${a.summary.grade}</div></div>
-  <div class="target">${btn("nav",roles[state.role].name+" · "+title(state.stage)+" ›","link","Profiles")}</div>
-  <small>Studio 2 · Automated estimate${d.file?" · PDF layout measured":" · Text layout only"}</small>
+  return `${screen==="Review"?'<label class="fieldPick">Career field'+roleSelect("")+'</label>':""}
+  ${fieldSummary(d)}
+  <div class="target">${btn("nav","Career profile and stage ›","link","Profiles")}</div>
+  <small>Studio 2.1 · Automated estimate${d.file?" · PDF layout measured":" · Text layout only"}</small>
   <div class="criteria">${Object.entries(a.rubric).map(([c,group])=>{
   const {earned,coverage}=a.summary.categories[c]
   return `<details><summary><span>${names[c]}</span><b>${earned} / ${coverage}</b><progress aria-label="${names[c]}" max="${coverage}" value="${earned}"></progress></summary>
@@ -458,7 +473,7 @@ function profiles() {
    ],
    state.stage,
  )}
- <p>${esc(r.stage_adjustments[state.stage])}</p><h3>${esc(r.name)} · evidence to show</h3>${r.competencies.map((c) => `<p><b>${esc(title(c.name))}</b> · ${draft()?.text.toLowerCase().includes(c.name.toLowerCase()) ? "Term present" : "Check for related evidence"}</p><small>${esc(c.evidence)}</small>`).join("")}
+ ${fieldSummary(draft())}<p>${esc(r.stage_adjustments[state.stage])}</p><h3>${esc(r.name)} · evidence to show</h3>${r.competencies.map((c) => `<p><b>${esc(title(c.name))}</b> · ${draft()?.a.profile_evidence?.[c.name]?.length ? "Lines "+draft().a.profile_evidence[c.name].slice(0,5).join(", ") : "Check for related evidence"}</p><small>${esc(c.evidence)}</small>`).join("")}
  <h3>Tools</h3>${esc(r.tools.join(", "))}<h3>Practice project</h3>${esc(r.project)}<p>Editorial guidance. Employers may use different criteria.</p>`;
 }
 function roleSelect(q) {
@@ -670,7 +685,7 @@ async function report() {
   const d = draft(),
     m = job() ? await run("match", d.text, job().text) : null;
   let data = {
-    method: "Studio 2 · 100-point estimate",
+    method: "Studio 2.1 · 100-point estimate",
     draft: d.name,
     career: roles[state.role].name,
     stage: state.stage,
@@ -803,7 +818,7 @@ async function action(a, v) {
   if (a === "method")
     return modal(
       "How scoring works",
-      `<p>Studio 2 uses the GitHub rubric’s five weights, 23 criteria and letter grades. Each criterion earns points in quarter-point increments. Open any category to see its evidence.</p><p>Career and stage changes rescore all drafts. Job matching stays separate. PDF layout uses font size and page geometry. For text drafts, line length is a proxy for wrapping in Studio.</p><p>These are automated estimates. Check extracted text and technical context before relying on the score. A grade cannot predict interviews.</p>${btn("profiles", "Browse careers")}`,
+      `<p>Studio 2.1 uses the GitHub rubric’s five weights, 23 criteria and letter grades. Each criterion earns points in quarter-point increments. Open any category to see its evidence.</p><p>Career and stage changes rescore all drafts. Job matching stays separate. PDF layout uses font size and page geometry. For text drafts, line length is a proxy for wrapping in Studio.</p><p>These are automated estimates. Check extracted text and technical context before relying on the score. A grade cannot predict interviews.</p>${btn("profiles", "Browse careers")}`,
     );
   if (a === "add")
     return modal("Add a draft", drop() + btn("paste", "Paste text", "link"));
@@ -1030,8 +1045,9 @@ document.oninput = (e) => {
   if (["rewrite", "limit", "words", "strip"].includes(e.target.id))
     audit().catch(fail);
   if (e.target.id === "search") {
-    $("#role").outerHTML = roleSelect(e.target.value);
-    $("#role").selectedIndex = -1;
+    const field=e.target.parentElement.querySelector("#role");
+    field.outerHTML=roleSelect(e.target.value);
+    e.target.parentElement.querySelector("#role").selectedIndex=-1;
   }
 };
 document.onchange = async (e) => {
@@ -1041,15 +1057,34 @@ document.onchange = async (e) => {
   else if (id === "mode") mode = value;
   else if (id === "bullet") bullet = +value;
   else if (["role", "job", "stage"].includes(id)) {
-    if(busy)return;
-    if(id==="job")state.job=value;
-    else try{await rescore(id==="role"?value:state.role,id==="stage"?value:state.stage)}catch(e){fail(e);return}
-    persist();
-    if (dlg.open) return modal("Explore 50 careers", profiles());
+    if(id==="job"){if(busy)return;state.job=value;persist()}
+    else {
+      if(!value)return;
+      if(busy&&!changing){e.target.value=state[id];return}
+      const parent=e.target.parentElement;
+      const next={role:parent.querySelector("#role")?.value||state.role,stage:parent.querySelector("#stage")?.value||state.stage};
+      next[id]=value;requested=next;
+      if(changing)return;
+      changing=true;
+      try{
+        while(requested){
+          const pending=requested;
+          requested=null;
+          await rescore(pending.role,pending.stage)
+        }
+      }catch(e){requested=null;render();fail(e);return}finally{changing=false}
+      if(dlg.open){render();return modal("Explore 50 careers",profiles())}
+      if(screen==="Review" && draft()){
+        $(".panel").innerHTML=review(draft());
+        $(".panel").scrollTop=0;
+        $("#role").focus({preventScroll:true});
+        return;
+      }
+    }
   } else return;
   render();
 };
-if(state.drafts.some(d=>d.a.method!=="Studio 2")){
+if(state.drafts.some(d=>d.a.method!=="Studio 2.1"||d.a.role!==roles[state.role].id||d.a.stage!==state.stage)){
  try{await rescore(state.role,state.stage)}catch(e){fail(e);home=true}
 }
 render();

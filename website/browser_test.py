@@ -12,7 +12,7 @@ def fixture(number=42,pages=1,password=None,blank=False):
     doc=canvas.Canvas(stream,encrypt=password)
     for i in range(pages):
         if not blank:
-            for k,line in enumerate(['Alex Example','Education','School of Business','Experience',f'- Reviewed {number} invoices in Excel','Skills','Excel, SQL']):
+            for k,line in enumerate(['Alex Example','Education','School of Business','Experience',f'- Reviewed {number} invoices in Excel','- Tested internal controls with audit evidence from 12 accounts', '- Reviewed financial statements against GAAP in Excel', 'Skills','Excel, SQL']):
                 doc.drawString(40,760-k*28,line)
         doc.showPage()
     doc.save()
@@ -51,11 +51,31 @@ with sync_playwright() as pw:
     for payload,name in [(b'bad','invalid.pdf'),(fixture(password='x'),'locked.pdf'),(fixture(blank=True),'scan.pdf'),(b'x'*10000001,'big.pdf'),(b'x','wrong.docx')]:
         file(payload,name);p.wait_for_selector('dialog[open]');print(name,p.locator('dialog p').inner_text());act('close')
     start=time.monotonic()
-    p.evaluate("""data=>{let dt=new DataTransfer();dt.items.add(new File([new Uint8Array(data)],'resume.pdf',{type:'application/pdf'}));document.querySelector('.drop').dispatchEvent(new DragEvent('drop',{bubbles:true,dataTransfer:dt}))}""",list(fixture()))
+    def drop(data):p.evaluate("""data=>{let dt=new DataTransfer();dt.items.add(new File([new Uint8Array(data)],'resume.pdf',{type:'application/pdf'}));document.querySelector('main').dispatchEvent(new DragEvent('drop',{bubbles:true,dataTransfer:dt}))}""",list(data))
+    drop(fixture())
     p.wait_for_selector('canvas')
     print('PDF seconds',round(time.monotonic()-start,2))
+    def switch(index,name):
+        p.select_option('#role',str(index))
+        p.wait_for_selector('#notice:empty',state='attached')
+        assert name in p.inner_text('.score')
+        return p.inner_text('.score strong'),p.inner_text('.grade')
+    audit_score=(p.inner_text('.score strong'),p.inner_text('.grade'))
+    tax_score=switch(14,'Federal Tax')
+    assert tax_score[0]!=audit_score[0] and tax_score[1]!=audit_score[1]
+    assert switch(0,'External Audit')==audit_score
+    print('Dropped PDF audit',audit_score,'tax',tax_score)
+    shot('field-change')
+    p.evaluate("""()=>{const field=document.querySelector('#role');for(const x of [29,1,14]){field.value=x;field.dispatchEvent(new Event('change',{bubbles:true}))}}""")
+    p.wait_for_selector('#notice:empty',state='attached')
+    assert 'Federal Tax' in p.inner_text('.score')
+    assert p.inner_text('.score strong')==tax_score[0]
     act('toggle');assert '42 invoices' in p.inner_text('#doc')
-    file(fixture(56,2));p.wait_for_selector('canvas:nth-child(2)')
+    drop(fixture(56,2));p.wait_for_selector('canvas:nth-child(2)')
+    assert 'Federal Tax' in p.inner_text('.score')
+    switch(0,'External Audit')
+    act('open',1);assert p.inner_text('.score strong')==audit_score[0]
+    act('open',2)
     act('nav','Compare');p.wait_for_selector('.gain');assert '56 invoices' in p.inner_text('#diff')
     p.select_option('#mode','Documents');p.wait_for_selector('#right canvas:nth-child(2)');p.wait_for_selector('#left canvas');p.wait_for_timeout(300);shot('docs')
     act('open',1);act('nav','Bullets')
@@ -94,7 +114,7 @@ with sync_playwright() as pw:
         size(w);shot('review-'+str(w))
     act("switch");p.wait_for_selector(".panel");shot("mobile-notes");axe()
     act('nav','Profiles');assert p.locator('#role option').count()==50
-    p.select_option('#role','1');p.wait_for_selector('#notice:empty',state='attached');act('nav','Review');p.wait_for_selector('.target:has-text("Internal Audit")');assert '/ 100' in p.inner_text('.score')
+    p.select_option('#role','1');p.wait_for_selector('#notice:empty',state='attached');act('nav','Review');p.wait_for_selector('.fieldResult:has-text("Internal Audit")');assert '/ 100' in p.inner_text('.score')
     act('nav','Progress');assert p.locator('circle').count()==3
     act('nav','Compare');p.select_option('#old','1');p.wait_for_selector('.gain');shot('mobile-compare')
     size(1280);shot('compare')

@@ -104,26 +104,52 @@ def analyze(text,role,stage,layout=None):
     odd=find(r'\s+[,.]|[.,]{3,}')
     put(F,'consistency',.5*consistent+.5*(1-len(odd)/len(lines)),'Bullet marker consistency and spacing around punctuation.',[f'{len(set(markers))} marker styles, {len(odd)} spacing issues'])
     aliases={'gaap':r'gaap|generally accepted accounting principles','audit evidence':r'audit evidence|workpapers?|source documents?|audit documentation','internal controls':r'internal controls?|control testing|sox','financial statements':r'financial statements?|balance sheets?|income statements?|cash flows?','sampling':r'sampling|sampled|sample of','excel':r'excel|pivot ?tables?|xlookup'}
+    aliases.update({
+        'control testing':r'control testing|test(?:ed|ing)? (?:of )?(?:internal |it |financial )?controls?|tests? of controls?',
+        'risk assessment':r'risk assessments?|assess(?:ed|ing)? (?:\w+ ){0,2}risks?',
+        'process mapping':r'process map(?:ping|s)?|mapped (?:\w+ ){0,2}processes',
+        'reconciliations':r'reconcil(?:e|ed|ing|iations?)',
+        'account reconciliations':r'account reconciliations?|reconciled (?:\w+ ){0,3}accounts?',
+        'journal entries':r'journal entr(?:y|ies)',
+        'month-end close':r'month.end clos(?:e|ing)',
+        'tax workpapers':r'tax work ?papers?|tax schedules?',
+        'book-to-tax reconciliation':r'book.to.tax (?:reconcil\w+|adjustments?)',
+        'deduction analysis':r'deduction analysis|analyz(?:e|ed|ing) (?:\w+ ){0,2}deductions?',
+        'federal compliance':r'federal (?:tax )?(?:compliance|returns?)|form (?:1040|1120|1065)',
+        'dcf valuation':r'dcf|discounted cash flows?',
+        'financial modeling':r'financial modell?(?:ing|s)?|three.statement model|3.statement model',
+        'pitch materials':r'pitch (?:books?|decks?|materials)|pitchbooks?',
+        'comparable companies':r'comparable compan(?:y|ies)|trading comps',
+        'forecasting':r'forecasts?|forecasting|forecasted',
+        'budgeting':r'budgets?|budgeting|budgeted',
+        'variance analysis':r'variance analysis|budget.to.actual|analyzed (?:\w+ ){0,2}variances?',
+        'workflow automation':r'workflow automation|automated (?:\w+ ){0,2}workflows?',
+        'sql':r'sql|mysql|postgresql|structured query language'
+    })
     def term(t):
-        return r'(?<!\w)(?:'+aliases.get(t.lower(),re.escape(t))+r')(?!\w)'
-    relevant={c['name']:find(term(c['name'])) for c in role['competencies']}
-    relevant={k:v for k,v in relevant.items() if v}
+        return r'(?<!\w)(?:'+aliases.get(t.lower(),re.escape(t).replace(r'\ ',r'[\s-]+'))+r')(?!\w)'
+    software={'excel','sql','python','erp','power bi','tableau','sap','quickbooks','vba','alteryx','power query','bloomberg','tax software'}
+    names=[c['name'] for c in role['competencies']]
+    domain=[t for t in names if t.lower() not in software]
+    tools=[t for t in names if t.lower() in software]
+    matches={k:find(term(k)) for k in names}
+    a['profile_evidence']=matches
+    relevant={k:matches[k] for k in domain if matches[k]}
     hit=set(i for v in relevant.values() for i in v)
     bullets={r['line'] for r in rows}
     applied=sorted(hit&bullets)
-    target=3 if stage=='student' else 4
-    put(T,'core',len(relevant)/min(target,len(role['competencies'])),f'{role["name"]} competencies. Target {min(target,len(role["competencies"]))} distinct matches.',list(relevant))
+    target=min(3 if stage=='student' else 4,len(domain))
+    strength=sum(1 if bullets.intersection(ids) else .5 for ids in relevant.values())
+    put(T,'core',strength/max(target,1),f'{role["name"]} · {target} applied competencies for full credit. Mentions outside bullets earn half credit.',list(relevant))
     methods=[i for i,s in lines if i in applied and (has(method,s) or has(outcome,s))]
-    put(T,'applied',(len(applied)+len(methods))/4,'Two role-related bullets with methods or deliverables earn full credit.',[f'{len(applied)} applied, {len(methods)} with context']+where(applied))
-    tools=sorted(set(role['tools']+['Python','SQL','Power BI','Tableau','SAP','Excel','ERP','QuickBooks','VBA','Alteryx','R','Power Query','Bloomberg']))
-    used={t:find(term(t)) for t in tools}
-    used={k:v for k,v in used.items() if v}
-    onjob=[k for k,v in used.items() if bullets.intersection(v)]
-    put(T,'tools',min(1,len(used)/2)*.25+.75*len(onjob)/2,'Two distinct tools earn listing credit. Using them in bullets carries 75% of the points.', ['Used in bullets: '+(', '.join(onjob) or 'none'),'Detected: '+(', '.join(used) or 'none')])
-    terms=[t for t in role['terminology'] if any(has(term(t),s) and len(s.split())>=6 for _,s in lines)]
-    put(T,'terminology',len(terms)/min(3,max(1,len(role['terminology']))),'Distinct role terms in context, up to three. Verify technical accuracy.',terms)
+    put(T,'applied',(len(applied)+len(methods))/4,'Two field-specific bullets with methods or deliverables earn full credit.',[f'{len(applied)} applied, {len(methods)} with context']+where(applied))
+    onjob=[k for k in tools if bullets.intersection(matches[k])]
+    listed=[k for k in tools if matches[k]]
+    put(T,'tools',(len(onjob)+len(listed))/(2*max(1,len(tools))),'Half credit for naming each profile tool, full credit for using it in a bullet.', ['Target tools: '+', '.join(tools),'Applied: '+(', '.join(onjob) or 'none'),'Detected: '+(', '.join(listed) or 'none')])
+    terms=[t for t in relevant if any(i in matches[t] and len(s.split())>=6 for i,s in lines)]
+    put(T,'terminology',len(terms)/min(3,max(1,len(domain))),'Distinct field terms in context, up to three. Verify technical accuracy.',terms)
     depth=[i for i,s in lines if i in applied and has(metric+'|'+method,s)]
-    put(T,'differentiators',len(depth)/2,'Role evidence with scale or an explicit method on two lines.',where(depth))
+    put(T,'differentiators',len(depth)/2,'Field evidence with scale or an explicit method on two lines.',where(depth))
     projects=find(r'\b(?:projects?|case (?:competition|study)|prototype|repository|github|simulation|capstone|engine|workpapers?|dashboard)\b')
     lead=find(r'\b(?:collaborat\w*|mentor\w*|led|coordinat\w*|present\w*|manag\w*|train\w*|taught|captain\w*|supervis\w*|organiz\w*|partnered|coached|communicat\w*)\b')
     ownership=[i for i in lead if i in bullets]
@@ -152,7 +178,7 @@ def analyze(text,role,stage,layout=None):
     support=[s for s in sections if s in ('leadership','projects','skills','certifications','awards')]
     put(O,'supporting',len(support)/2,'Two supporting sections with content.',support)
     a['limitations'].append('Studio 2 estimates all criteria from observable signals. It does not verify claims or replace a contextual review.')
-    return dict(a,summary=summarize(scores),scores=scores,rubric=RUBRIC,method='Studio 2',role=role['id'],stage=stage)
+    return dict(a,summary=summarize(scores),scores=scores,rubric=RUBRIC,method='Studio 2.1',role=role['id'],stage=stage)
 
 def compare(old,new):
     c=compare_resume_texts(old,new)

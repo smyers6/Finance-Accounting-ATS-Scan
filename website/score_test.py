@@ -35,5 +35,11 @@ Excel, SQL
     weak=analyze('Skills\nExcel',roles[0],'student')
     assert strong['summary']['earned']>weak['summary']['earned']
     assert strong['summary']['categories']['technical']!=analyze(sample,roles[1],'student')['summary']['categories']['technical']
+    only_tool=analyze('Skills\nExcel\nExperience\n• Prepared monthly schedules in Excel',roles[0],'student')
+    assert only_tool['scores']['technical']['core']['score']==0
+    assert only_tool['scores']['technical']['applied']['score']==0
+    assert only_tool['scores']['technical']['tools']['score']==4
+    tax='Experience\n• Prepared federal tax returns for review in Excel\n• Analyzed deductions using tax workpapers'
+    assert analyze(tax,roles[14],'student')['summary']['earned']>analyze(tax,roles[0],'student')['summary']['earned']
     print('PASS across all 50 profiles, 3 stages, verb checks, word numbers, headings and role sensitivity')
     os.chdir(site)

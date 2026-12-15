@@ -779,3 +779,8 @@ footer a {
 .panel>.exampleNote{padding:16px;margin-bottom:20px;background:#edf2f6;color:var(--navy)}
 .panel>.exampleNote b{display:block;margin-bottom:4px}
 @media(max-width:365px){.proof .tabs button{font-size:12px;padding-inline:1px}}
+.fieldPick{display:block;font-weight:600}
+.fieldPick select{font-weight:400;margin:4px 0 12px}
+.fieldResult small{display:block;margin:4px 0}
+.fieldResult{padding:12px 0;border-block:1px solid var(--rule)}
+.fieldResult .score{gap:8px}
