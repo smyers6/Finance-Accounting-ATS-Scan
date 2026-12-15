@@ -111,3 +111,72 @@ body:not(:has(#desk)):has(.hero) header{background:var(--night)}
 .storyFoot{height:86px}.pitch h1{margin-block:18px}.heroActs{margin-top:20px}
 }
 @media(min-width:900px) and (max-height:659px){.pile{width:26vw}.storyFoot{min-height:102px}}
+
+/* Reading and revision */
+.pitch .local{flex-wrap:wrap;gap:6px}
+.pitch .pasteNow{color:var(--cream);border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:8px 4px;margin-left:8px;min-height:36px}
+.pitch .pasteNow:hover{color:var(--acid)}
+.draftRail button{height:54px;line-height:1.2}
+.draftRail small{font-weight:650;color:inherit;font-size:12px;margin-top:4px}
+.draftRail button[aria-pressed=true]{background:#e8ff490b}
+.editMeta,.compareTop,.reviewNav,.fixFilters{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.reviewNav{padding-bottom:5px;border-bottom:1px solid var(--rule)}
+.reviewNav button{min-height:40px;color:var(--green)}
+.editMeta{font-weight:700;margin-top:16px}
+#audit{font-variant-numeric:tabular-nums;line-height:1.6}
+#rewrite{line-height:1.55;padding:12px;min-height:125px}
+.fixes{margin:14px 0 20px}
+.fixFilters{justify-content:start;gap:5px;margin:0 0 8px}
+.fixFilters button{font-size:13px;padding:8px 12px;min-height:38px;border:0;background:#f0f2ee;color:#25332b}
+.fixFilters button[aria-pressed=true]{background:var(--night);color:var(--cream)}
+.fixes .finding{padding:10px 0 22px}
+.fixes .finding>.split{min-height:32px}
+.fixes .finding>.split>b{font-weight:800;font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.fixes [data-level=Priority][data-status=Open]>.split>b{color:#983722}
+.fixes [data-status=Reviewed]>.split>b:before{content:"✓ ";font-weight:700}
+.fixes .finding h3{font-size:19px;letter-spacing:-.035em;margin:0}
+.fixes .finding blockquote{font-weight:550;line-height:1.55;padding-left:12px}
+.fixes .rewriteHint{background:#f4f6eb}
+.fixes .rewriteHint b{font-size:13px;color:#315138}
+.fixes .finding button[data-a=resolve]{min-height:42px}
+.fixes .finding button[data-a=edit]{background:var(--night);color:white;border-color:var(--night)}
+.fixes .finding button[data-a=edit]:hover{background:var(--green)}
+#scoreDetails{padding-top:14px}
+#scoreDetails .criteria{margin:6px 0}
+.compareTop h2{margin:0;font-size:clamp(23px,2.2vw,36px);font-weight:760}
+.compareTop{margin-bottom:10px}
+.compare .row select{min-height:44px;font-weight:560}
+.scoreRow{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--night);color:var(--cream);padding:22px 2.5%;gap:10px;border-radius:4px}
+.scoreRow small{color:#e6e9df;font-weight:540;margin-bottom:4px}
+.scoreRow strong{font-size:clamp(25px,3vw,49px);font-weight:750;letter-spacing:-.05em;line-height:1.15}
+.scoreRow .positive{color:var(--acid)}
+.scoreRow .negative{color:#ff967b}
+.scoreRow>div{min-width:0;overflow-wrap:anywhere}
+.compare .summary{font-size:14px;line-height:1.7;margin:14px 0 22px}
+.scoreTable>div,.scoreTable summary,.scoreDetail{display:grid;align-items:center;grid-template-columns:2fr repeat(3,1fr);gap:6px;text-align:right}
+.scoreTable summary>:first-child,.scoreTable>div>:first-child,.scoreDetail>:first-child{text-align:left}
+.scoreTable summary>:first-child:before{content:"＋ ";color:var(--green)}
+.scoreTable details[open] summary>:first-child:before{content:"− "}
+.scoreDetail{margin-top:14px;padding:12px;background:var(--paper)}
+.scoreDetail small{grid-column:1/-1;text-align:left}
+.scoreTable>div{padding-bottom:12px;color:var(--slate)}
+#notice:not(:empty){pointer-events:none}
+@media(max-width:600px){
+ .scoreRow{font-size:11px;padding:16px 10px;gap:6px}
+ .scoreRow small{font-size:12px;min-height:35px}
+ .scoreRow strong{display:block;font-size:clamp(22px,6vw,28px)}
+ .scoreTable{font-size:13px}
+ .scoreTable>div,.scoreTable summary,.scoreDetail{grid-template-columns:1.7fr repeat(3,1fr);gap:3px}
+ .scoreDetail{padding:7px 0}
+ .compareTop button{padding:8px 0}
+ .fixFilters{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+ .fixFilters button{padding:0 3px;font-size:12px;min-height:44px}
+ .reviewNav button{font-size:13px}
+ .pitch .pasteNow{margin-left:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ button{transition:background-color .15s,color .15s,transform .15s cubic-bezier(.2,.7,.2,1)}
+ button:not(.brand):active{transform:scale(.975);transition-duration:65ms}
+ dialog[open],#scoreDetails:not([hidden]),#notice:not(:empty){animation:arrive .18s cubic-bezier(.2,.7,.2,1)}
+ @keyframes arrive{from{opacity:0;translate:0 5px}}
+}

@@ -54,8 +54,8 @@ function Story({drafts}:StoryProps){
  <h1>Make every<br/><span>line count.</span></h1>
  <p>Choose from 50 finance and accounting roles. Get a score out of 100, see what to fix and compare drafts.</p>
  <div className="heroActs flex items-center"><button data-a="upload" className="solid"><Icon name="upload"/>Upload resume</button>
- <button data-a="sample" className="textAct">Try the demo <Icon name="arrow"/></button></div>
- <div className="local flex items-center gap-2"><Icon name="lock"/>Files stay in your browser</div>
+ <button data-a="sample" data-v={step} className="textAct">Try the demo <Icon name="arrow"/></button></div>
+ <div className="local flex items-center gap-2"><Icon name="lock"/>Files stay in your browser <button className="pasteNow" data-a="paste">Paste text</button></div>
  </section>
  <section className="proof" aria-label="Alex Jones resume evolution">
  <div className="deskArt">
@@ -76,7 +76,7 @@ function Story({drafts}:StoryProps){
  <motion.div className="proofNote" aria-live="polite" key={step} initial={reduce?false:{y:4,opacity:0}} animate={{y:0,opacity:1}} transition={{duration:reduce?0:.25,ease:"easeOut"}}><div><b><Icon name="pen"/>Invoice bullet · {d.rating}/10</b><div className={/^[“‘"']/.test(d.note)?"quotation hangStart":"quotation"}>{d.note}</div></div></motion.div>
  </div>
  </div>
- <div className="draftRail flex" aria-label="Example versions">{drafts.map((v,i)=><button key={i} aria-pressed={step===i} data-preview={i+1} onClick={()=>jump(i)}>{v.name}</button>)}</div>
+ <div className="draftRail flex" role="group" aria-label="Example versions">{drafts.map((v,i)=><button key={i} aria-pressed={step===i} data-preview={i+1} onClick={()=>jump(i)}>{v.name}<small>{v.score}</small></button>)}</div>
  <span className="sr" aria-live="polite">{d.name} · {d.score} of 100 · External Audit student</span>
  </section>
  </div>

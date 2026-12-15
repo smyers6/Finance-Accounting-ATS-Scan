@@ -126,11 +126,18 @@ with sync_playwright() as pw:
         assert d["lines"][0] in p.inner_text(".excerpt")
         shot('example-'+str(i))
     act('sample');p.wait_for_selector('#stripTabs [data-v="4"]')
+    assert p.inner_text('.score strong').startswith(str(examples[-1]['score']))
     act('open',1)
     act('resolve')
-    assert 'Reviewed' in p.locator('.finding').first.inner_text()
+    act('filter','Reviewed')
+    assert p.locator('.fixes article:visible').count()==1
+    act('filter','All')
+    assert p.locator('.finding[data-status=Reviewed]:visible').count()==1
     act('edit');act('useHint')
     assert '[' in p.input_value('#rewrite')
+    unsaved=p.input_value('#rewrite')
+    p.select_option('#bullet','1');p.select_option('#bullet','0')
+    assert p.input_value('#rewrite')==unsaved
     act('apply')
     assert 'bracketed' in p.inner_text('#notice')
     for i,d in enumerate(examples,1):
@@ -151,6 +158,14 @@ with sync_playwright() as pw:
     p.select_option('#role','1');p.wait_for_selector('#notice:empty',state='attached');act('nav','Review');p.wait_for_selector('.fieldResult:has-text("Internal Audit")');assert '/ 100' in p.inner_text('.score')
     act('nav','Evolution');assert p.locator('circle').count()==4
     act('nav','Compare');p.select_option('#old','1');p.wait_for_selector('.gain');shot('mobile-compare')
+    p.select_option('#mode','Scores')
+    p.wait_for_selector('.scoreTable')
+    p.locator('.scoreTable summary').first.click()
+    assert p.locator('.scoreDetail:visible').count()>0
+    shot('score-small')
+    act('swap');p.wait_for_selector('.scoreRow')
+    assert p.input_value('#new')=='1'
+    act('swap');p.wait_for_selector('.scoreRow')
     size(1280);shot('compare')
     act('open',2);act('manage');act('archive');act('nav','History');act('open',2);assert p.locator('#stripTabs button').count()==4
     act('manage');act('back');assert p.locator('#stripTabs button').first.inner_text()=='Draft 2'

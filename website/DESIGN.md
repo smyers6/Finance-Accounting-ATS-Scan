@@ -17,3 +17,9 @@ The earlier light design’s development plugin in figma contains the Inter comp
 ## Website defaults
 
 Use [Website-Design-Defaults.md](Website-Design-Defaults.md) when changing this interface. Ink and emerald share 162°, navy uses 211° and paper uses 48°. The focus outline and warning text have separate semantic colors. The share image is a 1200 × 630 Chromium capture of the final fictional example. Replace both social image URLs if the repository or branch moves.
+
+## Reviewing a draft
+
+The demo opens the selected version. Draft buttons show the actual score so readers can choose where to start. The score opens its breakdown in place. Open, Priority and Reviewed filters keep feedback manageable. Unapplied bullet edits stay with the selected draft and bullet during navigation in the current tab. Apply changes before reloading.
+
+Compare aligns both scores with their signed change. Expand a category to check individual criteria. Swap reverses the direction of comparison. Keyboard focus and reduced motion remain available throughout.

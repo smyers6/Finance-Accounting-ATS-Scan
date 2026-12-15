@@ -322,6 +322,7 @@ function scrollTabs() {
 }
 window.addEventListener("resize", scrollTabs);
 function openDraft(id) {
+  filterBy="All"
   state.active = +id;
   if (draft()) draft().archived = false;
   screen = "Review";
@@ -451,10 +452,24 @@ function findings(d) {
  return f.sort((x,y)=>["Priority","Check","Detail"].indexOf(x.level)-["Priority","Check","Detail"].indexOf(y.level))
 }
 const suggestionButtons=()=>'<div class="suggestDownloads">'+btn("suggestions","Download PDF","primary","pdf")+btn("suggestions","Excel (.xlsx)","","xlsx")+'</div>'
+let filterBy="All"
+function applyFilter(){
+ const wrap=$(".fixes")
+ if(!wrap)return
+ let shown=0
+ for(const item of wrap.querySelectorAll("article")){
+   item.hidden=!(filterBy==="All"||item.dataset.status===filterBy||filterBy==="Priority"&&item.dataset.level==="Priority"&&item.dataset.status==="Open")
+   if(!item.hidden)shown++
+ }
+ for(const button of wrap.querySelectorAll("[data-a=filter]"))button.setAttribute("aria-pressed",String(button.dataset.v===filterBy))
+ const empty=wrap.querySelector(".emptyFixes")
+ if(empty)empty.hidden=!!shown
+}
 function fixes(d){
  const items=findings(d),open=items.filter(x=>!x.reviewed).length
- return '<section class="fixes"><div class="split"><h2>Fixes &amp; suggestions</h2><b>'+open+' open</b></div>'+suggestionButtons()+btn('rubric','Jump to score breakdown ↓','link')+
- (items.length?items.map(x=>`<article class="finding"><div class="split"><b>${x.reviewed?"Reviewed":x.level}</b>${x.line?btn("line","Line "+x.line+" ›","link",x.line):""}</div>
+ return '<section class="fixes"><div class="split"><h2>Fixes &amp; suggestions</h2><b>'+open+' open</b></div>'+suggestionButtons()+
+ (items.length?`<div class="fixFilters" role="group" aria-label="Filter suggestions">${["All","Open","Priority","Reviewed"].map(k=>btn("filter",k,"",k)).join("")}</div><p class="emptyFixes" hidden>No suggestions match this filter. ${btn("filter","Show all","link","All")}</p>`:"")+
+ (items.length?items.map(x=>`<article class="finding" data-status="${x.reviewed?"Reviewed":"Open"}" data-level="${x.level}"><div class="split"><b>${x.reviewed?"Reviewed":x.level}</b>${x.line?btn("line","Line "+x.line+" ›","link",x.line):""}</div>
  <h3>${esc(x.topic)}</h3><blockquote>${esc(x.quote)}</blockquote><p>${esc(x.msg)}</p>
  ${x.example?`<div class="rewriteHint"><b>Suggested wording</b><p>${esc(x.example)}</p><small>Replace brackets with verified details. Keep only what you did.</small></div>`:""}
  ${x.line?btn("edit","Edit bullet","",x.line):btn("revise","Edit text copy")} ${btn("resolve",x.reviewed?"Reopen":"Mark reviewed","link",x.id)}</article>`).join(""):"<p>No automatic issues found. Before submitting, confirm your dates, figures and contact details against the original.</p>")+"</section>"
@@ -472,19 +487,20 @@ function breakdown(d) {
   const names={formatting:"Formatting",technical:"Technical alignment",experience:"Experience",bullets:"Bullet quality",organization:"Organization"};
   return `${screen==="Review"?'<label class="fieldPick">Career field'+roleSelect("")+'</label>':""}
   ${fieldSummary(d)}
-  ${screen==="Review"?fixes(d):""}
-  <div class="target">${btn("nav","Career profile and stage ›","link","Profiles")}</div>
+  ${screen==="Review"?`<div class="reviewNav"><button class="link" data-a="rubric" aria-controls="scoreDetails" aria-expanded="false">Score breakdown ↓</button>${btn("nav","Career settings ›","link","Profiles")}</div>`:""}
+  <div id="scoreDetails" hidden>
   <small>Studio 2.1 · Automated estimate${d.file?" · PDF layout measured":" · Text layout only"}</small>
   <div class="criteria">${Object.entries(a.rubric).map(([c,group])=>{
   const {earned,coverage}=a.summary.categories[c]
   return `<details><summary><span>${names[c]}</span><b>${earned} / ${coverage}</b><progress aria-label="${names[c]}" max="${coverage}" value="${earned}"></progress></summary>
   ${Object.entries(group).map(([k,max])=>{const row=a.scores[c][k];return `<div class="criterion"><div class="split">${title(k)} <b>${row.score} / ${max}</b></div><small>${esc(row.reason)}</small><small>${esc(row.evidence.join(" · "))}</small></div>`}).join("")}</details>`
-  }).join("")}</div>${btn("method","How the score works","link")}`;
+  }).join("")}</div>${btn("method","How the score works","link")}</div>`;
 }
 function review(d) {
   const a = d.a;
   return (
-    (examples[d.example]?.text===d.text ? exampleNote(d.example) : "") + breakdown(d) +
+    breakdown(d) + fixes(d) +
+    (examples[d.example]?.text===d.text ? exampleNote(d.example) : "") +
     `<details><summary>Reading order &amp; skills</summary><p>${a.word_count} words · ${a.bullets.length} bullets · ${a.line_count} lines</p><p>Headings found · ${esc(a.recognized_sections.join(", ") || "None")}</p><p>Skill terms · ${esc(Object.keys(a.skill_evidence).join(", ") || "None recognized")}</p><p>Verify columns, fonts and missing lines against your original.</p>${btn("text", "See extracted text")}</details>
 `
   );
@@ -538,7 +554,18 @@ async function showMatch(d, n) {
 }
 const original = () =>
   draft().text.split("\n")[draft().a.bullets[bullet]?.line - 1] || "";
+const edits=new WeakMap()
+function rememberEdit(){
+ const box=$("#rewrite"),d=draft()
+ if(!box||!d)return
+ if(!edits.has(d))edits.set(d,new Map())
+ const changes=edits.get(d)
+ if(box.value===original())changes.delete(bullet)
+ else changes.set(bullet,{text:box.value,hint:box.dataset.template==="yes"})
+ $("#editState").textContent=changes.has(bullet)?"Unsaved · kept in this tab":"Original wording"
+}
 function editor(d) {
+  const edit=edits.get(d)?.get(bullet)
   if (!d.a.bullets.length)
     return `<h2>No bullet markers found</h2><p>Start a line with • and a space to mark a bullet.</p>${btn("revise", "Edit a text copy")}`;
   const hint=findings(d).find(x=>x.line===d.a.bullets[bullet]?.line)
@@ -551,7 +578,7 @@ function editor(d) {
     ]),
     bullet,
   )}
- <blockquote>${esc(original())}</blockquote>${hint?`<div class="rewriteHint"><p>${esc(hint.msg)}</p>${hint.example?`<b>Suggested wording</b><p>${esc(hint.example)}</p>${btn("useHint","Use as starting point")}<small>Replace each bracket with details you can verify.</small>`:""}</div>`:""}<textarea id="rewrite" aria-label="Revised bullet">${esc(original())}</textarea>
+ <blockquote>${esc(original())}</blockquote>${hint?`<div class="rewriteHint"><p>${esc(hint.msg)}</p>${hint.example?`<b>Suggested wording</b><p>${esc(hint.example)}</p>${btn("useHint","Use as starting point")}<small>Replace each bracket with details you can verify.</small>`:""}</div>`:""}<div class="editMeta"><label for="rewrite">Revised bullet</label><small id="editState">${edit?"Unsaved · kept in this tab":"Original wording"}</small></div><textarea id="rewrite" ${edit?.hint?'data-template="yes"':""}>${esc(edit?.text??original())}</textarea>
  <div class="row"><label>Character target<input type="number" min="1" id="limit" value="125" list="sizes"></label><datalist id="sizes">${[100, 120, 125, 130, 150].map((i) => "<option>" + i + "</option>").join("")}</datalist><label>Word limit<input type="number" id="words" min="1" value="30"></label></div>
  <label><input type="checkbox" checked id="strip"> Exclude bullet marker</label><p id="audit" aria-live="polite"></p>${btn("apply", "Save as new text draft", "primary")}<p>The original file stays intact. Verify every claim before using it.</p>${job() ? `<details><summary>Target job</summary><pre>${esc(job().text)}</pre></details>` : ""}`;
 }
@@ -615,7 +642,7 @@ async function compare(n) {
   const a = list.find((x) => x.id == oldId),
     b = list.find((x) => x.id == newId);
   $("#desk").innerHTML =
-    `<section class="compare"><div class="row">${select("old", "Earlier draft", opts, oldId)} → ${select("new", "Later draft", opts, newId)}${select(
+    `<section class="compare"><div class="compareTop"><h2>Compare drafts</h2>${btn("swap","Swap drafts ⇄","link")}</div><div class="row">${select("old", "Earlier draft", opts, oldId)} → ${select("new", "Later draft", opts, newId)}${select(
       "mode",
       "Comparison mode",
       ["Changes", "Documents", "Bullets", "Scores"].map((x) => [x, x]),
@@ -636,8 +663,11 @@ async function compare(n) {
     current: findings(b),
   };
   const ch = c.changes;
+  const delta=b.a.summary.earned-a.a.summary.earned
+  const caption=[a,b].map((d,i)=>`<div><small>${i?"After":"Before"} · ${esc(d.name)}</small><strong>${d.a.summary.earned}</strong> / 100</div>`).join("")
+  const scoreRow=`<div class="scoreRow">${caption}<div><small>Point change</small><strong class="${delta<0?"negative":"positive"}">${delta>0?"+":""}${delta}</strong></div></div>`
   $("#diff").innerHTML =
-    `<div class="summary">${diffSummary(a, b)} · +${ch.added_lines.length} lines / −${ch.removed_lines.length} lines<br>Skills added · ${esc(ch.skills_added.join(", ") || "none")} &nbsp; Removed · ${esc(ch.skills_removed.join(", ") || "none")}</div>`;
+    `${scoreRow}<div class="summary">${ch.added_lines.length} lines added · ${ch.removed_lines.length} removed<br>Skills added · ${esc(ch.skills_added.join(", ") || "none")} &nbsp; Removed · ${esc(ch.skills_removed.join(", ") || "none")}</div>`;
   if (mode === "Documents") {
     $("#diff").innerHTML +=
       '<label><input id="sync" type="checkbox" checked> Scroll together</label><div class="pair"><div class="viewer" id="left"></div><div class="viewer" id="right"></div></div>';
@@ -654,10 +684,17 @@ async function compare(n) {
             (two.scrollHeight - two.clientHeight);
       };
     await Promise.all([draw(l, a), draw(r, b)]);
-  } else if (mode === "Scores")
-    $("#diff").innerHTML += [a, b]
-      .map((r) => `<h2>${esc(r.name)}</h2>${breakdown(r)}`)
-      .join("");
+  } else if (mode === "Scores"){
+    const rows=Object.entries(a.a.scores).map(([cat,group])=>{
+      const before=a.a.summary.categories[cat],after=b.a.summary.categories[cat]
+      const fmt=n=>`<b class="${n<0?"negative":n>0?"positive":""}">${n>0?"+":""}${n}</b>`
+      return `<details><summary><span>${title(cat)}</span><span>${before.earned}</span><span>${after.earned}</span>${fmt(after.earned-before.earned)}</summary>${Object.entries(group).map(([name,old])=>{
+        const now=b.a.scores[cat][name]
+        return `<div class="scoreDetail"><span>${title(name)}</span><span>${old.score}</span><span>${now.score}</span>${fmt(now.score-old.score)}<small>${esc(now.reason)}</small></div>`
+      }).join("")}</details>`
+    })
+    $("#diff").innerHTML+=`<div class="scoreTable"><div><b>Category</b><b>Before</b><b>After</b><b>Change</b></div>${rows.join("")}</div>`
+  }
   else if (mode === "Bullets") {
     const rows = [
       ...ch.removed_bullets.map((x) => ["−", x]),
@@ -717,6 +754,7 @@ function render() {
       "",
     )}</div>${btn("add", "+ Add draft", "primary")}${btn("manage", "Manage")}</div>
  <nav>${tools.map((t) => btn("nav", t, t === screen ? "active" : "", t)).join("")}</nav><div id="desk" class="${mobile ? "feedback" : ""}"></div>`;
+  for(const x of main.querySelectorAll(".active"))x.setAttribute("aria-current","true")
   scrollTabs();
   $("nav .active").scrollIntoView({ block: "nearest", inline: "nearest" });
   if (screen === "Compare") return compare(n).catch(fail);
@@ -729,7 +767,7 @@ function render() {
     q.classList.toggle("hangStart",/^[“‘"']/u.test(value))
     q.classList.toggle("hangEnd",/[”’"']$/u.test(value))
   }
-  resizeEditor();draw($("#doc"), d).catch(fail);
+  applyFilter();resizeEditor();draw($("#doc"), d).catch(fail);
   if (screen === "Jobs") showMatch(d, n).catch(fail);
   if (screen === "Bullets" && $("#rewrite")) audit().catch(fail);
 }
@@ -828,7 +866,7 @@ async function action(a, v) {
     render();
     return;
   }
-  if(a==="sample"&&examples.every((x,i)=>state.drafts.some(d=>d.example===i&&d.text===x.text)))return openDraft(state.drafts.find(d=>d.text===examples[0].text).id)
+  if(a==="sample"&&examples.every((x,i)=>state.drafts.some(d=>d.example===i&&d.text===x.text)))return openDraft(state.drafts.find(d=>d.text===examples[Number(v)||0].text).id)
   if (a === "sample") {
     if (busy) return;
     busy = true;
@@ -860,7 +898,7 @@ async function action(a, v) {
       for (let i = 0; i < examples.length; i++)
         await add({ text: sample(i), source: "Alex Jones · " + examples[i].name, example:i });
       oldId=state.drafts.at(-4).id;newId=state.active;
-      openDraft(oldId);
+      openDraft(state.drafts.at(-4+(Number(v)||0)).id);
     } finally {
       busy = false;
     }
@@ -886,7 +924,7 @@ async function action(a, v) {
     if (a === "apply") {
       if($("#rewrite").dataset.template&&/\[|\]/.test($("#rewrite").value)){note("Replace the bracketed prompts before saving.");$("#rewrite").focus();return}
       const result = await audit();
-      if (!result || !$("#rewrite").value.trim()) return;
+      if (!result || !$("#rewrite").value.trim()) return note("Enter a bullet before saving.")
       if (
         (result.new_numeric_claims.length ||
           result.removed_numeric_claims.length) &&
@@ -903,12 +941,14 @@ async function action(a, v) {
           : { text: $("#input").value, source: "Pasted text" };
     dlg.close();
     await add(input);
+    if(a==="apply")edits.get(d)?.delete(bullet);
     return openDraft(state.active);
   }
   if (a === "open") {
     dlg.close();
     return openDraft(v);
   }
+  if(a==="swap"){[oldId,newId]=[newId,oldId];await compare(++rev);$(".compare [data-a=swap]")?.focus();return}
   if(a==="inspectPair"){oldId=+v;newId=state.active;screen="Compare";mode="Documents";return render()}
   if(a==="inspectLine"){highlight=+v;textMode=true;mobile=false;return render()}
   if (a === "nav") {baseline=null;
@@ -943,7 +983,7 @@ async function action(a, v) {
     const box=$("#rewrite"),hint=findings(d).find(x=>x.line===d.a.bullets[bullet].line)
     if(box.value!==original()&&!confirm("Replace your unsaved wording with the suggested starting point?"))return
     box.value="• "+hint.example
-    box.dataset.template="yes"
+    box.dataset.template="yes";rememberEdit()
     box.focus()
     const first=box.value.match(/\[[^\]]+\]/)
     if(first)box.setSelectionRange(first.index,first.index+first[0].length)
@@ -955,6 +995,11 @@ async function action(a, v) {
     highlight = +v;
     textMode = mobile = true;
   }
+  if(a==="filter"){
+    filterBy=v
+    applyFilter()
+    return
+  }
   if (a === "resolve") {
     d.status[v] = !d.status[v];
     persist(
@@ -964,8 +1009,12 @@ async function action(a, v) {
         (d.status[v] ? " reviewed" : " reopened"),
     );
     let y = $(".panel").scrollTop;
-    $(".panel").innerHTML = review(d);
+    $(".fixes").outerHTML = fixes(d);
+    applyFilter()
+    const item=Array.from(document.querySelectorAll("[data-a=resolve]")).find(el=>el.dataset.v===v&&!el.closest("article").hidden)
+    ;(item||$(".fixFilters [aria-pressed=true]"))?.focus({preventScroll:true})
     $(".panel").scrollTop = y;
+    note(d.status[v]?"Marked reviewed. Your score changes when you edit the draft.":"Suggestion reopened.")
     return;
   }
   if (a === "manage")
@@ -1077,6 +1126,12 @@ async function action(a, v) {
     dlg.close();
   }
   if(a==="rubric"){
+    const box=$("#scoreDetails")
+    box.hidden=!box.hidden
+    const toggle=$("[data-a=rubric]")
+    toggle.setAttribute("aria-expanded",String(!box.hidden))
+    toggle.textContent=box.hidden?"Score breakdown ↓":"Hide breakdown ↑"
+    if(box.hidden)return
     const target=$(".panel .criteria summary")
     target.focus({preventScroll:true})
     target.scrollIntoView({block:"center"})
@@ -1090,7 +1145,7 @@ async function action(a, v) {
       const {makeReport}=await import("./reports.mjs")
       const bytes=await makeReport(v,{draft:d.name,career:roles[state.role].name,stage:title(state.stage),score:d.a.summary.earned,grade:d.a.summary.grade,items:findings(d),categories:d.a.summary.categories})
       download(bytes,v)
-      note("")
+      note((v==="pdf"?"PDF":"Excel")+" download started.")
     } finally {busy=false}
     return
   }
@@ -1138,9 +1193,19 @@ function resizeEditor(){
 }
 document.onclick = (e) => {
   let el = e.target.closest("[data-a]");
-  if (el && !busy) action(el.dataset.a, el.dataset.v).catch(fail);
+  if(el&&!busy){
+    const {a,v}=el.dataset
+    action(a,v).then(()=>{
+      if(a==="edit")$("#rewrite")?.focus()
+      if(a==="nav"||a==="open"||a==="filter"){
+        const target=Array.from(main.querySelectorAll('[data-a="'+a+'"]')).find(x=>x.dataset.v===v&&x.getClientRects().length)
+        target?.focus({preventScroll:true})
+      }
+    }).catch(fail)
+  }
 };
 document.oninput = (e) => {
+  if(e.target.id==="rewrite")rememberEdit()
   if (["rewrite", "limit", "words", "strip"].includes(e.target.id))
     audit().catch(fail);
   if (e.target.id === "search") {
@@ -1175,7 +1240,7 @@ document.onchange = async (e) => {
       }catch(e){requested=null;render();fail(e);return}finally{changing=false}
       if(dlg.open){render();return modal("Explore 50 careers",profiles())}
       if(screen==="Review" && draft()){
-        $(".panel").innerHTML=review(draft());
+        filterBy="All";$(".panel").innerHTML=review(draft());applyFilter()
         $(".panel").scrollTop=0;
         $("#role").focus({preventScroll:true});
         return;
