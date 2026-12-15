@@ -1,11 +1,11 @@
 @font-face{font-family:Inter;src:url(inter-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}
 :root {
-  --navy: #153760;
-  --ink: #172638;
-  --slate: #536272;
-  --rule: #d6d9d7;
-  --paper: #f7f6f1;
-  --desk: #e8eae7;
+  --navy: hsl(211 64.1% 22.9%);
+  --ink: hsl(211 41.8% 15.5%);
+  --slate: hsl(211 15.7% 38.6%);
+  --rule: hsl(162 3.8% 84.5%);
+  --paper: hsl(48 27.3% 95.7%);
+  --desk: hsl(162 6.7% 91.2%);
   --serif: Inter, sans-serif;
   font:
     16px/1.45 Inter,
@@ -32,7 +32,7 @@ select {
   font: inherit;
   color: var(--navy);
   padding: 8px 12px;
-  border: 1px solid #b0bac2;
+  border: 1px solid hsl(211 12.9% 72.5%);
   background: white;
   border-radius: 4px;
   max-width: 100%;
@@ -48,7 +48,7 @@ a {
 button:hover,
 nav button:hover,
 .tabs button:hover {
-  background: #e9eef2;
+  background: hsl(211 25.7% 93.1%);
 }
 button.primary,
 .tabs button.primary {
@@ -57,10 +57,10 @@ button.primary,
   border-color: var(--navy);
 }
 .primary:hover {
-  background: #234c76;
+  background: hsl(211 54.2% 30.0%);
 }
 :focus-visible {
-  outline: 3px solid #ad6517;
+  outline: 3px solid hsl(32 76.5% 38.4%);
   outline-offset: -3px;
 }
 .link,
@@ -120,7 +120,7 @@ header {
 .drop {
   margin: 36px 0 12px;
   background: #fff;
-  border: 1.5px dashed #788b9a;
+  border: 1.5px dashed hsl(211 14.4% 53.7%);
   padding: 24px;
   color: var(--navy);
   border-radius: 6px;
@@ -130,7 +130,7 @@ header {
   position: fixed;
   inset: 12px;
   border: 3px dashed var(--navy);
-  background: #fffef8f2;
+  background: hsl(48 100.0% 98.6% / 0.949);
   display: grid;
   place-items: center;
   font-size: 28px;
@@ -175,8 +175,8 @@ small {
   text-indent: -1em;
 }
 .sheet .marked {
-  background: #f9e6b5;
-  box-shadow: -4px 0 #c49742;
+  background: hsl(48 85.0% 84.3%);
+  box-shadow: -4px 0 hsl(32 52.4% 51.4%);
 }
 body:has(#desk) header {
   height: 60px;
@@ -217,7 +217,7 @@ nav {
 #desk {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(380px, 1fr);
-  height: calc(100dvh - 164px);
+  height: calc(100svh - 164px);
 }
 .document,
 .panel,
@@ -250,7 +250,7 @@ nav {
 .viewer .sheet {
   display: block;
   margin: 0 auto 16px;
-  box-shadow: 0 1px 6px #15253518;
+  box-shadow: 0 1px 6px hsl(211 43.2% 14.5% / 0.094);
 }
 .panel,
 .compare {
@@ -303,7 +303,7 @@ h3 {
 }
 blockquote {
   padding-left: 16px;
-  border-left: 3px solid #d4b064;
+  border-left: 3px solid hsl(48 56.6% 61.2%);
   font: 17px/1.4 var(--serif);
   margin: 12px 0;
 }
@@ -328,19 +328,19 @@ textarea {
 }
 #input,
 #posting {
-  height: 36vh;
+  height: 36svh;
 }
 .warn,
 .danger,
 .loss {
-  color: #962c30;
+  color: hsl(6 54.6% 38.0%);
 }
 .loss {
-  background: #fcf0ef;
+  background: hsl(6 68.4% 96.3%);
 }
 .gain {
-  background: #eaf5ee;
-  color: #166044;
+  background: hsl(162 35.5% 93.9%);
+  color: hsl(162 62.7% 23.1%);
 }
 .compare {
   grid-column: 1/-1;
@@ -348,7 +348,7 @@ textarea {
 .pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  height: 54vh;
+  height: 54svh;
   background: var(--desk);
   padding: 16px 0;
 }
@@ -377,7 +377,7 @@ th {
   padding: 6px;
 }
 td button {
-  white-space: normal;
+  white-space: nowrap;
 }
 .switch,
 #print {
@@ -385,7 +385,7 @@ td button {
 }
 dialog {
   width: min(92vw, 540px);
-  max-height: 90dvh;
+  max-height: 90svh;
   border: none;
   padding: 28px;
   border-radius: 6px;
@@ -396,7 +396,7 @@ dialog button {
   margin-block: 4px;
 }
 dialog::backdrop {
-  background: #0c203770;
+  background: hsl(211 64.2% 13.1% / 0.439);
 }
 .close {
   float: right;
@@ -498,7 +498,7 @@ dialog::backdrop {
     height: auto;
   }
   .pair .viewer {
-    height: 50vh;
+    height: 50svh;
   }
   .compare .row select {
     flex-basis: 42%;
@@ -557,7 +557,7 @@ dialog::backdrop {
   padding-bottom: 16%;
 }
 .proof .sheet > div {
-  white-space: normal;
+  white-space: nowrap;
 }
 .proof .sheet > div:nth-child(4) {
   display: flex;
@@ -593,7 +593,7 @@ nav .active,
   }
 }
 :root {
-  --slate: #435261;
+  --slate: hsl(211 18.3% 32.2%);
 }
 body:not(:has(#desk)) header {
   padding-inline: max(6%, (100% - 1264px)/2);
@@ -657,19 +657,19 @@ footer a {
 .grade{font:32px var(--serif);color:var(--navy)}
 .score{margin:0}
 .score strong{font-size:40px}
-.target button{white-space:normal;text-align:left}
+.target button{white-space:nowrap;text-align:left}
 .criteria{margin:18px 0 0}
 .criteria summary{display:grid;align-items:center;grid-template-columns:16px 1fr auto;gap:6px}
 .criteria summary::before{content:"›";font-size:20px;line-height:1}
 .criteria details[open] summary::before{transform:rotate(90deg)}
 .criteria progress{grid-column:2/4;border:0;height:5px;width:100%;accent-color:var(--navy)}
-.criteria progress::-webkit-progress-bar{background:#e4e8eb}
+.criteria progress::-webkit-progress-bar{background:hsl(211 14.9% 90.8%)}
 .criteria progress::-webkit-progress-value{background:var(--navy)}
 .criteria details{padding:12px 0}
 .criterion{padding:16px 0 0 22px}
 .criterion small{margin-top:4px}
 .proof .tabs button{padding-inline:4px;font-size:clamp(13px,1.15vw,16px)}
-.panel>.exampleNote{padding:16px;margin-bottom:20px;background:#edf2f6;color:var(--navy)}
+.panel>.exampleNote{padding:16px;margin-bottom:20px;background:hsl(211 33.3% 94.7%);color:var(--navy)}
 .panel>.exampleNote b{display:block;margin-bottom:4px}
 @media(max-width:365px){.proof .tabs button{font-size:12px;padding-inline:1px}}
 .fieldPick{display:block;font-weight:600}

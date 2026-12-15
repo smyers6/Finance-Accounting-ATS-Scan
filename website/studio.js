@@ -8,7 +8,7 @@ const esc = (x) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 const btn = (a, t, c = "", v = "") =>
-  `<button class="${c}" data-a="${a}" data-v="${esc(v)}">${esc(t)}</button>`;
+  `<button title="${esc(t)}" class="${c}" data-a="${a}" data-v="${esc(v)}">${esc(t)}</button>`;
 const select = (id, label, items, v) =>
   `<select id="${id}" aria-label="${label}">${items.map(([k, t]) => `<option value="${esc(k)}" ${k == v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
 const title = (x) =>
@@ -134,7 +134,7 @@ const sample=i=>examples[i].text
 let unmount=null
 function exampleNote(i){
  const d=examples[i]
- return `<div class="exampleNote"><b>${d.name} · ${d.label}</b><div>${esc(d.note)}</div><details><summary>Invoice bullet · ${d.rating}/10</summary><p>Each check earns one point in this example only. The resume score is calculated separately.</p>${Object.entries(d.checks).map(([name,met])=>`<div>${met?"✓":"–"} ${esc(name)}</div>`).join("")}</details></div>`
+ return `<div class="exampleNote"><b>${d.name} · ${d.label}</b><div class="quotation">${esc(d.note)}</div><details><summary>Invoice bullet · ${d.rating}/10</summary><p>Each check earns one point in this example only. The resume score is calculated separately.</p>${Object.entries(d.checks).map(([name,met])=>`<div>${met?"✓":"–"} ${esc(name)}</div>`).join("")}</details></div>`
 }
 const drop = () =>
   `<div class="drop"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M3 14v6h18v-6"/></svg><div><strong>Drop your resume here</strong><small>PDF or TXT · up to 10 MB</small></div>${btn("upload", "Choose file", "primary")}</div>`;
@@ -233,7 +233,7 @@ async function renderDoc(el, d) {
   if (!d.file || (textMode && screen !== "Compare")) {
     el.innerHTML = paper(d.text, highlight || (d.example !== undefined && screen === "Review" ? 8 : 0));
     let sheet = el.firstChild;
-    sheet.style.width = zoom * 100 + "%";
+    sheet.style.width = Math.min(1,zoom) * 100 + "%";
     sheet.style.fontSize = zoom + "em";
     if(screen==="Review")for(const {line} of d.a.bullets){
       const row=sheet.querySelector('[data-line="'+line+'"]')
@@ -258,8 +258,21 @@ async function renderDoc(el, d) {
       canvas.width = viewport.width;
       canvas.height = viewport.height;
       canvas.style.width = 100 * zoom + "%";
+      let surface=canvas
+      if(zoom>1){
+        surface=document.createElement("div")
+        surface.className="magnified"
+        surface.append(canvas)
+        const pan=x=>canvas.style.transform="translateX("+(-x*(zoom-1)*100/zoom)+"%)"
+        pan(.5)
+        surface.onpointermove=e=>{if(e.pointerType==="mouse")pan(Math.max(0,Math.min(1,(e.clientX-surface.getBoundingClientRect().left)/surface.clientWidth)))}
+        const control=document.createElement("input")
+        control.type="range";control.value="50";control.setAttribute("aria-label","Move magnified PDF view on page "+i)
+        control.oninput=()=>pan(+control.value/100)
+        el.append(control)
+      }
       canvas.setAttribute("aria-label", "PDF page " + i);
-      el.append(canvas);
+      el.append(surface);
       await p.render({ canvasContext: canvas.getContext("2d"), viewport })
         .promise;
     }
@@ -509,7 +522,7 @@ async function audit() {
   let a = await run("audit", original(), s, limit, $("#strip").checked);
   if (id !== auditId || !$("#audit")) return;
   $("#audit").innerHTML =
-    `<b>${a.count.characters} / ${limit} characters · ${a.count.difference_to_limit === 0 ? "Exact" : Math.abs(a.count.difference_to_limit) + (a.count.within_limit ? " short" : " over")}</b><br>${a.words} words ${a.words > +$("#words").value ? "· Over limit" : ""}<br>${a.new_numeric_claims.length || a.removed_numeric_claims.length ? `<strong class="warn">Verify changed numbers</strong>` : ""}
+    `<b>${a.count.characters} / ${limit} characters · ${a.count.difference_to_limit === 0 ? "Exact" : Math.abs(a.count.difference_to_limit) + (a.count.within_limit ? " short" : " over · Shorten before submitting.")}</b><br>${a.words} words ${a.words > +$("#words").value ? "· Shorten this bullet to meet your word limit." : ""}<br>${a.new_numeric_claims.length || a.removed_numeric_claims.length ? `<strong class="warn">Before saving, verify the numbers you changed.</strong>` : ""}
  <br>Numbers · ${esc(a.numeric_claims_before.join(", ") || "none")} → ${esc(a.numeric_claims_after.join(", ") || "none")}<br>Skills · ${esc(a.skills.join(", ") || "none")} ${a.lost.length ? " · Removed " + esc(a.lost.join(", ")) : ""}<br>${esc(a.flags.join(" "))}`;
   return a;
 }
@@ -650,7 +663,7 @@ function render() {
     home = true;
     return landing();
   }
-  main.innerHTML = `<h1 class="sr">${esc(d.name)} · ${screen}</h1><div class="tabs"><div id="stripTabs">${visible()
+  main.innerHTML = `<h1 class="sr">${esc(d.name)} · ${screen}</h1><div class="tabs"><div id="stripTabs" aria-label="Drafts">${visible()
     .map((x) =>
       btn(
         "open",
@@ -670,6 +683,11 @@ function render() {
     `<button class="switch" data-a="switch">${mobile ? "Show document" : "Show feedback"}</button>
  <section class="document"><div class="bar"><span>${esc(d.source)} ${d.pages ? " · " + d.pages + " pp." : ""}</span>${d.file ? btn("toggle", textMode ? "Original PDF" : "View text") : ""}${btn("minus", "−")}${btn("plus", "+")}${btn("fit", "Fit")}</div><div class="viewer" id="doc"></div></section>
  <div role="separator" tabindex="0" aria-label="Resize review panel" aria-orientation="vertical" aria-valuemin="38" aria-valuemax="70" class="divider"></div><section class="panel">${{ Review: review, Profiles: profiles, Jobs: jobs, Bullets: editor, History: history, Evolution: progress }[screen](d)}</section>`;
+  for(const q of main.querySelectorAll("blockquote,.quotation")){
+    const value=q.textContent.trim()
+    q.classList.toggle("hangStart",/^[“‘"']/u.test(value))
+    q.classList.toggle("hangEnd",/[”’"']$/u.test(value))
+  }
   resizeEditor();draw($("#doc"), d).catch(fail);
   if (screen === "Jobs") showMatch(d, n).catch(fail);
   if (screen === "Bullets" && $("#rewrite")) audit().catch(fail);
@@ -973,7 +991,7 @@ async function action(a, v) {
   if (a === "privacy")
     return modal(
       "Privacy & storage",
-      `<p>PDFs, text, jobs and notes are processed here. No account, analytics or remote AI service. Temporary drafts disappear on reload.</p><p>Local saving uses this browser’s storage. Anyone using the same browser profile can reopen your work. Storage limits vary and clearing site data removes saved drafts. Downloads are separate.</p>${btn("save", saved ? "Stop saving & erase stored copy" : "Keep drafts on this device", "primary")} ${btn("erase", "Delete all data", "danger")}`,
+      `<p>PDFs, text, jobs and notes are processed here. No account, analytics or remote AI service. Save or export your drafts before reloading. Reloading clears temporary work.</p><p>Local saving uses this browser’s storage. Anyone using the same browser profile can reopen your work. Storage limits vary and clearing site data removes saved drafts. Downloads are separate.</p>${btn("save", saved ? "Erase saved copy" : "Keep drafts on this device", "primary")} ${btn("erase", "Delete all data", "danger")}`,
     );
   if (a === "save" || a === "erase") {
     if (saved || a === "erase") {

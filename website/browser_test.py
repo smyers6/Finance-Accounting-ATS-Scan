@@ -45,7 +45,9 @@ with sync_playwright() as pw:
         p.set_input_files('#file',dict(name=name,mimeType='application/pdf',buffer=payload))
     p.goto(url)
     p.wait_for_selector('.hero')
-    for w in [1440,1280,1024,768,390]:
+    assert p.locator('meta[property="og:image"]').get_attribute('content').endswith('resume-studio-preview.png')
+    assert p.locator('meta[name="twitter:card"]').get_attribute('content')=='summary_large_image'
+    for w in [1440,1280,1024,845,768,320,390]:
         size(w);shot('home-'+str(w))
     size(1440);axe()
     for payload,name in [(b'bad','invalid.pdf'),(fixture(password='x'),'locked.pdf'),(fixture(blank=True),'scan.pdf'),(b'x'*10000001,'big.pdf'),(b'x','wrong.docx')]:
@@ -68,6 +70,9 @@ with sync_playwright() as pw:
     assert switch(0,'External Audit')==audit_score
     print('Dropped PDF audit',audit_score,'tax',tax_score)
     shot('field-change')
+    act('plus');p.wait_for_selector('.magnified canvas')
+    assert p.eval_on_selector('#doc','el=>el.scrollWidth<=el.clientWidth')
+    act('fit');p.wait_for_selector('canvas')
     p.evaluate("""()=>{const field=document.querySelector('#role');for(const x of [29,1,14]){field.value=x;field.dispatchEvent(new Event('change',{bubbles:true}))}}""")
     p.wait_for_selector('#notice:empty',state='attached')
     assert 'Federal Tax' in p.inner_text('.score')
@@ -120,7 +125,7 @@ with sync_playwright() as pw:
     assert p.locator('.divider').get_attribute('aria-valuenow')=='60'
     act('nav','Evolution');p.wait_for_selector('.evo');shot('evolution')
     act('open',4)
-    for w in [1440,1280,1024,768,390]:
+    for w in [1440,1280,1024,845,768,320,390]:
         size(w);shot('review-'+str(w))
     act("switch");p.wait_for_selector(".panel");shot("mobile-notes");axe()
     act('nav','Profiles');assert p.locator('#role option').count()==50

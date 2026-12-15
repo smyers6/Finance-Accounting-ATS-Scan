@@ -4,7 +4,7 @@ The first screen shows the issue the editor helps solve. An invoice review start
 
 ## Type and color
 
-Use locally bundled Inter with tabular figures. Ink #171a18 carries the main copy on ivory #f8f7f2. White sheets and rules in #d8dbd6 separate the document from its controls. Navy #203348 carries editorial notes. Emerald #08674c highlights the selected line and gains. Regressions include a minus sign and a heading. Uploaded PDF pages keep their own typography.
+Use locally bundled Inter with tabular figures. Deep ink carries the main copy on warm ivory. White sheets separate the document from its controls. Navy carries editorial notes. Emerald highlights the selected line and gains. Regressions include a minus sign and a heading. Uploaded PDF pages keep their own typography.
 
 ## Interaction
 
@@ -13,3 +13,7 @@ GSAP ScrollTrigger follows a sticky document on large screens. Framer Motion rot
 ## Figma source
 
 The development plugin in figma contains the Inter components, desktop states, mobile composition and prototype connections. Use a blank Figma Design file in the desktop app. Import manifest.json through Plugins, Development, Import plugin from manifest, then run Resume Studio / Evolution. If a local plugin ID is required, create a new development plugin and use its ID in the manifest. The script reuses a blank current page and creates two additional pages. The initial remote prototype attempt hit a self-link error and the Starter tool limit. The corrected source skips self-links. It was syntax checked but has not been run to completion in Figma.
+
+## Website defaults
+
+Use [Website-Design-Defaults.md](Website-Design-Defaults.md) when changing this interface. Ink and emerald share 162°, navy uses 211° and paper uses 48°. The focus outline and warning text have separate semantic colors. The share image is a 1200 × 630 Chromium capture of the final fictional example. Replace both social image URLs if the repository or branch moves.

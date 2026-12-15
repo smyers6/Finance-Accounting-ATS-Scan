@@ -9,7 +9,7 @@ subprocess.run(['node_modules/.bin/esbuild','app/offline.tsx','--bundle','--mini
 shutil.copy('bridge.py',p/'bridge.txt')
 s=Path('../finance-accounting-ats-scan')
 n=Path('node_modules')
-for path in ['index.html','style.css','studio.js','worker.js']:
+for path in ['resume-studio-preview.png','index.html','style.css','studio.js','worker.js']:
     shutil.copy(path,p)
 for pattern in ['pdfjs-dist/build/pdf*.mjs','pyodide/pyodide.asm.*','pyodide/pyodide.mjs','pyodide/python_stdlib.zip','pyodide/pyodide-lock.json','@fontsource-variable/inter/files/inter-latin-wght-normal.woff2']:
     for file in n.glob(pattern):
