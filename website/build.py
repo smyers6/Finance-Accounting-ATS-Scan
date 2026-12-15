@@ -2,15 +2,19 @@ from pathlib import Path
 import ast,json,shutil
 p=Path('dist')
 p.mkdir(exist_ok=True)
+import subprocess
+for stale in p.glob('source-*'):stale.unlink()
+subprocess.run(['node_modules/.bin/tailwindcss','-i','utilities.css','-o','dist/utilities.css','--minify'],check=True)
+subprocess.run(['node_modules/.bin/esbuild','app/offline.tsx','--bundle','--minify','--format=iife','--outfile=dist/story.js','--define:process.env.NODE_ENV="production"'],check=True)
 shutil.copy('bridge.py',p/'bridge.txt')
 s=Path('../finance-accounting-ats-scan')
 n=Path('node_modules')
 for path in ['index.html','style.css','studio.js','worker.js']:
     shutil.copy(path,p)
-for pattern in ['pdfjs-dist/build/pdf*.mjs','pyodide/pyodide.asm.*','pyodide/pyodide.mjs','pyodide/python_stdlib.zip','pyodide/pyodide-lock.json','@fontsource*/source*/files/*-latin-wght-normal.woff2','@fontsource/*/files/*-latin-400-normal.woff2']:
+for pattern in ['pdfjs-dist/build/pdf*.mjs','pyodide/pyodide.asm.*','pyodide/pyodide.mjs','pyodide/python_stdlib.zip','pyodide/pyodide-lock.json','@fontsource-variable/inter/files/inter-latin-wght-normal.woff2']:
     for file in n.glob(pattern):
         if "sandbox" not in file.name and ".min." not in file.name:shutil.copy(file,p)
-for pkg in ['@fontsource/source-serif-4','@fontsource-variable/source-sans-3','pdfjs-dist','pyodide']:
+for pkg in ['@fontsource-variable/inter','next','gsap','framer-motion','react','react-dom','tailwindcss','pdfjs-dist','pyodide']:
     for license in (n/pkg).glob('LICENSE*'):
         shutil.copy(license,p/(pkg.split('/')[-1]+'-LICENSE.txt'))
 for d in ['cmaps','standard_fonts','wasm']:
@@ -26,3 +30,11 @@ files['summary.py']='from decimal import Decimal, ROUND_HALF_UP\nRUBRIC='+files[
 roles=[json.loads(read('industries/'+r['id']+'.json')) for r in json.loads(read('industries/registry.json'))]
 assert len(roles)==50
 (p/'roles.json').write_text(json.dumps(roles))
+
+from demo import generate
+generate()
+(p/'style.css').write_text((p/'utilities.css').read_text()+Path('style.css').read_text()+Path('edition.css').read_text())
+(p/'utilities.css').unlink()
+pub=Path('public')
+pub.mkdir(exist_ok=True)
+shutil.copytree(p,pub,dirs_exist_ok=True,ignore=shutil.ignore_patterns('index.html','story.js'))

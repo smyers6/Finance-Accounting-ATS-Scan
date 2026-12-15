@@ -1,5 +1,11 @@
 # Changelog
 
+## Resume Studio web edition 3
+
+- Added an interactive four-draft example scored by the Studio 2.1 bridge.
+- Added criterion-level gains and losses, a resizable review panel and keyboard-accessible bullet editing.
+- Added a Next.js static export and a standalone resume-studio.html build.
+
 ## 2.0.0-dev.1
 - Added deterministic resume section and bullet diagnostics.
 - Added maintained finance and accounting skill aliases.

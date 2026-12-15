@@ -129,51 +129,18 @@ try {
 } catch {
   note("Storage unavailable. This tab is temporary.");
 }
-const examples = [
-  { rating: 5, bullet: "Reviewed vendor invoices for duplicate charges.", note: "The task is clear. How many invoices did Alex check, and how?" },
-  { rating: 8, bullet: "Matched 240 vendor invoices against payment records in Excel to check for duplicates.", note: "Now we know the volume and the method. What did Alex find?" },
-  { rating: 10, bullet: "Matched 240 vendor invoices against payment records in Excel, catching 6 duplicates and preventing $8,400 in overpayments.", note: "Six duplicates show what Alex caught. The $8,400 shows why it mattered." }
-];
-function exampleNote(i) {
-  const item = examples[i];
-  return `<div class="exampleNote"><b>Sample bullet · ${item.rating}/10</b><div>${esc(item.note)}</div></div>`;
+const examples=await fetch("demo.json").then(r=>r.json());
+const sample=i=>examples[i].text
+let unmount=null
+function exampleNote(i){
+ const d=examples[i]
+ return `<div class="exampleNote"><b>${d.name} · ${d.label}</b><div>${esc(d.note)}</div><details><summary>Invoice bullet · ${d.rating}/10</summary><p>Each check earns one point in this example only. The resume score is calculated separately.</p>${Object.entries(d.checks).map(([name,met])=>`<div>${met?"✓":"–"} ${esc(name)}</div>`).join("")}</details></div>`
 }
-const sample = (i) => `Alex Jones
-Chicago, IL   ·   Fictional sample
-Education
-North Lake University · May 2028
-B.S. in Accounting   /   GPA 3.7
-Experience
-Accounting Intern   ·   Lakeview Supply
-• ${examples[i].bullet}
-• Prepared monthly schedules for the accounting team.
-Projects
-Audit case   /   Student Accounting Society
-• Tested internal controls and traced journal entries to source documents.
-• Reviewed financial statements with a four-person team.
-Leadership
-Treasurer   ·   Campus Volunteer Club
-• Managed the annual budget and presented quarterly updates.
-Skills
-Excel, SQL, Power BI, financial reporting`;
 const drop = () =>
   `<div class="drop"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M3 14v6h18v-6"/></svg><div><strong>Drop your resume here</strong><small>PDF or TXT · up to 10 MB</small></div>${btn("upload", "Choose file", "primary")}</div>`;
-function landing() {
-  main.innerHTML = `<div class="hero"><section><div class="kicker">Finance &amp; Accounting</div><h1>A better resume,<br>one draft <em>at a time.</em></h1>
- <p>Compare revisions, check your resume against a job posting and see which lines need work.</p>
- ${drop()}<div class="choices">${btn("sample", "Try a sample resume →", "link")}${btn("paste", "Paste text", "link")}</div>
- <small>Processed in this browser. ${saved ? "Local saving is on." : "Nothing is saved unless you choose to keep it."}</small></section>
- <section class="proof"><div class="tabs">${[1, 2, 3].map((i) => btn("preview", "Draft " + i + " · " + examples[i-1].rating + "/10", i === 1 ? "active" : "", i)).join("")}</div><div id="preview" aria-live="polite"></div></section></div>
- <footer>${btn("method", "How scoring works", "link")}${btn("profiles", "50 career profiles", "link")}<a href="https://github.com/smyers6/Finance-Accounting-ATS-Scan" target="_blank" rel="noreferrer">GitHub</a></footer>`;
-  preview(1);
-}
-function preview(i) {
-  document
-    .querySelectorAll(".proof button")
-    .forEach((b) => b.classList.toggle("active", b.dataset.v == i));
-  $("#preview").innerHTML =
-    paper(sample(i - 1), 8, true) +
-    `<div class="margin">${exampleNote(i-1)}</div>`;
+function landing(){
+  main.innerHTML=`<div id="story"></div><section id="start"><div><div class="eyebrow">Your workspace</div><h2>Start with your resume.</h2><p>Select a file or paste text. Change your target role at any time.</p>${btn("paste","Paste resume text","link")} &nbsp; ${btn("profiles","Explore 50 roles","link")}</div>${drop()}</section><footer><span>Resume Studio &nbsp; / &nbsp; Finance &amp; Accounting</span><a href="https://github.com/smyers6/Finance-Accounting-ATS-Scan" target="_blank" rel="noreferrer">GitHub ↗︎</a></footer>`
+  unmount=window.mountStudioStory($("#story"),examples)
 }
 function paper(text, mark = 0, short = false) {
   return `<div class="sheet">${text
@@ -268,6 +235,15 @@ async function renderDoc(el, d) {
     let sheet = el.firstChild;
     sheet.style.width = zoom * 100 + "%";
     sheet.style.fontSize = zoom + "em";
+    if(screen==="Review")for(const {line} of d.a.bullets){
+      const row=sheet.querySelector('[data-line="'+line+'"]')
+      if(!row)continue
+      row.dataset.a="edit";row.dataset.v=line;row.tabIndex=0
+      row.setAttribute("role","button")
+      row.setAttribute("aria-label","Edit bullet on line "+line+" · "+row.textContent)
+      row.title="Edit this bullet"
+      row.onkeydown=e=>{if(["Enter"," "].includes(e.key)){e.preventDefault();row.click()}}
+    }
     sheet.querySelector(".marked")?.scrollIntoView({ block: "center" });
     return;
   }
@@ -455,7 +431,7 @@ function review(d) {
   const f = findings(d),
     a = d.a;
   return (
-    (d.example !== undefined ? exampleNote(d.example) : "") + breakdown(d) +
+    (examples[d.example]?.text===d.text ? exampleNote(d.example) : "") + breakdown(d) +
     `<details><summary>Reading order &amp; skills</summary><p>${a.word_count} words · ${a.bullets.length} bullets · ${a.line_count} lines</p><p>Headings found · ${esc(a.recognized_sections.join(", ") || "None")}</p><p>Skill terms · ${esc(Object.keys(a.skill_evidence).join(", ") || "None recognized")}</p><p>Verify columns, fonts and missing lines against your original.</p>${btn("text", "See extracted text")}</details>
  <h2>Review notes <small>${f.filter((_, i) => !d.status[i]).length} open</small></h2>${f.map((x, i) => `<div class="finding"><div class="split"><b>${x.level}</b>${x.line ? btn("line", "Line " + x.line + " ›", "link", x.line) : "Document"}</div><blockquote>${esc(x.quote)}</blockquote><p>${esc(x.msg)}</p>${x.line ? btn("edit", "Edit bullet", "", x.line) : ""} ${btn("resolve", d.status[i] ? "Reopen" : "Mark reviewed", "link", i)}</div>`).join("") || "No automatic flags. Check the original layout."}`
   );
@@ -540,6 +516,22 @@ async function audit() {
 function history() {
   return `<h2>Draft history</h2>${state.drafts.map((d) => `<div class="finding">${btn("open", (d.id === state.favorite ? "★ " : "") + d.name, "link", d.id)} ${d.archived ? "· Archived · click to restore" : ""} · ${point(d)}<small>${esc(d.source)} · ${d.date}</small></div>`).join("")}<h3>Activity</h3>${state.events.map(([t, x]) => `<p>${esc(x)}<small>${esc(t)}</small></p>`).join("")}`;
 }
+let baseline
+function evolution(d){
+ const ds=state.drafts,idx=ds.indexOf(d),base=ds.find(r=>r.id===baseline&&r!==d)||ds[idx-1]||ds[idx+1]
+ if(!base)return `<p>Add a second draft to inspect improvements and regressions.</p>${btn("add","Add draft","primary")}`
+ const diff=d.a.summary.earned-base.a.summary.earned
+ const change=v=>v>0?"+"+v:String(v).replace("-","−")
+ const rows=Object.entries(d.a.scores).flatMap(([cat,g])=>Object.entries(g).map(([key,row])=>({cat,key,row,old:base.a.scores[cat][key],delta:row.score-base.a.scores[cat][key].score}))).filter(r=>r.delta)
+ const prior=new Set(base.text.split("\n").map(t=>t.trim()))
+ const added=d.text.split("\n").map((s,i)=>({s:s.trim(),i:i+1})).filter(x=>x.s&&!prior.has(x.s))
+ return `<div class="evo"><label>Compare ${esc(d.name)} with ${select("base","Previous version",ds.filter(r=>r!==d).map(r=>[r.id,r.name]),base.id)}</label>
+ <div class="split"><b>${base.a.summary.earned} → ${d.a.summary.earned} / 100</b><strong class="${diff<0?"negative":"positive"}">${change(diff)} points</strong></div>
+ ${!!base.file!==!!d.file?'<small>Presentation changed between PDF and text. Layout checks differ.</small>':''}
+ ${[1,-1].map(sign=>{const group=rows.filter(r=>r.delta*sign>0);return group.length?`<h3>${sign===1?"Improvements":"Regressions"}</h3>${group.map(({cat,key,old,row,delta})=>`<details><summary>${title(cat)} · ${title(key)} <b class="${delta>0?'positive':'negative'}">${change(delta)}</b></summary><p>${esc(row.reason)}</p><small>Before · ${old.score} points · ${esc(old.evidence.join(", "))}</small><small>Now · ${row.score} points · ${esc(row.evidence.join(", "))}</small></details>`).join("")}`:""}).join("")||"<p>No rubric points changed.</p>"}
+ ${btn("inspectPair","Compare both documents","primary",base.id)}
+ ${added.length?`<h3>New or revised lines</h3>${added.map(x=>`<div class="evoLine">${btn("inspectLine","Line "+x.i,"link",x.i)} ${esc(x.s)}</div>`).join("")}`:""}</div>`
+}
 function progress(d) {
   let all = state.drafts,
     group = all.filter((x) => x.a.summary.coverage === d.a.summary.coverage),
@@ -547,7 +539,7 @@ function progress(d) {
   const x = (i) =>
       group.length === 1 ? 150 : 12 + (276 * i) / (group.length - 1),
     y = (r) => 115 - (100 * r.a.summary.earned) / (max || 1);
-  return `<h2>Draft progress</h2><p>All drafts scored for ${esc(roles[state.role].name)} · ${title(state.stage)}. Job coverage is separate.</p>${max ? `<svg viewBox="0 0 300 135" aria-label="Points by draft"><path d="M10 15H290M10 115H290" stroke="#cdd3d7"/><polyline fill="none" stroke="#153760" stroke-width="2" points="${group.map((r, i) => [x(i), y(r)].join(",")).join(" ")}"/>${group.map((r, i) => `<circle data-a="open" data-v="${r.id}" cx="${x(i)}" cy="${y(r)}" r="6" fill="#153760"><title>${esc(r.name)} · ${point(r)}</title></circle>`).join("")}</svg>` : ""}
+  return `<h2>Resume Evolution</h2>${evolution(d)}<p>All drafts scored for ${esc(roles[state.role].name)} · ${title(state.stage)}. Job coverage is separate.</p>${max ? `<svg viewBox="0 0 300 135" aria-label="Points by draft"><path d="M10 15H290M10 115H290" stroke="#cdd3d7"/><polyline fill="none" stroke="#153760" stroke-width="2" points="${group.map((r, i) => [x(i), y(r)].join(",")).join(" ")}"/>${group.map((r, i) => `<circle data-a="open" data-v="${r.id}" cx="${x(i)}" cy="${y(r)}" r="6" fill="#153760"><title>${esc(r.name)} · ${point(r)}</title></circle>`).join("")}</svg>` : ""}
  <table><thead><tr><th>Draft</th><th>Formatting</th><th>Bullets</th><th>Points</th></tr></thead><tbody>${group.map((r) => `<tr><td>${btn("open", r.name, "link", r.id)}</td><td>${r.a.summary.categories.formatting.earned}</td><td>${r.a.summary.categories.bullets.earned}</td><td>${point(r)}</td></tr>`).join("")}</tbody></table><p>${all.length - group.length} excluded for different coverage.</p>`;
 }
 function diffSummary(a, b) {
@@ -638,11 +630,12 @@ const tools = [
   "Jobs",
   "Bullets",
   "Compare",
-  "Progress",
+  "Evolution",
   "Profiles",
   "History",
 ];
 function render() {
+  if(unmount){unmount();unmount=null;window.scrollTo(0,0)}
   let n = ++rev,
     d = draft();
   match = comparison = null;
@@ -652,7 +645,7 @@ function render() {
         ? btn("open", "Return to draft", "primary", d.id)
         : btn("method", "Methodology", "link")
       : btn("export", "Export")) +
-    btn("privacy", saved ? "Saved locally" : "Privacy", "link");
+    btn("privacy", saved ? "Saved locally" : "Privacy", "link")+(home?btn("upload","Upload resume","headerUpload"):"");
   if (home || !d) {
     home = true;
     return landing();
@@ -676,8 +669,8 @@ function render() {
   $("#desk").innerHTML =
     `<button class="switch" data-a="switch">${mobile ? "Show document" : "Show feedback"}</button>
  <section class="document"><div class="bar"><span>${esc(d.source)} ${d.pages ? " · " + d.pages + " pp." : ""}</span>${d.file ? btn("toggle", textMode ? "Original PDF" : "View text") : ""}${btn("minus", "−")}${btn("plus", "+")}${btn("fit", "Fit")}</div><div class="viewer" id="doc"></div></section>
- <section class="panel">${{ Review: review, Profiles: profiles, Jobs: jobs, Bullets: editor, History: history, Progress: progress }[screen](d)}</section>`;
-  draw($("#doc"), d).catch(fail);
+ <div role="separator" tabindex="0" aria-label="Resize review panel" aria-orientation="vertical" aria-valuemin="38" aria-valuemax="70" class="divider"></div><section class="panel">${{ Review: review, Profiles: profiles, Jobs: jobs, Bullets: editor, History: history, Evolution: progress }[screen](d)}</section>`;
+  resizeEditor();draw($("#doc"), d).catch(fail);
   if (screen === "Jobs") showMatch(d, n).catch(fail);
   if (screen === "Bullets" && $("#rewrite")) audit().catch(fail);
 }
@@ -776,6 +769,7 @@ async function action(a, v) {
     render();
     return;
   }
+  if(a==="sample"&&examples.every((x,i)=>state.drafts.some(d=>d.example===i&&d.text===x.text)))return openDraft(state.drafts.find(d=>d.text===examples[0].text).id)
   if (a === "sample") {
     if (busy) return;
     busy = true;
@@ -804,21 +798,21 @@ async function action(a, v) {
         }));
         state.job = 1;
       }
-      for (let i = 0; i < 3; i++)
-        await add({ text: sample(i), source: "Sample bullet · " + examples[i].rating + "/10", example:i });
-      oldId=state.drafts.at(-3).id;newId=state.active;
+      for (let i = 0; i < examples.length; i++)
+        await add({ text: sample(i), source: "Alex Jones · " + examples[i].name, example:i });
+      oldId=state.drafts.at(-4).id;newId=state.active;
       openDraft(oldId);
     } finally {
       busy = false;
     }
     return;
   }
-  if (a === "preview") return preview(+v);
+
   if (a === "profiles") return modal("Explore 50 careers", profiles());
   if (a === "method")
     return modal(
       "How scoring works",
-      `<p>Studio 2.1 uses the GitHub rubric’s five weights, 23 criteria and letter grades. Each criterion earns points in quarter-point increments. Open any category to see its evidence.</p><p>Career and stage changes rescore all drafts. Job matching stays separate. PDF layout uses font size and page geometry. For text drafts, line length is a proxy for wrapping in Studio.</p><p>These are automated estimates. Check extracted text and technical context before relying on the score. A grade cannot predict interviews.</p>${btn("profiles", "Browse careers")}`,
+      `<p>Studio 2.1 uses the GitHub rubric’s five weights, 23 criteria and letter grades. Each criterion earns points in quarter-point increments. Open any category to see its evidence.</p><p>Career and stage changes rescore all drafts. Job matching stays separate. PDF layout uses font size and page geometry. For text drafts, line length is a proxy for wrapping in Studio.</p><p>The invoice bullet in the Alex Jones example has a separate ten-point writing checklist. Open the example to inspect each check.</p><p>These are automated estimates. Check extracted text and technical context before relying on the score. A grade cannot predict interviews.</p>${btn("profiles", "Browse careers")}`,
     );
   if (a === "add")
     return modal("Add a draft", drop() + btn("paste", "Paste text", "link"));
@@ -855,8 +849,10 @@ async function action(a, v) {
     dlg.close();
     return openDraft(v);
   }
-  if (a === "nav") {
-    screen = v;
+  if(a==="inspectPair"){oldId=+v;newId=state.active;screen="Compare";mode="Documents";return render()}
+  if(a==="inspectLine"){highlight=+v;textMode=true;mobile=false;return render()}
+  if (a === "nav") {baseline=null;
+    screen = v;highlight=0;
     mobile = true;
     highlight = 0;
     zoom = 1;
@@ -1037,6 +1033,21 @@ window.addEventListener("beforeunload", (e) => {
     e.returnValue = true;
   }
 });
+function resizeEditor(){
+ const grip=$(".divider"), desk=$("#desk")
+ if(!grip)return
+ function apply(v){
+   const width=Math.max(38,Math.min(70,v))
+   desk.style.setProperty("--split",width+"%")
+   grip.setAttribute("aria-valuenow",Math.round(width))
+   document.body.dataset.split=width
+ }
+ apply(+(document.body.dataset.split||58))
+ grip.onpointerdown=e=>grip.setPointerCapture(e.pointerId)
+ grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))apply(100*(e.clientX-desk.getBoundingClientRect().left)/desk.clientWidth)}
+ grip.onkeydown=e=>{if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();apply(+document.body.dataset.split+(e.key==="ArrowRight"?2:-2))}}
+ grip.ondblclick=()=>apply(58)
+}
 document.onclick = (e) => {
   let el = e.target.closest("[data-a]");
   if (el && !busy) action(el.dataset.a, el.dataset.v).catch(fail);
@@ -1052,10 +1063,11 @@ document.oninput = (e) => {
 };
 document.onchange = async (e) => {
   let { id, value } = e.target;
+  if(id==="base"){baseline=+value;return render()}
   if (id === "old") oldId = +value;
   else if (id === "new") newId = +value;
   else if (id === "mode") mode = value;
-  else if (id === "bullet") bullet = +value;
+  else if (id === "bullet") {bullet = +value;highlight=draft().a.bullets[bullet]?.line||0;textMode=true}
   else if (["role", "job", "stage"].includes(id)) {
     if(id==="job"){if(busy)return;state.job=value;persist()}
     else {

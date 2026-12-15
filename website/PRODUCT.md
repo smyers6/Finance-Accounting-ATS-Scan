@@ -1,9 +1,7 @@
 # Resume Studio
-## Users and job
-Finance and accounting applicants need to see whether a revision makes their work easier to verify. Students can show coursework and projects. Experienced candidates can highlight ownership. The workspace is for the writer alone.
-## Workflow
-Open a file without signing up. Check reading order, inspect a flagged line, revise a copy, then compare evidence across versions. Keep the original at hand. Prefer reversible changes and session-only storage by default.
-## Voice and boundaries
-Use an editor’s language. Name the line and the action. Quantification is optional and must be truthful. Separate lexical matches from qualifications. Never predict selection or rank people.
-## Success
-A writer can retrieve the first file after ten revisions, explain every assessed point, and erase local work. A visitor can try a synthetic example without submitting personal data.
+
+Finance and accounting applicants can check a resume against a career profile, revise a single bullet and compare the result with the original. A student can show applied skills through projects. An experienced applicant can focus on responsibility and results.
+
+Start with a searchable PDF, text or the four Alex Jones examples. Review the extracted text before editing. Each saved rewrite creates a new text draft. The original remains available. Open Evolution to inspect points earned or lost, then Compare to see exactly which lines changed. Check a real posting separately in Jobs.
+
+The example invoice checklist teaches specificity. Its ten checks apply only to the example and never contribute extra resume points. Writers should use only results they can verify. Lexical matches indicate wording overlap. They cannot establish expertise or predict a hiring outcome.

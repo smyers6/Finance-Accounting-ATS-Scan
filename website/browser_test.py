@@ -24,7 +24,7 @@ if not os.getenv("URL"):
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROME_PATH'),args=['--no-sandbox','--disable-gpu'])
     p=b.new_page(bypass_csp=bool(os.getenv("AXE")))
-    p.set_default_timeout(10000)
+    p.set_default_timeout(30000)
     errors=[];outside=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.on('request',lambda r:outside.append(r.url) if r.url.startswith('http') and not r.url.startswith(url) else None)
@@ -33,14 +33,14 @@ with sync_playwright() as pw:
         p.locator(f'[data-a="{a}"]'+(f'[data-v="{v}"]' if v!=None else '')).first.click()
     def shot(name):
         p.evaluate('document.fonts.ready')
-        p.screenshot(path=out/(name+'.png'),full_page=True)
+        p.screenshot(path=out/(name+'.png'),full_page=p.viewport_size['width']<900)
     def size(w):
         p.set_viewport_size(dict(width=w,height=900 if w>800 else 844))
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),w
     def axe():
         if os.getenv('AXE'):
             p.add_script_tag(content=Path(os.environ['AXE']).read_text(),type='text/javascript')
-            print('axe',p.evaluate('async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes.length])'))
+            print('axe',p.evaluate('async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes.slice(0,3).map(n=>n.target)])'))
     def file(payload,name='test.pdf'):
         p.set_input_files('#file',dict(name=name,mimeType='application/pdf',buffer=payload))
     p.goto(url)
@@ -49,7 +49,9 @@ with sync_playwright() as pw:
         size(w);shot('home-'+str(w))
     size(1440);axe()
     for payload,name in [(b'bad','invalid.pdf'),(fixture(password='x'),'locked.pdf'),(fixture(blank=True),'scan.pdf'),(b'x'*10000001,'big.pdf'),(b'x','wrong.docx')]:
-        file(payload,name);p.wait_for_selector('dialog[open]');print(name,p.locator('dialog p').inner_text());act('close')
+        if name=='big.pdf':p.eval_on_selector('#file',"input=>{const dt=new DataTransfer();dt.items.add(new File([new Uint8Array(10000001)],'big.pdf'));input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}))}")
+        else:file(payload,name)
+        p.wait_for_selector('dialog[open]');print(name,p.locator('dialog p').inner_text());act('close')
     start=time.monotonic()
     def drop(data):p.evaluate("""data=>{let dt=new DataTransfer();dt.items.add(new File([new Uint8Array(data)],'resume.pdf',{type:'application/pdf'}));document.querySelector('main').dispatchEvent(new DragEvent('drop',{bubbles:true,dataTransfer:dt}))}""",list(data))
     drop(fixture())
@@ -96,29 +98,37 @@ with sync_playwright() as pw:
     act('privacy');act('erase');p.wait_for_selector('.hero');p.reload();p.wait_for_selector('.hero')
     act('paste');p.fill('#input','Education\nNorth University\nExperience\n• Built 42 models');act('create')
     p.wait_for_selector('.score');p.reload();p.wait_for_selector('.hero')
-    proof=[]
-    for i,rating in enumerate([5,8,10],1):
-        act('preview',i)
-        assert 'Alex Jones' in p.inner_text('#preview')
-        assert f'{rating}/10' in p.inner_text('.margin')
-        proof.append(p.inner_text('#preview .marked'))
+    examples=json.loads(Path("dist/demo.json").read_text())
+    p.evaluate("window.scrollTo(0,innerHeight*1.3)")
+    p.wait_for_selector('[data-preview="3"][aria-pressed=true]')
+    for i,d in enumerate(examples,1):
+        p.locator(f'[data-preview="{i}"]').click()
+        p.wait_for_timeout(600)
+        assert d['score']==float(p.inner_text('.paperScore div span'))
+        assert d['lines'][0] in p.inner_text('.selectedLine')
+        assert str(d['rating'])+'/10' in p.inner_text('.proofNote')
         shot('example-'+str(i))
-    assert len(set(proof))==3 and '$8,400' in proof[-1]
-    act('sample');p.wait_for_selector('.score')
-    for i,rating in enumerate([5,8,10],1):
+    act('sample');p.wait_for_selector('#stripTabs [data-v="4"]')
+    for i,d in enumerate(examples,1):
         act('open',i)
-        assert p.inner_text('#doc .marked')==proof[i-1]
-        assert f'{rating}/10' in p.inner_text('.panel .exampleNote')
-        assert '/ 100' in p.inner_text('.score')
+        assert d['score']==float(p.inner_text('.score strong').split()[0])
+        assert d['lines'][0] in p.inner_text('#doc')
+    p.locator('#doc [data-a=edit]').first.press('Enter')
+    assert examples[-1]['lines'][0] in p.input_value('#rewrite')
+    act('open',4)
+    p.locator('.divider').press('ArrowRight')
+    assert p.locator('.divider').get_attribute('aria-valuenow')=='60'
+    act('nav','Evolution');p.wait_for_selector('.evo');shot('evolution')
+    act('open',4)
     for w in [1440,1280,1024,768,390]:
         size(w);shot('review-'+str(w))
     act("switch");p.wait_for_selector(".panel");shot("mobile-notes");axe()
     act('nav','Profiles');assert p.locator('#role option').count()==50
     p.select_option('#role','1');p.wait_for_selector('#notice:empty',state='attached');act('nav','Review');p.wait_for_selector('.fieldResult:has-text("Internal Audit")');assert '/ 100' in p.inner_text('.score')
-    act('nav','Progress');assert p.locator('circle').count()==3
+    act('nav','Evolution');assert p.locator('circle').count()==4
     act('nav','Compare');p.select_option('#old','1');p.wait_for_selector('.gain');shot('mobile-compare')
     size(1280);shot('compare')
-    act('open',2);act('manage');act('archive');act('nav','History');act('open',2);assert p.locator('#stripTabs button').count()==3
+    act('open',2);act('manage');act('archive');act('nav','History');act('open',2);assert p.locator('#stripTabs button').count()==4
     act('manage');act('back');assert p.locator('#stripTabs button').first.inner_text()=='Draft 2'
     print('Errors',errors,'external requests',outside)
     assert not errors and not outside

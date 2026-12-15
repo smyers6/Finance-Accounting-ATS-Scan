@@ -3,3 +3,9 @@ dist/
 .taste-skill/
 /.figma/entity_refs.json
 Resume-Studio-100.html
+.next/
+out/
+public/
+next-env.d.ts
+*.tsbuildinfo
+/resume-studio.html

@@ -1,18 +1,24 @@
 # Resume Studio — Finance & Accounting
 
-Built from feat/ats-scan-v2 at b32663cab2a3d36318a15b771d3bf8b70c820152. The website branch is feat/resume-studio. The Python CLI, MIT license, Skill, tests and examples remain intact.
+The website lives on feat/resume-studio. The original Python CLI, tests, MIT license, profiles and Skill remain intact.
 
-## Run or deploy
+## Open the download
 
-From website run the following with Node 22+ and Python 3.11+.
+Extract the offline ZIP and open resume-studio.html in current Chrome or Edge. Choose Try the example or drop a searchable PDF anywhere in the app. The embedded Python and PDF runtimes account for most of the file size.
+
+## Build and serve
+
+From website with Node 22+ and Python 3.11+ run
 
     npm ci --ignore-scripts
-    python build.py
-    python -m http.server 8133 --bind 127.0.0.1 -d dist
+    npm run build
+    python -m http.server 8133 --bind 127.0.0.1 -d out
 
-Open http://127.0.0.1:8133/ and choose Try a sample resume. The distributed ZIP includes a prebuilt dist so only the last command is needed to serve that copy. Direct file URLs cannot load the module workers.
+Open http://127.0.0.1:8133/ in a browser. The source distribution includes a prebuilt out folder. For a portable HTML file run npm run portable. For development run npm run dev. Rebuild after changes to the static assets or Python sources.
 
-For production, serve only the contents of dist on an isolated HTTPS origin with .mjs as text/javascript and .wasm as application/wasm. Keep filenames and nested directories intact. Do not rewrite asset requests to index.html. Use no third-party scripts. A restrictive host must permit same-origin workers, WebAssembly and loading the Python standard library. Figma Make accepted a static import. Preview, publication, hosting cost, permissions and public runtime compatibility remain unverified because the publishing browser lacks WebGL.
+Serve the contents of out at the root of an isolated HTTPS origin. Preserve paths, .mjs and .wasm MIME types and allow same-origin workers and WebAssembly. The Next.js export requires HTTP. Only the portable HTML runs directly from disk.
+
+Next.js and TypeScript provide the site shell and interactive story. Tailwind utilities and custom CSS style both builds. GSAP ScrollTrigger and Framer Motion handle the landing page. The offline edition bundles the same React story with esbuild. demo.py runs the browser scoring bridge during the build. The four sample documents are scored again locally when opened. The separate invoice checklist in demo.py gives one point for each visible writing check.
 
 ## Architecture and assessment
 
@@ -28,7 +34,7 @@ Studio 2.1 gives an automated 100-point estimate using all 23 rubric weights, th
 - Bullet quality (15) measures the share with direct openings, specific context, results or beneficiaries and concise phrasing. Written quantities and deliverables count. A number is optional.
 - Organization (15) measures the opening hierarchy, early role evidence, links between actions and results, and supporting sections.
 
-Select a career on Review or Profiles after dropping a PDF. Each change recalculates all drafts, including archived versions. The last selection wins during rapid changes. Equal evidence can produce ties, and several scores can fall in the same letter band. The PDF stays in view during a Review change. The comparison line shows the previous selection for the same draft. New uploads inherit the active field. Job coverage stays independent. Old Studio 1 drafts are rescored on load and their obsolete note statuses reset. For reproducible checks run python score_test.py after building. For a single-file Chromium version run cd dist followed by python ../portable.py. The output appears one directory up as Resume-Studio-100.html. Its PDF renderer can use a main-thread fallback.
+Select a career on Review or Profiles after dropping a PDF. Each change recalculates all drafts, including archived versions. The last selection wins during rapid changes. Equal evidence can produce ties, and several scores can fall in the same letter band. The PDF stays in view during a Review change. The comparison line shows the previous selection for the same draft. New uploads inherit the active field. Job coverage stays independent. Old Studio 1 drafts are rescored on load and their obsolete note statuses reset. For reproducible checks run python score_test.py after building. The portable PDF renderer can use a main-thread fallback.
 
 ## Privacy and limits
 

@@ -1,9 +1,9 @@
 import base64,json
 from pathlib import Path
 def b(f):return base64.b64encode(f.read_bytes()).decode()
-files={str(f):b(f) for f in Path('.').rglob('*') if f.is_file() and f.suffix not in ['.html','.css','.woff2'] and f.name not in ['studio.js','worker.js']}
+files={str(f):b(f) for f in Path('.').rglob('*') if f.is_file() and f.suffix not in ['.html','.css','.woff2'] and f.name not in ['studio.js','worker.js','story.js']}
 def read(f):return Path(f).read_text()
-h=read('index.html').replace("script-src 'self'", "connect-src blob:; font-src data:; script-src blob: 'unsafe-inline'")
+h=read('index.html').replace('<script src="story.js"></script>','<script>'+read('story.js').replace('</script','<\\/script')+'</script>').replace("script-src 'self'", "connect-src blob:; font-src data:; script-src blob: 'unsafe-inline'")
 css=read('style.css')
 for f in Path('.').glob('*.woff2'):css=css.replace(str(f),'data:font/woff2;base64,'+b(f))
 h=h.replace('<link rel="stylesheet" href="style.css" />','<style>'+css+'</style>')
@@ -25,4 +25,4 @@ worker='(async()=>{'+worker+'})()';s=s.replace('{ type: "module" }','{}')
 s=s.replace('isEvalSupported: false,','isEvalSupported: false, useSystemFonts:false, disableFontFace:true,')
 prefix='const pack='+json.dumps(files)+';'+loader+'const runtime='+json.dumps(loader+worker)+';const pdfWorker=jsurl("const pack="+JSON.stringify(pack)+";"+'+json.dumps(loader)+'+code("pdf.worker.mjs"));\n'
 h=h.replace('<script type="module" src="studio.js"></script>','<script type="module">'+(prefix+s).replace('</script','<\\/script')+'</script>')
-Path('../Resume-Studio-100.html').write_text(h)
+Path('../resume-studio.html').write_text(h)
